@@ -19,9 +19,29 @@ venv/
 env/
 .ipynb_checkpoints/
 
+# Node / TypeScript
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Terraform (estado y variables locales llevan datos del proyecto/credenciales)
+infra/terraform/.terraform/
+infra/terraform/*.tfstate
+infra/terraform/*.tfstate.*
+infra/terraform/terraform.tfvars
+infra/terraform/.terraform.lock.hcl
+
+# Service account keys (nunca commitear)
+*-sa.json
+*.pem
+*.key
+
 # Entornos y secretos
 .env
 .env.*
+# ...pero las plantillas .env.example SÍ se versionan
+!.env.example
+!**/.env.example
 
 # Sistema / editores
 .DS_Store

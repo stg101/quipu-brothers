@@ -1,0 +1,24 @@
+{
+  "name": "quipu-brothers",
+  "private": true,
+  "version": "0.1.0",
+  "description": "App y base de datos del equipo Quipu Brothers (Hackatón del Quipu 2026)",
+  "scripts": {
+    "migrate": "tsx db/migrate.ts up",
+    "migrate:down": "tsx db/migrate.ts down",
+    "migrate:status": "tsx db/migrate.ts status",
+    "codegen": "kysely-codegen --out-file db/types.ts"
+  },
+  "dependencies": {
+    "kysely": "^0.27.4",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.0",
+    "@types/pg": "^8.11.10",
+    "dotenv": "^16.4.5",
+    "kysely-codegen": "^0.17.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}

@@ -1,0 +1,4 @@
+# Copiá a terraform.tfvars (ignorado por git) y completá el project_id.
+project_id = "quipu-xxxxxx"
+region     = "us-east1"
+zone       = "us-east1-b"
