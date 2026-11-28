@@ -1,0 +1,73 @@
+# Quipu Brothers — Hackatón Global del Quipu 2026
+
+Solución del equipo **Quipu Brothers** para la [Hackatón Global del Quipu 2026](https://hackatonquipu.com/bases) (Cusco, 27-29 de noviembre de 2026).
+
+El objetivo del evento es lograr un avance verificable en el desciframiento del quipu a partir de un modelo etnohistórico de referencia y un corpus arqueológico. Las bases completas están en [`BASES.md`](./BASES.md).
+
+## Pregunta guía
+
+- **Pregunta principal:** _(por definir — nivel 1, 2 o 3)_
+- **Preguntas secundarias:** _(por definir)_
+
+| Nivel | Pregunta |
+| --- | --- |
+| 1 | ¿Qué quipus del corpus presentan patrones estructurales, numéricos y cromáticos compatibles con el modelo etnohistórico? |
+| 2 | ¿Cuáles son los cinco quipus arqueológicos del corpus que mejor representan el género del modelo etnohistórico y qué evidencias sustentan su selección? |
+| 3 | ¿Cómo demostrar que las correspondencias identificadas responden a una regularidad verificable y no a una coincidencia? |
+
+## Estructura del repositorio
+
+```
+.
+├── BASES.md      # Bases y reglas oficiales de la hackatón (referencia)
+├── LICENSE       # Licencia MIT
+└── README.md     # Este archivo
+```
+
+_(Se irá ampliando con el código, los datos derivados y los resultados durante el evento.)_
+
+## Reproducción
+
+> Instrucciones de reproducción. Se completan a medida que se agregue código.
+
+### Requisitos
+
+- _(por definir — p. ej. Python 3.x, dependencias)_
+
+### Pasos
+
+```bash
+# 1. Clonar el repositorio
+git clone <url-del-repo>
+cd quipu-brothers
+
+# 2. (pendiente) instalar dependencias
+# 3. (pendiente) ejecutar el pipeline
+```
+
+## Uso del corpus
+
+> Qué quipus se usaron, cómo se filtraron o muestrearon y qué evidencias se obtuvieron.
+> **El corpus oficial no se redistribuye en este repositorio** (prohibido por las bases, sección 8). Aquí solo se documenta su uso.
+
+- _(por definir)_
+
+## Declaración de uso de IA
+
+De acuerdo con la sección 9 de las bases, se declara el uso de herramientas de IA:
+
+| Herramienta de IA | Dónde / en qué partes se usó |
+| --- | --- |
+| Claude Code (Anthropic) | Extracción y formateo de las bases oficiales a `BASES.md`, redacción inicial de este README y configuración del repositorio. |
+
+_(Actualizar esta tabla conforme se use IA en otras partes del proyecto. El equipo puede explicar cualquier módulo en sus propias palabras.)_
+
+## Equipo
+
+**Quipu Brothers**
+
+- _(integrantes por definir)_
+
+## Licencia
+
+Distribuido bajo licencia [MIT](./LICENSE), compatible con lo exigido en la sección 8 de las bases.
