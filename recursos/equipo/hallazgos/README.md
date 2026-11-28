@@ -36,4 +36,8 @@ H-00X-nombre-corto/
 
 | ID | Título | Pregunta guía | Quipus | Estado | Autor |
 | --- | --- | --- | --- | --- | --- |
-| _(vacío — agrega el primero)_ | | | | | |
+| [H-001](./H-001-plantilla-6-categorias/README.md) | Plantilla panregional estandarizada de 6 ranuras posicionales (`M = 6`) | Nivel 1 y 3 | 16 quipus en 9 museos (`p = 0.0080`; subs `p = 0.0002`) | 🟢 Validado | Quipu Brothers |
+| [H-002](./H-002-genero-planificacion-decimal/README.md) | Género de "Quipus de Planificación Decimal" (múltiplos de 10) | Nivel 1 y 3 | 91 quipus (`p < 1e-4`), núcleo de 28 (`≥60%` m10) | 🟢 Validado | Quipu Brothers |
+| [H-003](./H-003-dualidad-balance-mitades/README.md) | Dualidad estructural: balance en dos mitades (~50/50) en límites de grupo | Nivel 1 y 3 | 29/47 completos (`p = 0.0020`), 64/113 (`p = 0.0290`) | 🟢 Validado | Quipu Brothers |
+| [H-004](./H-004-candidatos-genero-huanuco/README.md) | Top 5 candidatos arqueológicos al género del modelo de Huánuco | Nivel 2 | `QU0168`, `QU0150`, `QU0112`, `QU0365`, `QU0568` (`p ≤ 0.0074`) | 🟢 Validado | Quipu Brothers |
+| [H-005](./H-005-controles-negativos-alternancia-espaciado/README.md) | Controles negativos: alternancia 2-colores y corte de 3 bloques por espaciado | Nivel 3 | Corpus completo (`588` fichas KH) | ⚪ Descartado | Quipu Brothers |

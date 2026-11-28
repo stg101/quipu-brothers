@@ -63,6 +63,7 @@ De acuerdo con la sección 9 de las bases, se declara **qué herramientas de IA 
 | Claude Code (Anthropic) | Recursos / corpus | Catálogo del corpus Open Quipu y script de descarga (`recursos/oficiales/descargar-corpus.sh`). |
 | Claude Code (Anthropic) | Gestión de tareas | Creación de las tareas iniciales en Linear. |
 | Claude Code (Anthropic) | Infraestructura y base de datos (`app/`, `infra/`) | Scaffold de Terraform (Postgres privado en GCP), migraciones Kysely del esquema del corpus y loader Python (`db/load.py`). |
+| Antigravity (Google / Gemini) | Análisis de patrones y hallazgos (`recursos/equipo/hallazgos/H-001` a `H-005`) | Experimentos exploratorios sobre el corpus Medium/Large, pruebas nulas por permutación/binomial y redacción de fichas de hallazgos. |
 
 > Pendiente de declarar conforme se avance: análisis de patrones, consultas sobre el corpus, slides del pitch, etc.
 
