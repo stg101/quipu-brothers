@@ -24,7 +24,7 @@ El objetivo del evento es lograr un avance verificable en el desciframiento del 
 ├── infra/                          # Terraform (Postgres privado en GCP) y túnel IAP
 ├── recursos/
 │   ├── oficiales/                  # Referencias oficiales (data/ ignorado por git)
-│   └── equipo/                     # Notas, borradores y hallazgos (H-001, H-002, H-003)
+│   └── equipo/                     # Notas, borradores y hallazgos (H-001–H-009)
 ├── BASES.md                        # Bases y reglas oficiales de la hackatón (referencia)
 ├── LICENSE                         # Licencia MIT
 └── README.md                       # Este archivo
@@ -51,7 +51,7 @@ bash recursos/oficiales/descargar-corpus.sh
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r analisis/requirements.txt
 
-# 4. Ejecutar el pipeline reproducible (Rondas 1–4; ver analisis/README.md)
+# 4. Ejecutar el pipeline reproducible (Rondas 1–5; ver analisis/README.md)
 python3 analisis/01_controles_nulos_h6.py
 python3 analisis/02_detector_planificacion.py
 python3 analisis/03_taxonomia_y_auditoria_large.py
@@ -60,6 +60,11 @@ python3 analisis/05_desciframiento_interno.py
 python3 analisis/06_variables_constructivas_large.py
 python3 analisis/07_leymebamba_nulo_interquipu.py
 python3 analisis/08_leymebamba_autopsia_rv.py
+python3 analisis/09_clustering_geografia_y_tasas.py
+python3 analisis/10_contabilidad_restas_balances_periodos.py
+python3 analisis/11_incahuasi_y_pares_duplicados.py
+python3 analisis/12_gramatica_del_color.py
+python3 analisis/13_auditoria_reconciliacion_contable.py
 ```
 
 ## Uso del corpus
@@ -74,6 +79,10 @@ python3 analisis/08_leymebamba_autopsia_rv.py
   - **Convergencia multidimensional condicional y Top 5 consolidado ([`H-003`](./recursos/equipo/hallazgos/H-003-qu0552-y-top5-genero-planificacion/README.md)):** bajo 10 000 permutaciones estratificadas en `U2`, 5 fichas alcanzan `≥ 4` señales vs `1.543` esperadas (`p = 0.0077`, `Bonf-6 = 0.0462`), lideradas por **`QU0552`** (`FWER = 0.0127`, condicional a `S3`; densidad 100% tercios+`m20`, `p_mix = 7.1e-9`) junto a **`QU0184`** (`18/18` en sensibilidad), **`QU0242`** (`18/18`), **`QU0051`** (`10/18`) y **`QU0032`** (triple cerradura constructiva).
   - **Desciframiento contable interno y censo constructivo en `Large` ([`H-004`](./recursos/equipo/hallazgos/H-004-desciframiento-interno-y-variables-constructivas-large/README.md)):** en `QU0184`, la cabecera `#2 = 23 500 (MB)` totaliza sus 17 subsidiarias `MB = 23 204` (`98.7%`); `TWIST`/`FIBER` presentan `0` biparticiones limpias en 281 quipus íntegros; solo 4/153 protocolos muestran triple cerradura alineada (`QU0552`, `QU0032`, `QU0452`, `QU0374`); y los tres candidatos de Leymebamba (`QU0242`, `QU0241`, `QU0244`) forman un paquete físico atado en el cordón principal.
   - **Caso de contraste de Sierra — Leymebamba `LC1-257` ([`H-005`](./recursos/equipo/hallazgos/H-005-leymebamba-lc1-257-resumen-vr-y-nulo-interquipu/README.md)):** segundo desciframiento contable interno confirmado en `QU0244` (convenio `V detalle → R resumen`: `G6 = 2 018 = #57`, `G8 = 220 = #60`, `G7 = 2 761 ≈ #58+#59 = 2 763`), mientras el control nulo inter-quipu (1 000 lotes externos, FWER66) descarta vínculos contables entre piezas atadas por encima del azar.
+  - **Deducciones fijas de Incahuasi y red de 21 pares físicos duplicados ([`H-006`](./recursos/equipo/hallazgos/H-006-incahuasi-impuestos-y-pares-duplicados/README.md)):** las restas de cuantía fija (`a - d = c`, `d >= 5`) se concentran exclusivamente en Incahuasi (`6/29` vs `0/558` resto del corpus, Fisher `p = 8.58e-9`; `5/7` significativos a `p = 0.002` en nulo permutacional), con jerarquía contable de 2 niveles descifrada en el *Quipu del Maní* (`QU0492`); además se certifican **21 pares físicos distintos** de "doble contabilidad" (`RR = 13.86×` intra-sitio vs inter-sitio, `p = 0.0008`), reuniendo pares dispersos entre Lima–Gotemburgo–Toronto (`QU0048`↔`QU0346`↔`QU0223`) y París–Lima (`QU0094`↔`QU0571`), tras exponer un duplicado de catálogo inédito en OKR (`QU0118`↔`QU0458`).
+  - **Gramática imperial del color ([`H-007`](./recursos/equipo/hallazgos/H-007-gramatica-imperial-del-color/README.md)):** sobre `356` quipus íntegros (`39 650` cuerdas), el color actúa como sintaxis estructural: co-segmentación en bordes de grupo (`OR = 4.15`, `p = 8.8e-19`), blanco `W` como apertura (`OR = 2.76`) y mayor valor (`AUC = 0.573`), `:` barber-pole como cierre (`OR = 1.76`; `W:KB` `OR = 2.54`, validando `#26 = 500 W:KB` de Huánuco y `QU0552`), `-` moteado en el interior (`OR = 0.40`), giro a `KB` en L2/L3+ (`4.31×`/`7.23×`) y acoplamiento masivo `Color ↔ R/V` (`z = +23.64`) y `Color ↔ S/Z` (`z = +15.69`, `p = 0.0005`).
+  - **Catálogo verificado de reconciliación contable y falsos positivos ([`H-008`](./recursos/equipo/hallazgos/H-008-reconciliacion-contable-y-partida-doble/README.md)):** bajo `1 000` permutaciones estrictas se verifican `QU0131` (`AS120`, único balance `Debe = Haber` `1/31`: `146 087` vs `146 088` con `7/8` columnas exactas), `QU0184` (única cabecera remota de subsidiarias por color, `p = 0.0010`), `QU0270` (auto-suma directa padre = 6 propios hijos `158 == 158`, `p = 0.0020`), `QU0244` (`V → R` puro) y la convención de cuerdas-resumen aisladas (`len(G)=1`) en `QU0239`, `QU0343`, `QU0389`, `QU0007` y `QU0006`; se descartan honestamente falsos positivos de quipus gigantes (`QU0048` `p = 0.809`, `QU0230` `p = 0.076`, `QU0079` `p = 0.312`).
+  - **Clustering, geografía anti-museo, tasas exactas y perfiles proporcionales repetidos ([`H-009`](./recursos/equipo/hallazgos/H-009-clustering-geografia-tasas-y-perfiles-repetidos/README.md)):** el clustering ciego (`Ward K = 6`, `Silhouette = 0.089`, `p = 0.33`) no revela escuelas naturales y expone sesgo de colección (`C6`); en cambio, la asociación geográfica multivariada sobrevive incluso permutando dentro del mismo museo (`p_Holm = 0.0155`), `3` quipus muestran cuotas porcentuales exactas (`QU0552`, `QU0269`, `QU0153`, `FWER = 0.0192`), **`42/119`** fichas repiten perfiles proporcionales posicionales (`FWER = 0.0062` en Top 10) y `37` exhiben continuidad `lag-1` entre grupos consecutivos (descartando calendario de `365`/`730` días).
 
 ## Declaración de uso de IA
 
@@ -96,6 +105,11 @@ De acuerdo con la sección 9 de las bases, se declara **qué herramientas de IA 
 | Codex (OpenAI) | Control nulo inter-quipu de Leymebamba (`analisis/07_leymebamba_nulo_interquipu.py`, `H-005`) | Comparación de los lotes `LC1-257` (6 piezas y trío atado `C/D/F`) y `LC1-109` (8 piezas) contra 1 000 lotes externos nulos (FWER66), demostrando ausencia de vínculos contables inter-quipu significativos tras corrección múltiple y ajuste monótono en `QU0240`. |
 | Claude Code (Anthropic) | Autopsia física y etnohistórica de Leymebamba (`analisis/08_leymebamba_autopsia_rv.py`, `H-005`) | Extracción de notas Urton/Brezine, mapas `R`/`V` y `S`/`Z`, comprobación de subsidiarias no totalizadoras y análisis de los bloques `V` frente al resumen `11R` en `QU0244` (`LC1-257F`). |
 | Antigravity / Gemini (Google) | Síntesis de Leymebamba y verificación del resumen `V→R` (`H-005`) | Censo inicial de los 22 quipus de Leymebamba, identificación de las coincidencias exactas `G6 = 2 018 = #57`, `G8 = 220 = #60` y `G7 = 2 761 ≈ #58+#59 = 2 763` en `QU0244`, y documentación de `H-005`. |
+| Codex (OpenAI) | Clustering no supervisado, geografía anti-museo y tasas/perfiles proporcionales (`analisis/09_clustering_geografia_y_tasas.py`, `H-009`) | Evaluación de clustering `Ward`/`average` + PCA y exposición del sesgo de colección `C6`, PERMANOVA geográfica con permutación intra-museo (`1 999` perms), pruebas FWER (`9 999` perms) de tasas porcentuales exactas (`QU0552`, `QU0269`, `QU0153`) y perfiles proporcionales repetidos (`42/119` fichas). |
+| Claude Code (Anthropic) | Contabilidad de restas/impuestos, balances y continuidad entre grupos (`analisis/10_contabilidad_restas_balances_periodos.py`, `H-006`, `H-009`) | Prueba permutacional (`500` perms) de restas de cuantía fija `a - b = c` (`5/7` significativos en Incahuasi), exploración de balances por gap y cuerdas-suma, y prueba `lag-1` de autocorrelación entre grupos (`37` fichas) junto con el descarte de la hipótesis calendárica `12`/`24` grupos. |
+| Antigravity / Gemini (Google) | Auditoría de Incahuasi y catálogo de 21 pares físicos duplicados (`analisis/11_incahuasi_y_pares_duplicados.py`, `H-006`) | Test de Fisher sobre Incahuasi (`6/29` vs `0/558`, `p = 8.58e-9`), decodificación de 2 niveles en *Quipu del Maní* (`QU0492`), inventario de 23 quipus extra en `Large`, búsqueda global de pares con `10 000` permutaciones (`RR = 13.86×`), detección del duplicado OKR inédito `QU0118`↔`QU0458` y certificación de reuniones transcontinentales. |
+| Antigravity / Gemini (Google) | Gramática imperial del color (`analisis/12_gramatica_del_color.py`, `H-007`) | Pruebas intra-ficha e intra-grupo sobre `356` quipus (`39 650` cuerdas): co-segmentación en bordes (`OR = 4.15`), rol posicional y numérico de `W`, `:` (`W:KB`), `-` y `KB` en L2/L3+, acoplamiento `Color ↔ R/V` y `Color ↔ S/Z`, y exposición de la paradoja de Simpson en cuerdas `T`. |
+| Antigravity / Gemini (Google) | Auditoría estricta de reconciliación contable, partida doble y consolidación Ronda 5 (`analisis/13_auditoria_reconciliacion_contable.py`, `H-006`–`H-009`) | Auditoría de `1 000` permutaciones sobre balances `Debe = Haber` (`QU0131`), subsidiarias por color (`QU0184`, `QU0270`, descarte de `QU0048`), `V→R` (`QU0244`, descarte de `QU0230`) y cuerdas-resumen aisladas (`QU0239`, `QU0343`, `QU0389`, `QU0007`, `QU0006`); redacción de fichas `H-006`–`H-009` y empaquetado reproducible de `analisis/09`–`13`. |
 
 > Pendiente de declarar conforme se avance: visualización/demo en vivo, slides del pitch, etc.
 

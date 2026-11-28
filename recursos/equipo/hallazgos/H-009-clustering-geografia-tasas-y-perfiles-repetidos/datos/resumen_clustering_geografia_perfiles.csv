@@ -1,0 +1,19 @@
+bloque,item,n_o_estructura,metrica_principal,p_crudo,p_ajustado,estado,nota
+clustering,Ward K=6 (completo),331 fichas / 21 rasgos,Silhouette=0.0890; ARI_estab=0.3898,0.3300,0.3300,NEGATIVO_DEBIL,C6 (82 fichas; 53 AS) refleja sesgo de registro/ausencia de R/V y S/Z
+clustering,Ward K=4 (invariante),331 fichas / 17 rasgos,Silhouette=0.1184; ARI_estab=0.5700,,,EXPLORATORIO,Estabilidad moderada sin columnas de metadatos constructivos
+geografia,PERMANOVA all_features,176 quipus / 9 sitios,F=3.4729; R2=0.1426,0.0005,0.0045,SIGNIFICATIVO,Mezcla variacion regional y efecto coleccion
+geografia,PERMANOVA invariant_features,176 quipus / 9 sitios,F=3.4209; R2=0.1408,0.0005,0.0045,SIGNIFICATIVO,Sobrevive sin R/V ni S/Z
+geografia,PERMANOVA UR_only_invariant,140 quipus / 9 sitios,F=3.3459; R2=0.1697,0.0005,0.0045,SIGNIFICATIVO,Sobrevive fijando serie UR
+geografia,PERMANOVA UR_only_within_museum,140 quipus (61 intercambiables),F=3.3459; R2=0.1697,0.0155,0.0155,SIGNIFICATIVO,Asociacion regional residual real dentro del mismo museo; ARI=0.0353 (p=0.6525)
+geografia,Firmas sitio x rasgo (UR intra-museo),9 sitios x 17 rasgos,0 combinaciones q_BH<=0.05,,,NEGATIVO,Sin escuelas regionales individuales libres de museo/campana
+tasas_exactas,QU0552,Bloque #9-#12 (4x40 / total 160),4/4 a 25.0% exacto,0.0001,0.0192,VALIDADO,Cuotas uniformes exactas (coincide con G4 de H-003)
+tasas_exactas,QU0269,Bloque #9-#18 (10x10 / total 100),10/10 a 10.0% exacto,0.0002,0.0192,VALIDADO,Cuotas uniformes exactas
+tasas_exactas,QU0153,L1 completo (15x22 / total 440),15/20 a 5.0% exacto,0.0001,0.0192,VALIDADO,Reparto homogeneo exacto
+perfiles_repetidos,Resumen global 5C(b),42/119 fichas evaluables,FWER conjunta <= 0.05,,,VALIDADO,14 protocolos multibloque; 14 seriados cromaticos; 9 sumacion; 4 tally; 1 fragmentaria
+perfiles_repetidos,QU0499,9 grupos de 3,coherencia=0.99997 (7/9 primero=suma resto),0.0001,0.0062,VALIDADO,Incahuasi deduccion fija d=47 (H-006)
+perfiles_repetidos,QU0571,3 grupos de 11,coherencia=0.99957,0.0001,0.0062,VALIDADO,Plantilla proporcional de 11 posiciones (par de QU0094 en H-006)
+perfiles_repetidos,QU0131,4 grupos de 8,coherencia=0.99792,0.0001,0.0062,VALIDADO,Libro mayor tabular AS120 (H-008)
+perfiles_repetidos,QU0161,11 grupos de 4,coherencia=0.99462,0.0001,0.0062,VALIDADO,Esquema proporcional repetido en 11 bloques
+perfiles_repetidos,QU0476,8 grupos de 3,coherencia=0.98631 (8/8 primero=suma resto),0.0001,0.0062,VALIDADO,Incahuasi deduccion fija d=15 (H-006)
+periodicidad,Autocorrelacion lag-1 sumas de grupo,37 fichas (p<=0.05; r>0.3),Lideres: QU0007 r=0.67; QU0148 r=0.67; QU0240 r=0.66,0.0020,,VALIDADO,Continuidad secuencial entre grupos consecutivos
+periodicidad,Hipotesis calendarica 12/24 grupos,24 quipus con 12 o 24 grupos,0 quipus suman ~365 o ~730,,,NO_CONFIRMADO,No confirma calendario dia-a-dia

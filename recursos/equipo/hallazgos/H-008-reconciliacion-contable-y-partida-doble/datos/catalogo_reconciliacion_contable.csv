@@ -1,0 +1,16 @@
+categoria,quipu_id,alias,procedencia,mecanismo,evidencia_numerica,p_principal,control_nulo,veredicto
+verificado,QU0131,UR1120;AS120,Ica,Balance Debe=Haber y matriz por columnas tras gap 4.50 cm,"G1=146087 vs G2+G3+G4=146088 (delta=-1, 0.0007%); 7/8 columnas exactas con secuencia cromatica identica",0.0010,p_crd(<=obs)=0.0010; p_crd(<=1%)=0.0020,VERIFICADO
+verificado,QU0184,AS172,Pachacamac,Cuerda-suma remota de subsidiarias L2 por color,"#2 (MB)=23500 vs Sigma 17 subs MB=23204 (err=1.26%, #1/31, 99.8% total L2)",0.0010,p_L2col(any2%)=0.0010; p_logUnif(2%)=0.0068,VERIFICADO
+verificado,QU0270,UR048,"Pueblo Libre, Lima",Auto-suma directa padre = Sigma hijos propios mismo color,"#21 (AB:W)=158 == Sigma 6 hijos AB:W [7,48,8,67,8,20] (err=0.00%, #1/39, 95.8% total L2)",0.0020,p_L2col(any2%)=0.0020; p_logUnif(2%)=0.0040,VERIFICADO
+verificado,QU0244,UR015;LC1-257F,Leymebamba,Resumen estricto por anclaje V puro -> R,"#57(R)=2018==G6(4V); #60(R)=220==G8(2V); #58+#59=2763~=G7=2761",0.0010,p_val_inRV(+-0,>=50)=0.0010; p(+-0,>=20)=0.0020,VERIFICADO
+verificado,QU0239,UR010,Leymebamba,Cuerdas-resumen aisladas (lenG=1; 4/5 R),"5/5 aisladas >=50 coinciden +-1 (3/5 exactas: 112, 106, 92); NO es V<->R puro (p=0.247)",0.0020,p_perm_multi(+-1)=0.0020; p_perm_allL1=0.0010,VERIFICADO_AISLADAS
+verificado,QU0343,UR119,Paracas,Cuerdas-resumen aisladas (lenG=1),"5/8 aisladas >=50 coinciden exactas (delta=0)",0.0010,p_perm_multi(+-0)=0.0010; p_perm_multi(+-1)=0.0010,VERIFICADO_AISLADAS
+verificado,QU0389,UR166,"Huando, Chancay",Cuerdas-resumen aisladas (lenG=1; control sumacion H-002),"3/5 aisladas >=50 coinciden exactas (delta=0)",0.0010,p_perm_multi(+-0)=0.0010; p_perm_multi(+-1)=0.0010,VERIFICADO_AISLADAS
+verificado,QU0007,AS007,,Cuerdas-resumen aisladas (lenG=1),"4/9 exactas y 6/9 +-1 sobre 26 grupos multi-cuerda",0.0010,p_perm_multi(+-1)=0.0010; p_perm_multi(+-0)=0.0050,VERIFICADO_AISLADAS
+verificado,QU0006,AS006,,Cuerdas-resumen aisladas (lenG=1),"3/5 exactas sobre 6 grupos multi-cuerda",0.0020,p_perm_multi(+-0)=0.0020; p_perm_allL1=0.0010,VERIFICADO_AISLADAS
+descartado,QU0048,AS038;PE036,Costa Sur,Cuerda-suma subsidiarias por color (falso positivo),"#18 AB=3524 ~= Sigma AB*=3533 (0.25%); 43 L1 AB saturan [1500,4500]; mediana L2=5.0",0.8090,p_L2col(any2%)=0.765 exacto / 0.809 base,DESCARTADO_AZAR
+descartado,QU0230,UR001,Leymebamba,Resumen V<->R mayoritario (falso positivo),"3 hits R->V en 406 crds; 0 exactos en grupos puros; 9-11 NULL por grupo objetivo",0.0760,p_val_inRV(+-1,>=20)=0.076; p_perm_RV=0.058,DESCARTADO_AZAR
+descartado,QU0233,UR004,Leymebamba,Subsidiarias por color y V<->R (quipu gigante 472 crds),"#310 KB=97; 25 hits V<->R vs 16.41 esperados",0.1850,p_L2col(any2%)=0.185; p_inRV=0.063,DESCARTADO_AZAR
+descartado,QU0450,UR228,Pisco,Resumen V<->R (artefacto de multiplos repetidos),"18 hits exactos en 20/40/60/70/90 vs 13.58 esperados por azar",0.1220,p_val_inRV=0.122; >=50 p=0.380,DESCARTADO_AZAR
+descartado,QU0079,AS069,Lluta Valley,Cuerdas-resumen aisladas (quipu gigante 1650 crds),"3/3 aisladas +-1 sobre 227 grupos multi-cuerda (2.07 esperados)",0.3120,p_perm_multi(+-1)=0.312,DESCARTADO_AZAR
+descartado,QU0032,AS031;UR044,,Cuerda-suma subsidiarias por color (look-elsewhere),"#27 W=97 == Sigma 8 subs W; 42/49 L1 son W",0.8610,p_L1col=0.861; p_L2col(any2%)=0.021,DESCARTADO_AZAR
