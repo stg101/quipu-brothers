@@ -37,6 +37,7 @@ bash recursos/oficiales/descargar-corpus.sh
 | [`15_subsidiarias_topcords_noknots_pares.py`](./15_subsidiarias_topcords_noknots_pares.py) | Auditoría del "efecto 68 azul" (`L1` vs `L2`), Top Cords (`1/28` suma Locke), cuerdas `no_knots` como separadores de borde (`43.8%` vs `36.3%`, `p = 0.002`) y autopsia cromática/constructiva de pares duplicados (copian números, color `0–31%`). | Large | [`H-010`](../recursos/equipo/hallazgos/H-010-patrones-huanuco-subsidiarias-noknots-y-pares/README.md) |
 | [`16_planificacion_benford_sierra_costa_nudos.py`](./16_planificacion_benford_sierra_costa_nudos.py) | Espectro Planificación vs. Ejecución Local (Benford + dígitos terminales, validando §4.4: `71.4%` museos Lima/Ica orgánicos), contraste binario Sierra vs. Costa (`R/V` `95%` vs `21.8%`), pan-imperialidad de `H-007`, asimetría `L` vs `S` (`16.13×`) y falsación del espejismo `Par/Impar ↔ S/Z`. | Large + Modelo Huánuco | [`H-011`](../recursos/equipo/hallazgos/H-011-planificacion-benford-sierra-costa-y-nudos/README.md) |
 | [`17_redes_interquipu_y_plantillas.py`](./17_redes_interquipu_y_plantillas.py) | Detector ciego de redes inter-quipu con `4 250` controles nulos inter-sitio (redescubre Puruchuco 3 niveles `14/14`, descubre 2.ª cadena Incahuasi `QU0502→QU0487/499` y 3 pares nuevos) + anatomía operativa de las 42 plantillas de `H-009` (`QU0027` `12:4:2:1`). | Medium + Large | [`H-012`](../recursos/equipo/hallazgos/H-012-redes-puruchuco-incahuasi-y-42-plantillas/README.md) |
+| [`18_exportar_datos_demo.py`](./18_exportar_datos_demo.py) | Exporta el paquete derivado `demo/data/quipu_demo_bundle.{json,js}` para la Demo Interactiva (métricas agregadas y 10 especímenes de caso de estudio, sin redistribuir tablas crudas del corpus). | Medium + Large + Modelo Huánuco | [`demo/`](../demo/README.md) |
 
 ## Ejecución
 
@@ -69,6 +70,9 @@ python3 analisis/14_patrones_modelo_huanuco_nulos.py
 python3 analisis/15_subsidiarias_topcords_noknots_pares.py
 python3 analisis/16_planificacion_benford_sierra_costa_nudos.py
 python3 analisis/17_redes_interquipu_y_plantillas.py
+
+# Exportar datos derivados para la Demo Interactiva (demo/)
+python3 analisis/18_exportar_datos_demo.py
 ```
 
 Las salidas completas de ejecución se escriben por defecto en `/tmp/quipu-analisis/` (o en la ruta indicada por `QUIPU_OUT_DIR`) para no contaminar el repositorio. Las tablas resumidas derivadas viven en `recursos/equipo/hallazgos/H-00X-.../datos/`.

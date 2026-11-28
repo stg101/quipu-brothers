@@ -6,8 +6,8 @@ El objetivo del evento es lograr un avance verificable en el desciframiento del 
 
 ## Pregunta guía
 
-- **Pregunta principal:** _(por definir — nivel 1, 2 o 3)_
-- **Preguntas secundarias:** _(por definir)_
+- **Pregunta principal:** **Nivel 3** — *¿Cómo demostrar que las correspondencias identificadas responden a una regularidad verificable y no a una coincidencia?*
+- **Preguntas secundarias:** **Nivel 1** (patrones estructurales, numéricos y cromáticos compatibles con el modelo y gramática pan-imperial) y **Nivel 2** (selección y evidencia del Top 5 del género de planificación: `QU0552`, `QU0184`, `QU0242`, `QU0051`, `QU0032`).
 
 | Nivel | Pregunta |
 | --- | --- |
@@ -19,8 +19,9 @@ El objetivo del evento es lograr un avance verificable en el desciframiento del 
 
 ```
 .
-├── analisis/                       # Scripts Python reproducibles (solo lectura sobre el corpus)
+├── analisis/                       # Scripts Python reproducibles (01–18, solo lectura sobre el corpus)
 ├── app/                            # App Node/TS, migraciones Kysely y loader de BD
+├── demo/                           # Demo web interactiva autocontenida (datos derivados, 0 backend)
 ├── infra/                          # Terraform (Postgres privado en GCP) y túnel IAP
 ├── recursos/
 │   ├── oficiales/                  # Referencias oficiales (data/ ignorado por git)
@@ -69,6 +70,11 @@ python3 analisis/14_patrones_modelo_huanuco_nulos.py
 python3 analisis/15_subsidiarias_topcords_noknots_pares.py
 python3 analisis/16_planificacion_benford_sierra_costa_nudos.py
 python3 analisis/17_redes_interquipu_y_plantillas.py
+python3 analisis/18_exportar_datos_demo.py
+
+# 5. Abrir la Demo Interactiva en vivo (sin backend; ver demo/README.md)
+python3 -m http.server 8080 --directory demo
+# Abrir http://localhost:8080 (o directamente demo/index.html en el navegador)
 ```
 
 ## Uso del corpus
@@ -122,8 +128,9 @@ De acuerdo con la sección 9 de las bases, se declara **qué herramientas de IA 
 | Claude Code (Anthropic) | Auditoría de subsidiarias, Top Cords, `no_knots` y pares duplicados (`analisis/15_subsidiarias_topcords_noknots_pares.py`, `H-010`) | Prueba intra-quipu del "efecto 68 azul" y redondez `L1` vs `L2`, auditoría de los `28` quipus con Top Cords (`1/28` suma Locke), demostración de `no_knots` como separadores de borde (`p = 0.002`) y autopsia cromática/constructiva de los pares duplicados (color `0–31%`, deltas `±10` en `QU0094↔QU0571`). |
 | Antigravity / Gemini (Google) | Espectro Benford, contraste Sierra vs. Costa y microestructura de nudos (`analisis/16_planificacion_benford_sierra_costa_nudos.py`, `H-011`) | Construcción del índice Planificación vs. Ejecución Local (validación §4.4: `71.4%` museos Lima/Ica orgánicos), contraste binario Sierra vs. Costa (`R/V`, `L2/L1`, pan-imperialidad `H-007`), medición de la asimetría `L` vs `S` (`16.13×`) y falsación forense del espejismo `Par/Impar ↔ S/Z`. |
 | Antigravity / Gemini (Google) | Detector ciego de redes inter-quipu, anatomía de las 42 plantillas y consolidación Ronda 6 (`analisis/17_redes_interquipu_y_plantillas.py`, `H-010`–`H-012`) | Calibración nula de `4 250` pares/tríos inter-sitio, redescubrimiento ciego de Puruchuco (3 niveles), hallazgo de la 2.ª cadena paralela de Incahuasi (`QU0502→QU0487/QU0499`), certificación de `3` nuevos pares físicos, clasificación operativa de las 42 plantillas de `H-009` (`QU0027` `12:4:2:1`), documentación de `H-010`–`H-012` y empaquetado de `analisis/14`–`17`. |
+| Antigravity / Gemini (Google) | Demo interactiva en vivo y exportador de datos derivados (`analisis/18_exportar_datos_demo.py`, `demo/`) | Creación del exportador solo lectura de métricas derivadas y 10 especímenes de caso de estudio (`demo/data/quipu_demo_bundle.{json,js}`, sin redistribuir el corpus) y desarrollo de la interfaz web autocontenida de 5 vistas (Auditor Anti-Espejismos, Espectro Benford + Top 5, Visualizador SVG cuerda por cuerda, Redes Puruchuco/Incahuasi/24 Pares y Gramática Imperial + Sierra/Costa). |
 
-> Pendiente de declarar conforme se avance: visualización/demo en vivo, slides del pitch, etc.
+> Pendiente de declarar conforme se avance: láminas finales del pitch.
 
 ## Equipo
 
