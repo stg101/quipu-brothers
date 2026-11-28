@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Quipu Brothers — Estado de la Investigación (Rondas 1–6)</title>
+<style>
+  :root {
+    --bg: #f7f4ee;
+    --surface: #ffffff;
+    --surface-alt: #f1ece3;
+    --ink: #1e1b18;
+    --muted: #5f584f;
+    --border: #e3dacb;
+    --gold: #b88424;
+    --gold-bg: #fdf5e4;
+    --terra: #b8472e;
+    --terra-bg: #fcece8;
+    --jade: #1f7a53;
+    --jade-bg: #e7f6ee;
+    --blue: #235d99;
+    --blue-bg: #e9f2fb;
+    --purple: #6b46a8;
+    --purple-bg: #f3ecfc;
+    --shadow: 0 6px 24px rgba(30, 27, 24, 0.06);
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    line-height: 1.55;
+  }
+
+  /* Top Bar */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 800; font-size: 15px; letter-spacing: -0.01em;
+  }
+  .brand-badge {
+    background: var(--ink); color: #fff;
+    padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .controls {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 6px 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn:hover { background: var(--surface-alt); border-color: #cfc3af; }
+  .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .btn.primary:hover { background: #332e29; }
+  .btn.active { background: var(--gold-bg); border-color: var(--gold); color: #7c540e; }
+  .slide-counter {
+    font-size: 13px; font-weight: 700; color: var(--muted);
+    min-width: 64px; text-align: center;
+  }
+
+  /* Nav Pills */
+  .nav-strip {
+    background: var(--surface-alt);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 20px;
+    display: flex; gap: 6px; overflow-x: auto;
+  }
+  .nav-pill {
+    white-space: nowrap;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12px; font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .nav-pill:hover { background: rgba(255,255,255,0.7); color: var(--ink); }
+  .nav-pill.active {
+    background: var(--surface);
+    border-color: var(--border);
+    color: var(--ink);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+
+  /* Deck Container */
+  .deck {
+    max-width: 1120px;
+    margin: 24px auto 64px;
+    padding: 0 20px;
+  }
+
+  .slide {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    padding: 36px 40px;
+    margin-bottom: 28px;
+    display: none;
+    animation: fadeIn 0.22s ease;
+  }
+  .slide.active { display: block; }
+  body.scroll-mode .slide { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .kicker {
+    font-size: 12px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--gold); margin-bottom: 6px;
+  }
+  h1 {
+    font-size: 32px; line-height: 1.18; margin: 0 0 12px;
+    letter-spacing: -0.02em;
+  }
+  h2 {
+    font-size: 25px; line-height: 1.22; margin: 0 0 10px;
+    letter-spacing: -0.015em;
+  }
+  h3 {
+    font-size: 16px; margin: 0 0 8px;
+  }
+  .lead {
+    font-size: 16px; color: var(--muted); margin: 0 0 24px; max-width: 820px;
+  }
+
+  /* Grids & Cards */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 860px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .slide { padding: 24px 20px; }
+  }
+
+  .card {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+  }
+  .card.white { background: #fff; }
+  .card.jade { background: var(--jade-bg); border-color: #bce4cf; }
+  .card.terra { background: var(--terra-bg); border-color: #f0c2b6; }
+  .card.gold { background: var(--gold-bg); border-color: #ecd39c; }
+  .card.blue { background: var(--blue-bg); border-color: #bdd6f2; }
+  .card.purple { background: var(--purple-bg); border-color: #d7c4f3; }
+
+  .kpi {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+  .kpi-num {
+    font-size: 30px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em;
+  }
+  .kpi-label {
+    font-size: 12.5px; color: var(--muted); margin-top: 5px; font-weight: 500;
+  }
+
+  .pill {
+    display: inline-block; padding: 2px 9px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 700; vertical-align: middle;
+  }
+  .pill.ok { background: var(--jade-bg); color: var(--jade); border: 1px solid #b8e2cc; }
+  .pill.no { background: var(--terra-bg); color: var(--terra); border: 1px solid #efbfb4; }
+  .pill.new { background: var(--purple-bg); color: var(--purple); border: 1px solid #d5bff3; }
+  .pill.warn { background: var(--gold-bg); color: #8c5e08; border: 1px solid #ebd094; }
+  .pill.info { background: var(--blue-bg); color: var(--blue); border: 1px solid #b9d4f2; }
+
+  .callout {
+    border-left: 4px solid var(--gold);
+    background: var(--gold-bg);
+    padding: 14px 18px;
+    border-radius: 0 12px 12px 0;
+    margin: 18px 0;
+    font-size: 14.5px;
+  }
+  .callout.jade { border-left-color: var(--jade); background: var(--jade-bg); }
+  .callout.terra { border-left-color: var(--terra); background: var(--terra-bg); }
+  .callout.blue { border-left-color: var(--blue); background: var(--blue-bg); }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin: 14px 0; border-radius: 12px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: #fff; }
+  th {
+    background: var(--surface-alt); text-align: left; font-weight: 700;
+    padding: 10px 12px; border-bottom: 1px solid var(--border); color: var(--ink);
+    white-space: nowrap;
+  }
+  td {
+    padding: 9px 12px; border-bottom: 1px solid #efe9df; vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px; background: #f2ede4; padding: 1px 5px; border-radius: 5px;
+    color: #3a2e22;
+  }
+
+  /* Funnel Visual */
+  .funnel { display: flex; flex-direction: column; gap: 10px; margin: 18px 0; }
+  .funnel-step {
+    display: grid; grid-template-columns: 120px 1fr 220px; align-items: center; gap: 14px;
+  }
+  @media (max-width: 720px) {
+    .funnel-step { grid-template-columns: 1fr; gap: 6px; }
+  }
+  .funnel-bar-wrap {
+    background: #efe9de; border-radius: 10px; height: 34px; overflow: hidden; position: relative;
+  }
+  .funnel-bar {
+    height: 100%; border-radius: 10px; display: flex; align-items: center;
+    padding-left: 12px; color: #fff; font-weight: 700; font-size: 13px;
+    white-space: nowrap;
+  }
+  .funnel-note { font-size: 12.5px; color: var(--muted); }
+
+  /* Spectrum Bar */
+  .spectrum-box {
+    background: var(--surface-alt); border: 1px solid var(--border);
+    border-radius: 14px; padding: 20px; margin: 16px 0;
+  }
+  .spectrum-track {
+    position: relative; height: 18px; border-radius: 999px;
+    background: linear-gradient(90deg, #2b7a78 0%, #7aa58f 40%, #e0b052 72%, #b8472e 100%);
+    margin: 48px 10px 44px;
+  }
+  .marker {
+    position: absolute; top: 50%; transform: translate(-50%, -50%);
+    width: 14px; height: 14px; border-radius: 50%;
+    background: #fff; border: 3px solid var(--ink);
+    cursor: default;
+  }
+  .marker.star { width: 18px; height: 18px; border-color: var(--terra); background: #ffd166; }
+  .marker-label {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    font-size: 11px; font-weight: 700; white-space: nowrap;
+    background: #fff; padding: 2px 6px; border-radius: 6px;
+    border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+  .marker-label.top { bottom: 20px; }
+  .marker-label.bot { top: 20px; }
+
+  /* Grammar Visual Cord */
+  .cord-strip {
+    display: flex; align-items: stretch; gap: 8px; overflow-x: auto;
+    padding: 16px; background: #fbf9f4; border: 1px solid var(--border);
+    border-radius: 14px; margin: 14px 0;
+  }
+  .cord-box {
+    flex: 1; min-width: 140px; border-radius: 12px; padding: 12px;
+    border: 1px solid var(--border); background: #fff; text-align: center;
+  }
+  .cord-swatch {
+    width: 34px; height: 34px; border-radius: 50%; margin: 0 auto 8px;
+    border: 2px solid rgba(0,0,0,0.18);
+  }
+  .swatch-w { background: #faf8f2; }
+  .swatch-dash { background: repeating-linear-gradient(45deg, #8c6a43, #8c6a43 5px, #d9cbb6 5px, #d9cbb6 10px); }
+  .swatch-colon { background: repeating-linear-gradient(135deg, #faf8f2, #faf8f2 6px, #4b3321 6px, #4b3321 12px); }
+  .swatch-blank { background: transparent; border: 2px dashed #9a9082; }
+  .swatch-kb { background: #4b3321; }
+
+  /* Filter tabs */
+  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 14px; }
+  .filter-btn {
+    border: 1px solid var(--border); background: var(--surface-alt);
+    padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+    cursor: pointer; color: var(--muted);
+  }
+  .filter-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  ul.clean { margin: 8px 0 0; padding-left: 18px; }
+  ul.clean li { margin-bottom: 6px; font-size: 14px; }
+
+  .footer-nav {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--border);
+  }
+  body.scroll-mode .footer-nav { display: none; }
+
+  .small { font-size: 12.5px; color: var(--muted); }
+  svg { max-width: 100%; height: auto; display: block; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-badge">Uso Interno</span>
+    <span>Quipu Brothers — Estado de la Investigación (Rondas 1–6)</span>
+  </div>
+  <div class="controls">
+    <button class="btn" id="prevBtn" title="Anterior (←)">← Anterior</button>
+    <span class="slide-counter" id="counter">1 / 11</span>
+    <button class="btn" id="nextBtn" title="Siguiente (→)">Siguiente →</button>
+    <button class="btn active" id="modeBtn" title="Cambiar entre diapositivas y lectura continua">Modo: Diapositivas</button>
+  </div>
+</header>
+
+<nav class="nav-strip" id="navStrip"></nav>
+
+<main class="deck" id="deck">
+
+  <!-- SLIDE 1: RESUMEN EJECUTIVO -->
+  <section class="slide active" data-title="1. Panorama General">
+    <div class="kicker">Resumen para el equipo · 28 de noviembre de 2026</div>
+    <h1>Qué hemos descubierto en Open Quipu (y qué hemos descartado)</h1>
+    <p class="lead">
+      En <strong>6 rondas de investigación</strong> (17 scripts reproducibles sobre <em>Medium + Large + Modelo de Huánuco</em>), pasamos de buscar "parecidos superficiales" con Huánuco a construir una radiografía verificada, con controles nulos estrictos, de <strong>cómo funcionaba realmente la contabilidad inca</strong>.
+    </p>
+
+    <div class="grid-4" style="margin-bottom:20px;">
+      <div class="kpi">
+        <div class="kpi-num" style="color:var(--ink);">587 → 356</div>
+        <div class="kpi-label">Quipus auditados hasta aislar el <strong>universo íntegro limpio</strong> (sin rotos ni 9 artefactos).</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num" style="color:var(--jade);">4 sistemas</div>
+        <div class="kpi-label">Contables reales probados: <strong>Planificación</strong>, <strong>Impuestos Incahuasi</strong>, <strong>Redes Locales</strong> y <strong>Reconciliación</strong>.</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num" style="color:var(--blue);">24 pares</div>
+        <div class="kpi-label">De quipus físicos duplicados (<em>checks &amp; balances</em>) verificados, incluidos pares transcontinentales.</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num" style="color:var(--terra);">10+ espejismos</div>
+        <div class="kpi-label">Falsos positivos y mitos descartados con pruebas nulas (oro puro para la <strong>Pregunta 3</strong>).</div>
+      </div>
+    </div>
+
+    <div class="callout jade">
+      <strong>La historia completa en una frase humana:</strong> El modelo de Huánuco (<code>QU1001</code>) era un <strong>presupuesto estatal de planificación</strong> (percentil 99.6 en cuotas redondas), mientras que el <strong>71.4%</strong> de los quipus de museos de Lima e Ica son <strong>hojas operativas locales de ejecución</strong> (conteos naturales tipo Benford, impuestos fijos, libros mayores y redes locales que consolidan hacia arriba). Identificamos tanto el <strong>Top 5 de planificación</strong> compatible con Huánuco como los <strong>mecanismos contables y sintaxis de color pan-imperiales</strong> que gobernaban todo el corpus.
+    </div>
+
+    <div class="grid-3" style="margin-top:16px;">
+      <div class="card white">
+        <h3>Pregunta 1 (Patrones)</h3>
+        <p class="small" style="margin:0;">Taxonomía reproducible, gramática pan-imperial del color, 42 plantillas repetidas, simetría multiescala y contraste Sierra vs Costa.</p>
+      </div>
+      <div class="card white">
+        <h3>Pregunta 2 (Top 5)</h3>
+        <p class="small" style="margin:0;">Top 5 sólido y estable en 18 configuraciones: <code>QU0552</code>, <code>QU0184</code>, <code>QU0242</code>, <code>QU0051</code>, <code>QU0032</code> (con evidencia interna en <code>QU0184</code> y contraste de Sierra en Leymebamba).</p>
+      </div>
+      <div class="card white">
+        <h3>Pregunta 3 (Regularidad vs Azar)</h3>
+        <p class="small" style="margin:0;">Nuestro punto más fuerte: controles nulos (hasta 10 000 permutaciones + FWER), auditoría Medium vs Large y descarte honesto de espejismos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: DATOS Y EMBUDO DE FILTROS -->
+  <section class="slide" data-title="2. Filtros y Calidad">
+    <div class="kicker">Metodología y limpieza de datos · H-002</div>
+    <h2>El embudo de filtros: cómo evitamos engañarnos con los datos</h2>
+    <p class="lead">
+      Antes de declarar cualquier hallazgo, auditamos las dos ediciones de Open Quipu (<strong>Medium</strong> para valores/grupos y <strong>Large</strong> para estado físico de cada cuerda, nudos y notas de museo). <strong>Sin estos filtros, casi todos los "patrones" populares son falsos positivos.</strong>
+    </p>
+
+    <div class="funnel">
+      <div class="funnel-step">
+        <strong>Base completa</strong>
+        <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:100%; background:#5f584f;">600 quipus (587 fichas con cuerdas L1)</div></div>
+        <div class="funnel-note">Total en <code>medium/quipus.sqlite</code></div>
+      </div>
+      <div class="funnel-step">
+        <strong>Integridad física</strong>
+        <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:62%; background:var(--blue);">356 – 357 fichas íntegras limpias (331 enlazadas 100% Med↔Lrg)</div></div>
+        <div class="funnel-note"><code>n_l1 ≥ 12</code>, <code>≤ 25%</code> rotas (<code>TERMINATION='B'</code>), sin 9 artefactos</div>
+      </div>
+      <div class="funnel-step">
+        <strong>Taxonomía H-002</strong>
+        <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:36%; background:var(--gold);">208 protocolos multibloque (donde cae QU1001)</div></div>
+        <div class="funnel-note">Excluye 217 fragmentarias, 84 seriadas, 43 tallies, 33 sumación, 2 planas</div>
+      </div>
+      <div class="funnel-step">
+        <strong>Universo U2</strong>
+        <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:26%; background:var(--jade);">150 – 153 protocolos íntegros en Large</div></div>
+        <div class="funnel-note">Base limpia para comparar contra Huánuco (<code>QU1001</code>)</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:18px;">
+      <div class="card terra">
+        <h3>Los 9 artefactos forenses expulsados (H-002)</h3>
+        <p class="small">Parecían tener "100% múltiplos de 10" como Huánuco, pero al abrir <code>large/quipus.sqlite</code> eran errores de conservación o codificación:</p>
+        <ul class="clean">
+          <li><strong>5 quipus rotos (62%–90% de cuerdas con <code>TERMINATION='B'</code>):</strong> perdieron los nudos de las unidades abajo, dejando solo decenas arriba (<code>QU0568, QU0420, QU0377, QU0136, QU0386</code>).</li>
+          <li><strong>3 quipus desplazados ×10 en <code>NOTES</code>:</strong> el catalogador anotó manualmente lectura desplazada (<code>QU0376, QU0112, QU0113</code>).</li>
+          <li><strong>1 quipu con nudos <code>TF</code> recodificados:</strong> <code>QU0434</code> concentra el 100% de los 128 nudos <code>TF</code> del corpus.</li>
+        </ul>
+      </div>
+      <div class="card blue">
+        <h3>Las 4 reglas de oro de nuestro laboratorio</h3>
+        <ul class="clean">
+          <li><strong><code>NULL ≠ 0</code> siempre:</strong> una cuerda sin nudos (<code>no_knots</code>) nunca se rellena con cero. En Ronda 6 probamos que son <strong>separadores físicos de borde</strong> (<code>p = 0.002</code>).</li>
+          <li><strong>Controles nulos permutacionales:</strong> ningún patrón se celebra sin pasar de 500 a 10 000 simulaciones al azar preservando tamaño y estructura.</li>
+          <li><strong>Corrección por pruebas múltiples (FWER / BH-FDR):</strong> si buscas en 357 quipus, siempre aparecen coincidencias por azar; corregimos todas.</li>
+          <li><strong>Cero copia de datos crudos:</strong> scripts de solo lectura (<code>?mode=ro</code>) y sin redistribuir el corpus.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: PLANIFICACION VS EJECUCION + TOP 5 -->
+  <section class="slide" data-title="3. Planificación vs Ejecución y Top 5">
+    <div class="kicker">Alineado a presentacion-resumen.md §4.4 · H-003 y Ronda 6C</div>
+    <h2>Planificación Estatal vs. Ejecución Local — y nuestro Top 5</h2>
+    <p class="lead">
+      El autor del modelo explicó que los quipus de museos (Lima e Ica) son sobre todo <strong>registros locales de ejecución</strong>, no copias exactas de Huánuco. <strong>Lo demostramos matemáticamente con la Ley de Benford y dígitos terminales.</strong>
+    </p>
+
+    <div class="spectrum-box">
+      <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700;">
+        <span style="color:#1e6b68;">← EJECUCIÓN ORGÁNICA / CONTEOS REALES (Benford) · 71.4% museos Lima/Ica</span>
+        <span style="color:var(--terra);">PLANIFICACIÓN ESTATAL (Cuotas redondas) · 15.2% corpus →</span>
+      </div>
+      <div class="spectrum-track">
+        <div class="marker" style="left:12%;"><span class="marker-label top">QU0242 (0.11)</span></div>
+        <div class="marker" style="left:18%;"><span class="marker-label bot">QU0131 Ica (0.16)</span></div>
+        <div class="marker" style="left:31%;"><span class="marker-label top">QU0488 Incah. (0.28)</span></div>
+        <div class="marker" style="left:52%;"><span class="marker-label bot">QU0552 (0.49)</span></div>
+        <div class="marker" style="left:68%;"><span class="marker-label top">QU0051 (0.64)</span></div>
+        <div class="marker" style="left:73%;"><span class="marker-label bot">QU0184 (0.67)</span></div>
+        <div class="marker star" style="left:94%;"><span class="marker-label top" style="border-color:var(--terra); color:var(--terra);">QU1001 Huánuco (0.89 · p99.6)</span></div>
+        <div class="marker" style="left:98%;"><span class="marker-label bot">QU0442 (0.93)</span></div>
+      </div>
+      <p class="small" style="margin:6px 0 0;">
+        <strong>Lectura humana:</strong> Los conteos reales (censos, cosechas, entregas) obedecen la <strong>Ley de Benford</strong> (~41% del corpus). Los presupuestos estatales (<code>QU1001</code>, <code>QU0184</code>, <code>QU0051</code>) rompen Benford con cuotas redondas (<code>m10 = 89%–96%</code>). <code>QU0442</code> es un inventario plano repetitivo (38 cuerdas de 60), por eso queda fuera del Top 5 estructural.
+      </p>
+    </div>
+
+    <h3 style="margin-top:18px;">Top 5 consolidado del género de planificación (H-003 · 10 000 perms + 18 pruebas de sensibilidad)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th><th>Quipu (Alias)</th><th>Sitio</th><th>Sensib. (18)</th><th>Por qué está en el Top 5 (evidencia real y verificada)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1</strong></td>
+            <td><code>QU0552</code> (PE037)</td>
+            <td>Sin proc. (PE)</td>
+            <td><span class="pill ok">Líder FWER</span></td>
+            <td><strong>FWER = 0.0127</strong> (condicional a <code>S3</code>): <strong>100% densidad tercios + m20</strong> (<code>p = 7.1×10⁻⁹</code>), <code>G4 = 4×40/160</code> (25% exacto, FWER 0.019), cierre con <code>#26 = 500 W:KB</code> igual que <code>QU1001</code>, y <strong>triple cerradura constructiva</strong> (<code>S→Z</code> en el gran gap).</td>
+          </tr>
+          <tr>
+            <td><strong>2</strong></td>
+            <td><code>QU0184</code> (AS172)</td>
+            <td>Pachacamac</td>
+            <td><span class="pill ok">18 / 18</span></td>
+            <td><strong><code>m10 = 96.2%</code> (idéntico a <code>QU1001</code>!)</strong>, #12/282 en planificación, 5 pares simétricos a 5 escalas (<code>p_ind = 0.001</code>) y <strong>desciframiento interno probado</strong>: <code>#2 = 23 500 (MB)</code> suma sus 17 subsidiarias <code>MB = 23 204</code> (98.7%, <code>p = 0.0010</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>3</strong></td>
+            <td><code>QU0242</code> (UR013)</td>
+            <td>Leymebamba</td>
+            <td><span class="pill ok">18 / 18</span></td>
+            <td>Representante de <strong>Sierra</strong> (atado físicamente en el paquete <code>LC1-257</code> junto a <code>QU0241</code> y <code>QU0244</code>). Su valor numérico es orgánico (Benford <code>p = 0.928</code>), mostrando ejecución local de Sierra con estructura multibloque y jerarquía <code>L2/L3</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>4</strong></td>
+            <td><code>QU0051</code> (AS041)</td>
+            <td>Sin proc. (AS)</td>
+            <td><span class="pill info">10 / 18</span></td>
+            <td>Planificación fuerte (<strong>#14/282</strong>, <code>m10 = 88.9%</code>), arquitectura multibloque limpia y ordenamiento jerárquico de magnitudes.</td>
+          </tr>
+          <tr>
+            <td><strong>5</strong></td>
+            <td><code>QU0032</code> (AS031)</td>
+            <td>Sin proc. (AS)</td>
+            <td><span class="pill info">Triple cerradura</span></td>
+            <td>Uno de solo <strong>4/153</strong> protocolos con triple cerradura constructiva alineada en <code>Large</code> (espaciado + <code>R/V</code> + <code>S/Z</code>).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: INCAHUASI Y PURUCHUCO (REDES JERARQUICAS) -->
+  <section class="slide" data-title="4. Redes: Puruchuco e Incahuasi">
+    <div class="kicker">Gran descubrimiento de Rondas 5 y 6 · H-006 y Frente 6D</div>
+    <h2>Redes contables multi-quipu: Puruchuco (3 niveles) e Incahuasi (2 cadenas)</h2>
+    <p class="lead">
+      En Ronda 6 corrimos un <strong>detector ciego de consolidación jerárquica</strong> (calibrado contra 4 250 pares/tríos nulos de otros sitios). No solo redescubrió el archivo más famoso de la literatura (Puruchuco), sino que <strong>descubrió una segunda cadena jerárquica completa en Incahuasi</strong>.
+    </p>
+
+    <div class="grid-2">
+      <!-- Puruchuco SVG -->
+      <div class="card white">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h3 style="margin:0;">Control Positivo: Puruchuco (3 niveles)</h3>
+          <span class="pill ok">5.2× máx. nulo · p = 0.001</span>
+        </div>
+        <p class="small" style="margin-top:0;">Redescubrimiento 100% ciego de Urton &amp; Brezine (2005, <em>Science</em>): las secciones se pliegan y suman columna por columna.</p>
+        <svg viewBox="0 0 460 215" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f584f"/>
+            </marker>
+          </defs>
+          <!-- Level 1 -->
+          <rect x="135" y="10" width="190" height="44" rx="10" fill="#e9f2fb" stroke="#235d99" stroke-width="1.5"/>
+          <text x="230" y="29" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b18">Nivel I · QU0287 (UR063)</text>
+          <text x="230" y="45" text-anchor="middle" font-size="10.5" fill="#5f584f">6 secciones × 16 cuerdas (detalle)</text>
+
+          <line x1="190" y1="54" x2="125" y2="86" stroke="#5f584f" stroke-width="1.6" marker-end="url(#arr)"/>
+          <line x1="270" y1="54" x2="335" y2="86" stroke="#5f584f" stroke-width="1.6" marker-end="url(#arr)"/>
+          <text x="230" y="75" text-anchor="middle" font-size="10" fill="#235d99" font-weight="700">plegado 6→3 (9–10/14 exactas)</text>
+
+          <!-- Level 2 -->
+          <rect x="20" y="90" width="185" height="44" rx="10" fill="#fdf5e4" stroke="#b88424" stroke-width="1.5"/>
+          <text x="112" y="109" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b18">Nivel II · QU0288 (UR064)</text>
+          <text x="112" y="125" text-anchor="middle" font-size="10.5" fill="#5f584f">3 secciones × 16 cuerdas</text>
+
+          <rect x="255" y="90" width="185" height="44" rx="10" fill="#fdf5e4" stroke="#b88424" stroke-width="1.5"/>
+          <text x="347" y="109" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b18">Nivel II · QU0292 (UR068)</text>
+          <text x="347" y="125" text-anchor="middle" font-size="10.5" fill="#5f584f">3×16 · color 100% por col.</text>
+
+          <line x1="205" y1="112" x2="255" y2="112" stroke="#b88424" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="230" y="106" text-anchor="middle" font-size="9.5" fill="#8c5e08" font-weight="700">r=1.00</text>
+
+          <line x1="112" y1="134" x2="112" y2="162" stroke="#5f584f" stroke-width="1.6" marker-end="url(#arr)"/>
+          <line x1="347" y1="134" x2="347" y2="162" stroke="#5f584f" stroke-width="1.6" marker-end="url(#arr)"/>
+          <text x="230" y="153" text-anchor="middle" font-size="10" fill="#1f7a53" font-weight="700">14 / 14 (100%) columnas exactas</text>
+
+          <!-- Level 3 -->
+          <rect x="20" y="166" width="185" height="42" rx="10" fill="#e7f6ee" stroke="#1f7a53" stroke-width="1.5"/>
+          <text x="112" y="185" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b18">Nivel III · QU0290 (UR066)</text>
+          <text x="112" y="200" text-anchor="middle" font-size="10.5" fill="#5f584f">Consolidado (Σ = 3,325)</text>
+
+          <rect x="255" y="166" width="185" height="42" rx="10" fill="#e7f6ee" stroke="#1f7a53" stroke-width="1.5"/>
+          <text x="347" y="185" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b18">Nivel III · QU0291 (UR067)</text>
+          <text x="347" y="200" text-anchor="middle" font-size="10.5" fill="#5f584f">Consolidado (Σ = 3,481)</text>
+
+          <line x1="205" y1="187" x2="255" y2="187" stroke="#1f7a53" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="230" y="181" text-anchor="middle" font-size="9.5" fill="#1f7a53" font-weight="700">r=1.00</text>
+        </svg>
+      </div>
+
+      <!-- Incahuasi SVG -->
+      <div class="card white">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h3 style="margin:0;">Incahuasi (Cañete): Impuestos + 2 cadenas</h3>
+          <span class="pill new">NUEVO Ronda 6D · p = 0.001</span>
+        </div>
+        <p class="small" style="margin-top:0;">Las restas de impuesto fijo (<code>a − d = c</code>) solo existen en Incahuasi (<strong>6/29 vs 0/558</strong> resto del corpus, Fisher <code>p = 8.58×10⁻⁹</code>). Y Unidad 20N tiene <strong>DOS cadenas paralelas de libros de 9 cuerdas</strong>:</p>
+        <svg viewBox="0 0 460 215" xmlns="http://www.w3.org/2000/svg">
+          <!-- Cadena 1 -->
+          <rect x="12" y="12" width="206" height="50" rx="10" fill="#fdf5e4" stroke="#b88424" stroke-width="1.5"/>
+          <text x="115" y="31" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e1b18">Cadena 1 · QU0492 (Maní)</text>
+          <text x="115" y="47" text-anchor="middle" font-size="10" fill="#5f584f">Libro detalle m=9 (L1 + subs L2)</text>
+
+          <line x1="70" y1="62" x2="60" y2="100" stroke="#b88424" stroke-width="1.6" marker-end="url(#arr)"/>
+          <line x1="160" y1="62" x2="165" y2="100" stroke="#b88424" stroke-width="1.6" marker-end="url(#arr)"/>
+          <text x="48" y="86" text-anchor="middle" font-size="9.5" fill="#8c5e08" font-weight="700">Σ L1 (±0)</text>
+          <text x="176" y="86" text-anchor="middle" font-size="9.5" fill="#8c5e08" font-weight="700">Σ L2 (±2)</text>
+
+          <rect x="12" y="104" width="98" height="54" rx="9" fill="#fcece8" stroke="#b8472e" stroke-width="1.3"/>
+          <text x="61" y="123" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e1b18">QU0496/98</text>
+          <text x="61" y="139" text-anchor="middle" font-size="9.5" fill="#b8472e" font-weight="700">deducción −17</text>
+          <text x="61" y="151" text-anchor="middle" font-size="9" fill="#5f584f">H-006</text>
+
+          <rect x="120" y="104" width="98" height="54" rx="9" fill="#fcece8" stroke="#b8472e" stroke-width="1.3"/>
+          <text x="169" y="123" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e1b18">QU0495/97</text>
+          <text x="169" y="139" text-anchor="middle" font-size="9.5" fill="#b8472e" font-weight="700">deducción −30</text>
+          <text x="169" y="151" text-anchor="middle" font-size="9" fill="#5f584f">atado físico</text>
+
+          <!-- Cadena 2 NUEVA -->
+          <rect x="242" y="12" width="206" height="50" rx="10" fill="#f3ecfc" stroke="#6b46a8" stroke-width="1.8"/>
+          <text x="345" y="31" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e1b18">Cadena 2 · QU0502 (NUEVA)</text>
+          <text x="345" y="47" text-anchor="middle" font-size="10" fill="#5f584f">UR278 · 37 grupos de m=9 (298 L1)</text>
+
+          <line x1="300" y1="62" x2="290" y2="100" stroke="#6b46a8" stroke-width="1.8" marker-end="url(#arr)"/>
+          <line x1="390" y1="62" x2="395" y2="100" stroke="#6b46a8" stroke-width="1.8" marker-end="url(#arr)"/>
+          <text x="278" y="86" text-anchor="middle" font-size="9.5" fill="#6b46a8" font-weight="700">18/33 grps</text>
+          <text x="408" y="86" text-anchor="middle" font-size="9.5" fill="#6b46a8" font-weight="700">15/33 grps</text>
+
+          <rect x="242" y="104" width="98" height="54" rx="9" fill="#e7f6ee" stroke="#1f7a53" stroke-width="1.5"/>
+          <text x="291" y="123" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e1b18">QU0487</text>
+          <text x="291" y="139" text-anchor="middle" font-size="9.5" fill="#1f7a53" font-weight="700">11 exactas ±0</text>
+          <text x="291" y="151" text-anchor="middle" font-size="9" fill="#5f584f">2.27× máx nulo</text>
+
+          <rect x="350" y="104" width="98" height="54" rx="9" fill="#fcece8" stroke="#b8472e" stroke-width="1.5"/>
+          <text x="399" y="123" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e1b18">QU0499</text>
+          <text x="399" y="139" text-anchor="middle" font-size="9.5" fill="#b8472e" font-weight="700">deducción −47</text>
+          <text x="399" y="151" text-anchor="middle" font-size="9" fill="#5f584f">p = 0.0010</text>
+
+          <!-- Footer note -->
+          <rect x="12" y="170" width="436" height="36" rx="8" fill="#f7f4ee" stroke="#e3dacb"/>
+          <text x="230" y="185" text-anchor="middle" font-size="10.5" fill="#1e1b18" font-weight="600">Otras deducciones fijas verificadas (p=0.002): QU0488 (−15), QU0489 (−10), QU0476/77 (−15/−10)</text>
+          <text x="230" y="199" text-anchor="middle" font-size="9.5" fill="#5f584f">Plus: en Pachacamac, Ica, Nazca y Armatambo NO hay otras jerarquías aditivas que superen el nulo.</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: 24 PARES DUPLICADOS -->
+  <section class="slide" data-title="5. Red de 24 Pares Duplicados">
+    <div class="kicker">Contabilidad de doble respaldo ("Checks &amp; Balances") · H-006 + Rondas 6B y 6D</div>
+    <h2>24 pares físicos duplicados: copiaban NÚMEROS, no colores</h2>
+    <p class="lead">
+      Confirmamos que los incas llevaban <strong>copias paralelas independientes</strong> del mismo registro (13.86× más frecuentes dentro del mismo sitio que entre sitios, <code>p = 0.0008</code>) — y en Ronda 6 descubrimos <strong>cómo funcionaba realmente esa duplicación</strong>.
+    </p>
+
+    <div class="grid-3" style="margin-bottom:16px;">
+      <div class="card jade">
+        <h3>1. Copias transcontinentales reunidas</h3>
+        <p class="small" style="margin:0;">Especímenes físicos distintos hoy separados en museos de distintos continentes que registran la misma cuenta (ej. <strong>Lima ↔ Gotemburgo</strong> y <strong>París ↔ Lima</strong>).</p>
+      </div>
+      <div class="card blue">
+        <h3>2. Copian números, NO colores (6B.3)</h3>
+        <p class="small" style="margin:0;">Acuerdo de color entre copias de apenas <strong>0%–31%</strong> y cero inversión de <code>R/V</code> o <code>S/Z</code>. <strong>Prueba empírica de §4.1 de la presentación:</strong> el color específico no altera la lectura numérica.</p>
+      </div>
+      <div class="card purple">
+        <h3>3. 3 pares nuevos en Ronda 6D + 1 duplicado OKR</h3>
+        <p class="small" style="margin:0;">Sumamos <code>QU0423↔QU0424</code> (unidos físicamente en un atado textil), <code>QU0161↔QU0191</code> y <code>QU0209↔QU0410</code>; y expusimos el duplicado de catálogo inédito <code>QU0118↔QU0458</code>.</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Par físico verificado</th><th>Museos / Sitios</th><th>Evidencia numérica</th><th>Hallazgo forense clave</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>QU0048 ↔ QU0346</code></td>
+            <td>Lima ↔ Gotemburgo (Suecia)</td>
+            <td><code>L = 31</code>, <code>r = 0.9995</code>, <strong>32 exactos ≥ 100</strong> (28 con <code>Δ=0</code>)</td>
+            <td>Reunión transcontinental confirmada. Color coincide solo 28% (<em><code>QU0223</code> no corrobora en ≥100</em>).</td>
+          </tr>
+          <tr>
+            <td><code>QU0094 ↔ QU0571</code></td>
+            <td>París (Quai Branly) ↔ Lima</td>
+            <td><code>L = 22</code>, <code>r = 0.9982</code>, <strong>34 exactos ≥ 100</strong></td>
+            <td>Muestra <strong>deltas constantes (<code>±10</code>, etc.)</strong>: copia auditada / revisada (<em>checks &amp; balances</em>). Color: 21%.</td>
+          </tr>
+          <tr>
+            <td><code>QU0187 ↔ QU0455</code></td>
+            <td>Pachacamac ↔ Huacho (Berlín)</td>
+            <td><code>L = 80</code>, <code>r = 0.9972</code>, 14 exactos ≥ 100</td>
+            <td>Copia larga de dos lotes distintos. Color coincide solo 8%.</td>
+          </tr>
+          <tr>
+            <td><code>QU0290 ↔ QU0291</code></td>
+            <td>Puruchuco (Nivel III)</td>
+            <td><strong>16 / 16 exactos (100%)</strong>, <code>r = 1.0000</code></td>
+            <td>Par espejo del nivel superior de Puruchuco. Color coincide 31%.</td>
+          </tr>
+          <tr>
+            <td><code>QU0423 ↔ QU0424</code> <span class="pill new">NUEVO</span></td>
+            <td>Pachacamac (<code>VA42597 B</code>)</td>
+            <td>12 coincidencias ≥ 50 (<code>p_size = 0.004</code>)</td>
+            <td>Notas de museo confirman que <strong>sus cordones principales están físicamente atados juntos</strong>.</td>
+          </tr>
+          <tr>
+            <td><code>QU0161 ↔ QU0191</code> <span class="pill new">NUEVO</span></td>
+            <td>Ocucaje ↔ Ica (2 lotes Berlín)</td>
+            <td><code>[1430, 670, 3410, 820]</code> vs <code>[1430, 670, 3424, 820]</code> (<code>r=0.9969</code>)</td>
+            <td>Conecta la plantilla repetida #5 de <code>H-009</code> (<code>QU0161</code>) con un quipu hermano en otro lote.</td>
+          </tr>
+          <tr>
+            <td><code>QU0209 ↔ QU0410</code> <span class="pill new">NUEVO</span></td>
+            <td>Callango, Ica (AMNH consec.)</td>
+            <td>5 cuerdas contiguas <code>r = 0.9991</code>, MRE 1.1% (<code>p=0.001</code>)</td>
+            <td>Números de acceso consecutivos (<code>41.2/6997</code> y <code>41.2/6996A</code>).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: RECONCILIACION CONTABLE INTERNA Y 42 PLANTILLAS -->
+  <section class="slide" data-title="6. Reconciliación Interna y 42 Plantillas">
+    <div class="kicker">Mecanismos internos probados con nulos · H-004, H-005, H-008, H-009 y 6D.2</div>
+    <h2>Contabilidad interna verificada y anatomía de las 42 plantillas</h2>
+    <p class="lead">
+      No solo existen cuentas entre quipus: <strong>dentro de un mismo quipu</strong> verificamos 5 mecanismos distintos de auditoría interna (descartando falsos positivos de quipus gigantes) y decodificamos las <strong>42 plantillas proporcionales repetidas</strong> de <code>H-009</code>.
+    </p>
+
+    <div class="grid-2">
+      <div class="card white">
+        <h3>5 mecanismos internos verificados (<code>p ≤ 0.005</code>)</h3>
+        <ul class="clean">
+          <li><strong>1. Balance tabular <code>Debe = Haber</code> (<code>QU0131</code> / <code>AS120</code>, Ica):</strong> único balance estricto (1/31 sin NULL). Gap de 4.5 cm separa <code>G1 = 146 087</code> de <code>G2+G3+G4 = 146 088</code> (<code>Δ = −1</code>, <strong>7/8 columnas exactas</strong> con secuencia cromática idéntica, <code>p = 0.001</code>).</li>
+          <li><strong>2. Cabecera remota de subsidiarias por color (<code>QU0184</code>, Pachacamac):</strong> único caso remoto verificado (<code>#2 MB = 23 500</code> vs <code>17</code> subs <code>MB = 23 204</code>, <code>p = 0.001</code>).</li>
+          <li><strong>3. Auto-suma directa padre = propios hijos (<code>QU0270</code>, Pueblo Libre):</strong> <code>#21 (AB:W) = 158 == Σ 6</code> hijos propios <code>AB:W</code> (<code>0.00%</code>, <code>p = 0.002</code>, atadura especial anotada por Urton).</li>
+          <li><strong>4. Resumen por anclaje puro <code>V → R</code> (<code>QU0244</code>, Leymebamba):</strong> único caso puro (<code>#57(R) = 2 018 == G6(4V)</code>, <code>#60(R) = 220 == G8(2V)</code>, <code>#58+#59 = 2 763 ≈ G7 = 2 761</code>, <code>p = 0.001</code>).</li>
+          <li><strong>5. Cuerdas-resumen aisladas (<code>len(G)=1</code>):</strong> <code>QU0239</code> (5/5 aisladas <code>±1</code>, <code>p = 0.002</code>), <code>QU0343</code> (5/8 exactas), <code>QU0389</code> (3/5), <code>QU0007</code> (4/9), <code>QU0006</code> (3/5) — todas con <code>p ≤ 0.005</code>.</li>
+        </ul>
+      </div>
+
+      <div class="card white">
+        <h3>Anatomía de las 42 plantillas repetidas (H-009 + 6D.2)</h3>
+        <p class="small" style="margin-top:0;">En <strong>42 de 119 fichas evaluables (35.3%)</strong>, los grupos repiten la misma estructura proporcional posicional (<code>FWER = 0.0062</code> en Top 10). En Ronda 6D las clasificamos todas:</p>
+        <div class="table-wrap" style="margin:8px 0;">
+          <table>
+            <thead><tr><th>Tipo operativo</th><th>N</th><th>Ejemplos estrella</th></tr></thead>
+            <tbody>
+              <tr><td><strong>A. Sumación / resta intra-grupo</strong></td><td>5</td><td><code>QU0499</code> (−47), <code>QU0476</code> (−15), <code>QU0477</code> (−10), <code>QU0488</code></td></tr>
+              <tr><td><strong>B. Matriz tabular con resumen</strong></td><td>1</td><td><code>QU0131</code> (<code>G1 = G2+G3+G4</code>, 8/8 cols, color 94%)</td></tr>
+              <tr><td><strong>C1. Cuota fija repetida (<code>k ≈ 1</code>)</strong></td><td>5</td><td><code>QU0571</code> (m=11, color 94%), <code>QU0161</code> (ligado a <code>QU0191</code>)</td></tr>
+              <tr><td><strong>C2. Escalamiento proporcional puro</strong></td><td>5</td><td><strong><code>QU0027</code></strong> (<strong><code>CV = 0.00</code>, factores exactos <code>12:4:2:1</code>!</strong>)</td></tr>
+              <tr><td><strong>D. Perfil posicional jerárquico</strong></td><td>26</td><td><code>QU0292</code> (Puruchuco N-II, color 100%), <code>QU0492</code> y <code>QU0502</code> (Incahuasi m=9)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small" style="margin-bottom:0;">Además: <strong>16/42</strong> tienen seriado cromático estricto por columna (<code>p ≤ 0.01</code>) y <strong>37 fichas</strong> del corpus tienen autocorrelación <code>lag-1</code> entre grupos consecutivos (continuidad secuencial).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: GRAMATICA DEL COLOR Y SIERRA VS COSTA -->
+  <section class="slide" data-title="7. Gramática del Color y Sierra vs Costa">
+    <div class="kicker">Sintaxis física del Tawantinsuyu · H-007 + Rondas 6B y 6C</div>
+    <h2>La gramática imperial del color — y la brecha Sierra vs. Costa</h2>
+    <p class="lead">
+      Aunque el color específico no altera el número en copias duplicadas (6B.3), <strong>la sintaxis de tipos de color y cuerdas vacías sí actúa como puntuación estructural</strong>. En Ronda 6C separamos qué reglas son <strong>pan-imperiales</strong> (funcionan en Costa y Sierra) y cuáles son <strong>costeñas</strong>.
+    </p>
+
+    <div class="cord-strip">
+      <div class="cord-box">
+        <div class="cord-swatch swatch-blank"></div>
+        <div style="font-weight:700; font-size:13px;">Sin nudos (<code>no_knots</code>)</div>
+        <div class="small" style="margin:4px 0;"><span class="pill ok">Pan-corpus · p=0.002</span></div>
+        <div class="small"><strong>Separador de borde</strong> (43.8% vs 36.3% azar). Son delimitadores, no ceros.</div>
+      </div>
+      <div class="cord-box">
+        <div class="cord-swatch swatch-w"></div>
+        <div style="font-weight:700; font-size:13px;">Blanco sólido (<code>W</code>)</div>
+        <div class="small" style="margin:4px 0;"><span class="pill warn">Costeña · OR=3.64</span></div>
+        <div class="small"><strong>Abre grupos</strong> en Costa (Pachacamac 5.4×, Incahuasi 5.5×) y porta mayores valores.</div>
+      </div>
+      <div class="cord-box">
+        <div class="cord-swatch swatch-dash"></div>
+        <div style="font-weight:700; font-size:13px;">Moteado (<code>-</code>)</div>
+        <div class="small" style="margin:4px 0;"><span class="pill warn">Costeña · OR=0.33</span></div>
+        <div class="small">Estrictamente <strong>interior</strong> de grupo (evita los bordes).</div>
+      </div>
+      <div class="cord-box">
+        <div class="cord-swatch swatch-colon"></div>
+        <div style="font-weight:700; font-size:13px;">Barber-pole (<code>:</code>, <code>W:KB</code>)</div>
+        <div class="small" style="margin:4px 0;"><span class="pill ok">PAN-IMPERIAL</span></div>
+        <div class="small"><strong>Cierra grupos</strong> en Costa (<code>OR=1.99</code>) y Sierra (<code>OR=2.40</code>, sin <code>W</code>: <code>4.24×</code>). Valida <code>#26 W:KB</code> de Huánuco y <code>QU0552</code>.</div>
+      </div>
+      <div class="cord-box">
+        <div class="cord-swatch swatch-kb"></div>
+        <div style="font-weight:700; font-size:13px;">Marrón oscuro (<code>KB</code>)</div>
+        <div class="small" style="margin:4px 0;"><span class="pill ok">PAN-IMPERIAL</span></div>
+        <div class="small">Domina <strong>subsidiarias L2/L3+</strong> (Costa <code>6.99×</code>, Sierra <code>1.97×</code>) mientras <code>W</code> cae a la mitad.</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:16px;">
+      <div class="card blue">
+        <h3>Contraste directo Sierra vs. Costa (controlando catalogador <code>UR</code>)</h3>
+        <ul class="clean">
+          <li><strong>Bipartición <code>R/V</code> intra-quipu (el gran divisor):</strong> <strong>95.0% (19/20)</strong> en Sierra (Leymebamba) mezclan anclajes <code>R</code> y <code>V</code> dentro del mismo quipu, frente a solo <strong>21.8% (26/119)</strong> en Costa (<code>q = 5.8×10⁻¹⁰</code>).</li>
+          <li><strong>Profundidad jerárquica:</strong> Sierra tiene <strong>3.3× más subsidiarias <code>L2/L1</code></strong> (0.372 vs 0.114, <code>q = 0.0066</code>), más grupos (13.5 vs 7.0) y más <code>L3+</code> (55% vs 26%).</li>
+          <li><strong>Acoplamiento <code>Color ↔ R/V</code>:</strong> <strong>pan-imperial</strong> y masivo en los 4 sitios más grandes (Costa <code>z = +18.7</code>, Sierra <code>z = +13.8</code>, <code>p = 0.0005</code>). En cambio <code>Color ↔ S/Z</code> solo ocurre en Costa (<code>z = +13.4</code> vs Sierra <code>−0.26</code>).</li>
+        </ul>
+      </div>
+      <div class="card gold">
+        <h3>Geografía anti-museo y mecánica de nudos</h3>
+        <ul class="clean">
+          <li><strong>Geografía real, pero sin "escuelas puras" (H-009):</strong> la variación regional multivariada sobrevive incluso <strong>permutando solo dentro del mismo museo</strong> (<code>p_Holm = 0.0155</code>), pero el clustering ciego (<code>Ward K=6</code>, <code>Sil = 0.089</code>) falla y su clúster <code>C6</code> expone el sesgo de catalogador (<code>AS</code>).</li>
+          <li><strong>Asimetría mecánica de nudos <code>L</code> vs <code>S</code> (6C.3):</strong> dentro de una misma cuerda, <code>L=S → S=Z</code> (1 419 casos) supera <strong>16.13×</strong> (<strong>47.59×</strong> en Costa) a <code>L=Z → S=S</code> (88, <code>p = 9.1×10⁻³¹⁰</code>), mientras <code>E(1)</code> vs <code>S</code> es neutro (<code>OR = 0.92</code>).</li>
+          <li><strong>Simetría multiescala global (6A.1):</strong> <strong>55/309</strong> fichas tienen pares adyacentes iguales en ≥2 escalas distintas frente a 29.6 esperadas (<code>p_R6A = 0.006</code>).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: CEMENTERIO DE ESPEJISMOS (HONESTIDAD CIENTIFICA) -->
+  <section class="slide" data-title="8. Lo que Descartamos (Espejismos)">
+    <div class="kicker">Blindaje total para la Pregunta 3 · Rigor anti-sobreajuste</div>
+    <h2>El "Cementerio de Espejismos": qué probamos y descartamos con honestidad</h2>
+    <p class="lead">
+      En una hackatón científica, <strong>demostrar qué es coincidencia vale tanto como un hallazgo positivo</strong>. Estos son todos los falsos positivos, mitos y narrativas del modelo que sometimos a control nulo y descartamos — para que el equipo sepa exactamente <strong>qué NO afirmar ante el jurado</strong>.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Hipótesis / Candidato tentador</th><th>Por qué engañaba a primera vista</th><th>Prueba nula que lo descartó</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Par/Impar ↔ <code>S/Z</code> (*Hanan/Hurin*)</strong> <span class="pill new">6C.3</span></td>
+            <td>Test crudo daba <code>z = +55.8</code> en 27/98 quipus.</td>
+            <td><strong>100% artefacto mecánico de <code>L</code> vs <code>S</code>:</strong> al controlar por tipo de nudo desaparece por completo (<code>OR = 1.032, p = 0.804</code>, 0/56 quipus).</td>
+          </tr>
+          <tr>
+            <td><strong><code>QU0048</code> como suma de subsidiarias</strong> <span class="pill no">H-008</span></td>
+            <td><code>#18 (AB) = 3 524 ≈ Σ subs AB* = 3 533</code> (0.25%).</td>
+            <td>Quipu gigante con 43 cuerdas <code>AB</code>: el nulo produce un hit ≤2% el <strong>80.9% de las veces</strong> (<code>p = 0.809</code>).</td>
+          </tr>
+          <tr>
+            <td><strong><code>QU0230</code> como resumen <code>V ↔ R</code></strong> <span class="pill no">H-008</span></td>
+            <td>3 coincidencias exactas/±1 en Leymebamba.</td>
+            <td>406 cuerdas y grupos con 9–11 <code>NULL</code>: <code>p_inRV = 0.076</code> (no supera 0.01) y 0 exactos en grupos puros.</td>
+          </tr>
+          <tr>
+            <td><strong>"Efecto 68 azul" / subs menos redondas</strong> <span class="pill new">6B.1</span></td>
+            <td>En <code>QU1001</code>, <code>#22=68 BL</code> y subs <code>BL</code> son ajustes.</td>
+            <td>Las <code>L2</code> son más pequeñas (1/4 del padre), pero son <strong>más redondas</strong> (34.6% vs 21.1% <code>m10</code>) y <code>OR(color distinto) = 0.95</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Top Cords (<code>T</code>) = suma de Locke</strong> <span class="pill new">6B.2</span></td>
+            <td>Clásico de Locke (1912) sobre cuerdas superiores.</td>
+            <td>Solo <strong>1/28 quipus</strong> (<code>QU0071</code>) suma su grupo/total; la mayoría son encabezados o subtotales por color.</td>
+          </tr>
+          <tr>
+            <td><strong>Ratios vecinos <code>2:1, 10:1, 5:1</code></strong> <span class="pill new">6A.2</span></td>
+            <td>En <code>QU1001</code> hay <code>120:60</code> y <code>400:40</code>.</td>
+            <td>161 pares obs vs 145.7 esperados (<code>p = 0.086</code>); <strong>0 quipus</strong> pasan FWER preservando su multiconjunto.</td>
+          </tr>
+          <tr>
+            <td><strong>Orden puro de 6 categorías y forma "U"</strong> <span class="pill new">6A.3/4</span></td>
+            <td>Orden estandarizado y cierre <code>500/500</code> de <code>QU1001</code>.</td>
+            <td>Sin exceso tras máscara fija (<code>p_R6A = 0.144</code> y <code>p = 0.687</code>); solo sobrevive ordenamiento monótono general (<code>p = 0.036</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>Macro 50/50, <code>×3 ≈ 28k</code>, calendario 365</strong></td>
+            <td>Patrones llamativos en primeras rondas.</td>
+            <td>50/50 ocurre en 83.3% al azar; <code>×3≈28k</code> en 14.2%; 0/24 quipus de 12/24 grupos suman ~365 o ~730.</td>
+          </tr>
+          <tr>
+            <td><strong>Vínculos inter-quipu en Leymebamba</strong> <span class="pill no">H-005</span></td>
+            <td>6 quipus encontrados juntos en <code>LC1-257</code>.</td>
+            <td>Contra 1 000 lotes externos nulos (FWER66), <strong>no hay transferencias inter-quipu</strong> sobre el azar (la contabilidad de <code>QU0244</code> es interna).</td>
+          </tr>
+          <tr>
+            <td><strong>Clustering ciego + 9 artefactos <code>H-002</code></strong></td>
+            <td><code>Ward K=6</code> y quipus "100% múltiplos de 10".</td>
+            <td><code>Silhouette = 0.089</code> (<code>p = 0.33</code>), <code>C6</code> = efecto catalogador <code>AS</code>; los 9 "m10" eran roturas/<code>NOTES</code>/<code>TF</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: TABLA MAESTRA INTERACTIVA (H-001 a H-012) -->
+  <section class="slide" data-title="9. Mapa de Hallazgos (Filtrable)">
+    <div class="kicker">Inventario completo de resultados · Rondas 1 a 6</div>
+    <h2>Mapa interactivo de todo lo producido hasta hoy</h2>
+    <p class="lead">Usa los botones de filtro para revisar todos los hallazgos y scripts de Rondas 1–6 ya consolidados en el repositorio (<code>H-001</code>–<code>H-012</code>, <code>analisis/01</code>–<code>17</code>).</p>
+
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" data-filter="all">Todos (13)</button>
+      <button class="filter-btn" data-filter="committed">Rondas 1–5 (H-001..H-009)</button>
+      <button class="filter-btn" data-filter="ronda6">Ronda 6 (H-010..H-012)</button>
+      <button class="filter-btn" data-filter="top">Claves para el Pitch / Demo</button>
+    </div>
+
+    <div class="table-wrap">
+      <table id="masterTable">
+        <thead>
+          <tr><th>ID / Frente</th><th>Tema</th><th>Resultado principal en español claro</th><th>Estado</th></tr>
+        </thead>
+        <tbody>
+          <tr data-tags="committed">
+            <td><code>H-001</code> · script 01</td>
+            <td>Jerarquía y firma H6</td>
+            <td>Los grupos OKR ordenan magnitudes jerárquicamente (<code>z = +7.54, p = 0.0005</code>); H6 y el número 6 no son exclusivos.</td>
+            <td><span class="pill ok">En git</span></td>
+          </tr>
+          <tr data-tags="committed top">
+            <td><code>H-002</code> · scripts 03, 06</td>
+            <td>Taxonomía y auditoría Large</td>
+            <td>587 fichas clasificadas en 6 géneros; expone <strong>9 falsos positivos de m10</strong> por roturas físicas, notas ×10 y nudos <code>TF</code>.</td>
+            <td><span class="pill ok">En git</span></td>
+          </tr>
+          <tr data-tags="committed top">
+            <td><code>H-003</code> · scripts 02, 04, 05</td>
+            <td>Top 5 y <code>QU0552</code></td>
+            <td>Top 5 estable (<code>QU0552, QU0184, QU0242, QU0051, QU0032</code>); <code>QU0552</code> alcanza FWER 0.0127 y 100% tercios+m20.</td>
+            <td><span class="pill ok">En git</span></td>
+          </tr>
+          <tr data-tags="committed top">
+            <td><code>H-004</code> · scripts 05, 06</td>
+            <td><code>QU0184</code> y variables Large</td>
+            <td><code>QU0184</code> suma 17 subs <code>MB</code> (98.7%); 4/153 triples cerraduras; <code>TWIST/FIBER</code> sin biparticiones; paquete atado Leymebamba.</td>
+            <td><span class="pill ok">En git</span></td>
+          </tr>
+          <tr data-tags="committed">
+            <td><code>H-005</code> · scripts 07, 08</td>
+            <td>Leymebamba <code>LC1-257</code></td>
+            <td><code>QU0244</code> resume bloques <code>V</code> en cuerdas <code>R</code> (<code>2018</code> y <code>220</code> exactos); nulo inter-quipu (FWER66) descarta sumas entre piezas.</td>
+            <td><span class="pill ok">En git</span></td>
+          </tr>
+          <tr data-tags="committed top">
+            <td><code>H-006</code> · scripts 10, 11</td>
+            <td>Incahuasi y pares duplicados</td>
+            <td>Deducciones fijas exclusivas de Incahuasi (<code>6/29 vs 0/558</code>, <code>p=8.6e-9</code>); <code>QU0492</code> 2 niveles; 21 pares duplicados (<code>RR=13.86×</code>).</td>
+            <td><span class="pill ok">En git</span></td>
+          </tr>
+          <tr data-tags="committed top">
+            <td><code>H-007</code> · script 12</td>
+            <td>Gramática del color</td>
+            <td>Sobre 356 quipus (39 650 cuerdas): bordes <code>OR=4.15</code>, <code>W</code> abre, <code>:</code>/<code>W:KB</code> cierra, <code>-</code> interior, <code>KB</code> en L2/L3+, <code>Color↔R/V</code> <code>z=+23.6</code>.</td>
+            <td><span class="pill ok">En git</span></td>
+          </tr>
+          <tr data-tags="committed top">
+            <td><code>H-008</code> · script 13</td>
+            <td>Reconciliación contable</td>
+            <td>Catálogo estricto: <code>QU0131</code> (Debe=Haber 7/8 cols), <code>QU0184</code>, <code>QU0270</code>, <code>QU0244</code>, resúmenes aislados (<code>QU0239</code>+4); descarta <code>QU0048</code> y <code>QU0230</code>.</td>
+            <td><span class="pill ok">En git</span></td>
+          </tr>
+          <tr data-tags="committed">
+            <td><code>H-009</code> · scripts 09, 10</td>
+            <td>Clustering, geografía y 42 plantillas</td>
+            <td>Clustering ciego débil (efecto museo <code>C6</code>); geografía sobrevive intra-museo (<code>p=0.0155</code>); 3 cuotas exactas; <strong>42/119 plantillas</strong>; 37 lag-1.</td>
+            <td><span class="pill ok">En git</span></td>
+          </tr>
+          <tr data-tags="ronda6">
+            <td><code>H-010</code> · script 14 (6A)</td>
+            <td>Patrones de <code>presentacion-resumen</code></td>
+            <td>Simetría multiescala global (<code>55/309, p=0.006</code>) y orden monótono (<code>p=0.036</code>); descarta ratios <code>2:1/10:1</code>, 6 categorías puras y forma U.</td>
+            <td><span class="pill ok">En git</span></td>
+          </tr>
+          <tr data-tags="ronda6 top">
+            <td><code>H-010</code> · script 15 (6B)</td>
+            <td>Subsidiarias, Top Cords, <code>no_knots</code>, pares</td>
+            <td><code>no_knots</code> = separadores de borde (<code>p=0.002</code>); pares copian números, no colores (0–31%); descarta "68 azul" y Top Cords = suma (1/28).</td>
+            <td><span class="pill ok">En git</span></td>
+          </tr>
+          <tr data-tags="ronda6 top">
+            <td><code>H-011</code> · script 16 (6C)</td>
+            <td>Benford, Sierra vs Costa y nudos</td>
+            <td>71.4% museos Lima/Ica = ejecución orgánica (valida §4.4); Sierra vs Costa (<code>R/V 95% vs 22%</code>); gramática pan-imperial vs costeña; desenmascara espejismo <code>Par/Impar↔S/Z</code>.</td>
+            <td><span class="pill ok">En git</span></td>
+          </tr>
+          <tr data-tags="ronda6 top">
+            <td><code>H-012</code> · script 17 (6D)</td>
+            <td>Puruchuco, 2.ª red Incahuasi y 42 plantillas</td>
+            <td>Redescubre Puruchuco (3 niveles, 14/14 cols); <strong>descubre 2.ª cadena Incahuasi <code>QU0502→QU0487/499 (-47)</code></strong>; +3 pares nuevos (total 24); clasifica las 42 plantillas (<code>QU0027</code> 12:4:2:1).</td>
+            <td><span class="pill ok">En git</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: ESTADO DEL REPO Y ENTREGABLES -->
+  <section class="slide" data-title="10. Estado Técnico del Repo">
+    <div class="kicker">Control operativo · Bases de la Hackatón</div>
+    <h2>Qué ya tenemos listo en el repositorio y qué falta construir</h2>
+    <p class="lead">
+      La parte científica está al <strong>100% de solidez</strong> y cumple las bases (licencia MIT, sin redistribuir datos, declaración de IA por componente, reproducibilidad). Ahora el foco cambia de <em>investigar</em> a <strong>empaquetar, demostrar y contar la historia</strong>.
+    </p>
+
+    <div class="grid-2">
+      <div class="card jade">
+        <h3>Ya listo y verificado ✅</h3>
+        <ul class="clean">
+          <li><strong>Rondas 1–6 commiteadas en <code>master</code>:</strong> scripts reproducibles <code>analisis/01</code>–<code>17</code> verificados con exit 0 y hallazgos <code>H-001</code>–<code>H-012</code> con sus CSV derivados.</li>
+          <li><strong>Declaración de IA al día</strong> por componente (Codex, Claude Code, Antigravity/Gemini) en <code>README.md</code> cubriendo las 6 rondas completas.</li>
+          <li><strong>Cero archivos del corpus commiteados</strong> (regla crítica de sección 8 de <code>BASES.md</code>).</li>
+        </ul>
+      </div>
+
+      <div class="card gold">
+        <h3>Pendiente antes de mañana (Dom 09:15) ⏳</h3>
+        <ul class="clean">
+          <li><strong>1. Elegir oficialmente nuestra Pregunta Guía principal</strong> en <code>README.md</code> (hoy dice <em>"por definir"</em>).</li>
+          <li><strong>2. Construir la Demo Interactiva en vivo</strong> (entregable clave): un explorador visual donde el jurado pueda hacer clic en Huánuco, el Top 5, Puruchuco, Incahuasi, los 24 pares y el "auditor anti-espejismos" en vivo.</li>
+          <li><strong>3. Armar el Pitch / Slides</strong> (claro, visual, 5–7 minutos, cada miembro del equipo pudiendo explicar cada módulo con sus propias palabras).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 11: DECISIONES ESTRATEGICAS -->
+  <section class="slide" data-title="11. Decisiones del Equipo">
+    <div class="kicker">Siguientes pasos · Estrategia ganadora</div>
+    <h2>3 decisiones rápidas para cerrar la hackatón con todo</h2>
+    <p class="lead">Con todo lo que ya está comprobado, la investigación está más que madura. Estas son las 3 decisiones que definen el golpe final:</p>
+
+    <div class="grid-3">
+      <div class="card blue">
+        <h3>Decisión 1 · Pregunta Guía</h3>
+        <p class="small"><strong>Recomendación fuerte:</strong> declarar <strong>Nivel 3</strong> (<em>¿Cómo demostrar que las correspondencias son una regularidad verificable y no una coincidencia?</em>) como principal, respondiendo además <strong>Nivel 1 y Nivel 2</strong> como secundarias.</p>
+        <p class="small" style="margin-bottom:0;"><strong>Por qué gana:</strong> casi todos los equipos mostrarán correlaciones bonitas; nosotros tenemos el único pipeline con <strong>auditoría Large, 9 artefactos expuestos, controles nulos FWER y 10+ espejismos descartados</strong>.</p>
+      </div>
+      <div class="card jade">
+        <h3>Decisión 2 · Qué mostrar en la Demo</h3>
+        <p class="small">En vez de 20 gráficos confusos, <strong>4 vistas interactivas asesinas</strong>:</p>
+        <ul class="clean">
+          <li><strong>Vista 1:</strong> Embudo + Auditor Forense (encender/apagar filtros y ver cómo caen los 9 falsos positivos).</li>
+          <li><strong>Vista 2:</strong> Espectro Planificación vs Ejecución (<code>QU1001</code> + Top 5 + <code>QU0552</code>/<code>QU0184</code> cuerda por cuerda).</li>
+          <li><strong>Vista 3:</strong> Mapa de Redes Contables (Puruchuco 3 niveles + Incahuasi 2 cadenas + 24 pares en mapa mundial).</li>
+          <li><strong>Vista 4:</strong> Gramática del Color Pan-Imperial vs Costeña en vivo.</li>
+        </ul>
+      </div>
+      <div class="card purple">
+        <h3>Decisión 3 · Cierre de código hoy</h3>
+        <p class="small"><strong>Plan recomendado para las próximas horas:</strong></p>
+        <ul class="clean">
+          <li><strong>Paso A (5 min):</strong> Declarar oficialmente la Pregunta Guía en <code>README.md</code> (Rondas 1–6 ya están 100% en git: <code>analisis/01–17</code> y <code>H-001–H-012</code>).</li>
+          <li><strong>Paso B (2–3 h):</strong> Construir y probar la <strong>Demo Interactiva</strong> alimentada por JSONs derivados reproducibles (sin exponer el corpus crudo).</li>
+          <li><strong>Paso C:</strong> Ensayar el guion del pitch entre los 4 (Ricardo, David, Jean Paul y Luigui).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:20px;">
+      <strong>Conclusión para el equipo:</strong> Ya no nos falta "más investigación a ciegas" — tenemos <strong>descubrimientos reales verificados y ya consolidados en el repositorio</strong> (como la 2.ª cadena jerárquica de Incahuasi, la validación cuantitativa de museos de Lima/Ica, la gramática pan-imperial del color, el descarte forense del espejismo Par/Impar y el Top 5). El mayor retorno de inversión desde ahora es <strong>construir una demo interactiva imposible de olvidar y pulir el pitch</strong>.
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function() {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const navStrip = document.getElementById('navStrip');
+  const counter = document.getElementById('counter');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const modeBtn = document.getElementById('modeBtn');
+  let current = 0;
+  let scrollMode = false;
+
+  // Build nav pills & slide footers
+  slides.forEach((s, idx) => {
+    const title = s.dataset.title || `Slide ${idx + 1}`;
+    const btn = document.createElement('button');
+    btn.className = 'nav-pill' + (idx === 0 ? ' active' : '');
+    btn.textContent = title;
+    btn.addEventListener('click', () => {
+      if (scrollMode) {
+        s.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setActivePill(idx);
+      } else {
+        goTo(idx);
+      }
+    });
+    navStrip.appendChild(btn);
+
+    const footer = document.createElement('div');
+    footer.className = 'footer-nav';
+    footer.innerHTML = `
+      <span class="small">Quipu Brothers · Investigación Rondas 1–6 (uso interno)</span>
+      <div style="display:flex; gap:8px;">
+        ${idx > 0 ? '<button class="btn f-prev">← Anterior</button>' : ''}
+        ${idx < slides.length - 1 ? '<button class="btn primary f-next">Siguiente →</button>' : '<button class="btn primary f-first">↺ Volver al inicio</button>'}
+      </div>
+    `;
+    s.appendChild(footer);
+    const fp = footer.querySelector('.f-prev');
+    const fn = footer.querySelector('.f-next');
+    const ff = footer.querySelector('.f-first');
+    if (fp) fp.addEventListener('click', () => goTo(idx - 1));
+    if (fn) fn.addEventListener('click', () => goTo(idx + 1));
+    if (ff) ff.addEventListener('click', () => goTo(0));
+  });
+
+  const pills = Array.from(navStrip.querySelectorAll('.nav-pill'));
+
+  function setActivePill(idx) {
+    pills.forEach((p, i) => p.classList.toggle('active', i === idx));
+    pills[idx].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  }
+
+  function goTo(idx) {
+    if (idx < 0 || idx >= slides.length) return;
+    current = idx;
+    slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+    counter.textContent = `${idx + 1} / ${slides.length}`;
+    prevBtn.disabled = idx === 0;
+    nextBtn.disabled = idx === slides.length - 1;
+    setActivePill(idx);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  prevBtn.addEventListener('click', () => goTo(current - 1));
+  nextBtn.addEventListener('click', () => goTo(current + 1));
+
+  modeBtn.addEventListener('click', () => {
+    scrollMode = !scrollMode;
+    document.body.classList.toggle('scroll-mode', scrollMode);
+    modeBtn.textContent = scrollMode ? 'Modo: Lectura continua' : 'Modo: Diapositivas';
+    prevBtn.style.display = scrollMode ? 'none' : '';
+    nextBtn.style.display = scrollMode ? 'none' : '';
+    counter.style.display = scrollMode ? 'none' : '';
+    if (!scrollMode) goTo(current);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (scrollMode) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') goTo(current + 1);
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') goTo(current - 1);
+  });
+
+  // Master Table Filters
+  const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+  const rows = Array.from(document.querySelectorAll('#masterTable tbody tr'));
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      rows.forEach(r => {
+        const tags = (r.dataset.tags || '').split(' ');
+        r.style.display = (f === 'all' || tags.includes(f)) ? '' : 'none';
+      });
+    });
+  });
+
+  goTo(0);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+categoria,sitio,entidad_o_par,mecanismo,metrica_evidencia,p_size,p_global,veredicto
+Red_Puruchuco,Puruchuco/Huaquerones,QU0292->QU0291,M1b plegado 3x16 (Nivel II->III),"14/14 (100%) columnas exactas; Sigma=3481; score=45.85 (5.2x max nulo)",0.0040,0.0010,VERIFICADO_CONTROL_POSITIVO
+Red_Puruchuco,Puruchuco/Huaquerones,QU0292->QU0290,M1b plegado 3x16 (Nivel II->III),"14/14 (100%) columnas exactas; Sigma=3325; score=42.55",0.0040,0.0010,VERIFICADO_CONTROL_POSITIVO
+Red_Puruchuco,Puruchuco/Huaquerones,QU0287->QU0292,M1b plegado 6x16 (Nivel I->II),"10/14 (71%) columnas exactas; Sigma=1321; score=16.84",0.0040,0.0010,VERIFICADO_CONTROL_POSITIVO
+Red_Puruchuco,Puruchuco/Huaquerones,QU0288<->QU0292; QU0290<->QU0291,M3a espejos horizontales,"r=1.0000; MRE=0.00%; scores=70.98 y 24.87",0.0040,0.0010,VERIFICADO_CONTROL_POSITIVO
+Red_Incahuasi_NUEVA,Incahuasi (Unidad 20N),QU0502->QU0487,M2 suma grupo m=9 -> cuerda L1,"18/33 sumas de grupo (11 exactas +-0; 17 +-2); score=131.21 (2.27x max nulo)",0.0040,0.0010,NUEVO_DESCUBRIMIENTO
+Red_Incahuasi_NUEVA,Incahuasi (Unidad 20N),QU0502->QU0499,M2 suma grupo m=9 -> cuerda L1 (-47),"15/33 sumas de grupo (7 exactas +-0); score=107.79; alimenta deduccion -47",0.0040,0.0010,NUEVO_DESCUBRIMIENTO
+Par_Nuevo,Pachacamac,QU0423<->QU0424,M3b par fisico atado textil,"12 LCS>=50; score=61.01; notas museo confirman cordones unidos VA42597 B",0.0040,,NUEVO_PAR_VERIFICADO
+Par_Nuevo,Ica/Ocucaje,QU0161<->QU0191,M3a/M3b bloque repetido entre lotes Berlin,"[1430 670 3410 820] vs [1430 670 3424 820]; r=0.9969",0.0040,,NUEVO_PAR_VERIFICADO
+Par_Nuevo,Callango (Ica),QU0209<->QU0410,M3a bloque contiguo AMNH consecutivo,"5 cuerdas [837 1257 1262 1017 534] ~= [821 1260 1276 997 534]; r=0.9991",0.0040,0.0010,NUEVO_PAR_VERIFICADO
+Barrido_Otros_Sitios,Pachacamac/Ica/Nazca/Armatambo,0 redes aditivas verificadas,Control nulo inter-sitio,"Hits M1a brutos descartados por multiplicidad; Armatambo=0; Nazca M1b/M2/M3=0",,,NEGATIVO_HONESTO
+Plantillas_42,Corpus limpio (H-009),Tipo A: Sumacion/deduccion (5/42),pos_k = Sigma resto >=50%,"QU0499 (-47) QU0476 (-15) QU0477 (-10) QU0488 (-15) QU0087",,,CLASIFICADO
+Plantillas_42,Ica,Tipo B: Matriz tabular resumen (1/42),G_res = Sigma otros columna-a-columna,"QU0131 (m=8 G=4; 7/8 cols exactas; color 93.8% p=0.001)",,,CLASIFICADO
+Plantillas_42,Corpus limpio,Tipo C1: Cuota fija repetida (5/42),k~=1 entre grupos,"QU0571 (m=11 color 94%) QU0161 QU0168 QU0098 QU0138",,,CLASIFICADO
+Plantillas_42,Corpus limpio,Tipo C2: Escalamiento proporcional (5/42),G_i ~= k*G_j (CV<=0.25),"QU0027 (CV=0.00 factores exactos 12:4:2:1; sumas 204 75 68 34 17)",,,CLASIFICADO
+Plantillas_42,Corpus limpio,Tipo D: Perfil posicional jerarquico (26/42),Alineacion estructural y cromatica,"16/42 seriado cromatico p<=0.01; incluye QU0292 QU0492 QU0502 QU0048 QU0240",,,CLASIFICADO
