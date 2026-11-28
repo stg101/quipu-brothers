@@ -1,7 +1,7 @@
 # Datos oficiales del corpus — prohibido redistribuir fuera del evento (bases, sección 8)
 /data/
 /corpus/
-recursos/data/
+recursos/oficiales/data/
 *.csv
 *.parquet
 *.xlsx
