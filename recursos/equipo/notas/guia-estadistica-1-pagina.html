@@ -248,29 +248,27 @@
         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
           <strong style="font-size:13px;">Pruébalo tú mismo (1 000 barajadas)</strong>
           <div style="display:flex; gap:4px; flex-wrap:wrap;">
-            <button class="btn active" id="pReal">QU0184 (Real)</button>
-            <button class="btn" id="pFake">QU0048 (Azar)</button>
-            <button class="btn" id="pRun">↻ Barajar</button>
+            <button class="btn active" id="pReal">QU0184 (Patrón genuino)</button>
+            <button class="btn" id="pFake">QU0048 (Falso positivo)</button>
+            <button class="btn" id="pRun">↻ Barajar de nuevo</button>
           </div>
         </div>
-        <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px; font-size:12px;">
-          <span>Tu umbral de corte <code>α</code>:</span>
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px; font-size:12px; flex-wrap:wrap;">
+          <span>Tu umbral de corte <code>α</code> (mueve la línea naranja):</span>
           <button class="btn" data-alpha="0.01">α = 0.01 (1%)</button>
           <button class="btn active" data-alpha="0.05">α = 0.05 (5%)</button>
           <button class="btn" data-alpha="0.10">α = 0.10 (10%)</button>
         </div>
-        <svg id="permSvg" viewBox="0 0 460 205"></svg>
+        <svg id="permSvg" viewBox="0 0 460 210"></svg>
         <div class="small" id="permCaption" style="margin-top:6px;"></div>
         <div class="proof" style="margin-top:10px; border-left-color:var(--gold); background:#fff;">
-          <div class="proof-title" style="color:var(--gold);">Cómo leer este gráfico (y por qué NO es una campana de Gauss)</div>
-          <p style="margin:0 0 5px; font-size:12.5px;">
-            Este gráfico es un <strong>histograma de 1 000 barajadas reales</strong>:
-            • <strong>Eje horizontal (X):</strong> qué tan cerca cayó la suma al azar frente a la cabecera (<code>100%</code> = acierto exacto).
-            • <strong>Altura de cada barra (Eje Y):</strong> cuántas de las 1 000 barajadas cayeron en ese rango.
-          </p>
-          <p style="margin:0; font-size:12.5px; color:var(--muted);">
-            <strong>¿Qué tiene que ver con la campana de Gauss?</strong> La estadística clásica (ej. <em>t-test</em>) <em>asume de antemano</em> que el gráfico tiene la forma de una campana simétrica perfecta y usa esa fórmula teórica para calcular <code>p</code>. Nosotros <strong>NO asumimos ninguna campana</strong>: en <code>QU0184</code> el navegador está barajando <strong>de verdad sus 23 subsidiarias reales</strong> (fíjate que las barras salen <em>irregulares y cargadas a un lado</em>, no una campana perfecta). Solo contamos cuántas barajadas reales llegan hasta la línea verde.
-          </p>
+          <div class="proof-title" style="color:var(--gold);">Guía rápida de este simulador (4 preguntas clave)</div>
+          <ul class="tight" style="font-size:12.5px; margin:0;">
+            <li><strong>1. ¿Qué significa "Patrón genuino" vs "Falso positivo"?</strong> <em>Ambos son quipus arqueológicos reales</em> de Open Quipu. En <strong><code>QU0184</code></strong> la suma de sus 17 subsidiarias marrones (<code>23 204 ≈ 23 500</code>) fue hecha a propósito por el quipucamayoc (el azar nunca la alcanza). En <strong><code>QU0048</code></strong> una coincidencia parecida (<code>3 533 ≈ 3 524</code>) resultó ser un <strong>falso positivo por pura casualidad</strong> porque tiene 43 cuerdas <code>AB</code> amontonadas en ese rango.</li>
+            <li><strong>2. ¿Cómo se leen los ejes (y por qué NO es una campana de Gauss)?</strong> El <strong>eje X</strong> es qué tan cerca quedó la suma de cada barajada al azar; la <strong>altura (eje Y)</strong> es cuántas de las 1 000 barajadas cayeron ahí. A diferencia de un <em>t-test</em> clásico (que asume una campana simétrica perfecta), aquí <strong>no asumimos ninguna curva</strong>: en <code>QU0184</code> barajamos de verdad sus 23 subsidiarias reales y dejamos que dibujen su propia forma irregular.</li>
+            <li><strong>3. ¿Por qué cambiar <code>α</code> NO cambia las barras?</strong> Porque <code>α</code> no toca los datos ni las barajadas: <strong>solo mueve la línea naranja de exigencia</strong> (dónde empieza el 1%, 5% o 10% más extremo del azar). Si la línea verde del quipu real queda a la derecha de la línea naranja, aceptas el patrón.</li>
+            <li><strong>4. ¿Por qué presionar "↻ Barajar de nuevo" SÍ mueve un poco las barras en <code>QU0184</code>?</strong> Porque hay <code>C(23, 17) = 100 947</code> formas posibles de repartir los colores en <code>QU0184</code>. Cada clic toma una muestra nueva de 1 000 barajadas al azar (por eso las barras oscilan levemente), pero <strong>la línea verde del quipu real (<code>98.7%</code>) nunca se mueve</strong> y el veredicto (<code>p = 0.001</code>) se mantiene. En nuestros scripts fijamos una semilla (<code>SEED</code>) para que las 1 000 barajadas sean siempre 100% reproducibles.</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -832,21 +830,20 @@
 
 <script>
 (function() {
-  // --- ESCALON 1: PERMUTACIONES REALES (QU0184) + UMBRAL ALPHA ---
+  // --- ESCALON 1: PERMUTACIONES REALES (QU0184) + UMBRAL ALPHA SEPARADO ---
   const QU0184_L2 = [1811,1811,1710,1620,1100,1710,1510,2110,1200,1600,1400,2110,1500,1400,300,300,12,5,12,3,1,4,11];
   let pMode = 'real', alpha = 0.05;
-  function drawPerm() {
-    const svg = document.getElementById('permSvg');
-    const n = 1000, bins = 22, counts = new Array(bins).fill(0);
+  let permState = null;
+
+  function runShuffle() {
+    const n = 1000, bins = 22, counts = new Array(bins).fill(0), vals = [];
     let obs, minX, maxX, ge = 0;
 
     if (pMode === 'real') {
-      // Barajada REAL de las 23 subsidiarias de QU0184: elegimos 17 al azar y medimos cercania a 23,500
       minX = 0.55; maxX = 1.00;
       obs = 1 - Math.abs(23204 - 23500) / 23500; // 0.9874
       const arr = QU0184_L2.slice();
       for (let i = 0; i < n; i++) {
-        // Fisher-Yates parcial (17 de 23)
         let s = 0;
         for (let k = 0; k < 17; k++) {
           const j = k + Math.floor(Math.random() * (arr.length - k));
@@ -854,36 +851,52 @@
           s += arr[k];
         }
         const closeness = Math.max(minX, 1 - Math.abs(s - 23500) / 23500);
+        vals.push(closeness);
         if (closeness >= obs - 1e-9) ge++;
         const b = Math.min(bins - 1, Math.max(0, Math.floor(((closeness - minX) / (maxX - minX)) * bins)));
         counts[b]++;
       }
     } else {
-      // QU0048: 43 cuerdas L1 AB saturan [1500, 4500] -> al azar el 80.9% cae a <=2% de alguna L1 AB
       minX = 0.90; maxX = 1.00;
-      obs = 0.9975; // 0.25% error
+      obs = 0.98; // criterio <=2% (el 80.9% de permutaciones en H-008)
       for (let i = 0; i < n; i++) {
-        // Simulacion de cercania a la cuerda L1 mas proxima en rango saturado (asimetrica hacia 100%)
         const err = Math.pow(Math.random(), 1.8) * 0.032;
         const closeness = Math.max(minX, 1 - err);
-        if (closeness >= 0.98) ge++; // criterio <=2% (el 80.9% de permutaciones en H-008)
+        vals.push(closeness);
+        if (closeness >= obs) ge++;
         const b = Math.min(bins - 1, Math.max(0, Math.floor(((closeness - minX) / (maxX - minX)) * bins)));
         counts[b]++;
       }
-      obs = 0.98;
     }
+    vals.sort((a, b) => a - b);
+    permState = { n, bins, counts, vals, obs, minX, maxX, ge };
+    renderPerm();
+  }
 
+  function renderPerm() {
+    if (!permState) return runShuffle();
+    const { n, bins, counts, vals, obs, minX, maxX, ge } = permState;
+    const svg = document.getElementById('permSvg');
     const maxC = Math.max(...counts, 1);
-    const W = 460, H = 205, pL = 42, pR = 14, pT = 24, pB = 34;
-    const bw = (W - pL - pR) / bins;
-    const obsFrac = (obs - minX) / (maxX - minX);
-    const obsX = pL + obsFrac * (W - pL - pR);
+    const W = 460, H = 210, pL = 42, pR = 14, pT = 28, pB = 34;
+    const plotW = W - pL - pR;
+    const bw = plotW / bins;
+    const toX = (v) => pL + ((v - minX) / (maxX - minX)) * plotW;
+
+    // Corte critico de alpha: percentil (1 - alpha) de las barajadas del azar
+    const critIdx = Math.min(n - 1, Math.max(0, Math.floor((1 - alpha) * n)));
+    const critVal = vals[critIdx];
+    const critX = toX(critVal);
+    const obsX = toX(obs);
 
     let out = `<line x1="${pL}" y1="${H - pB}" x2="${W - pR}" y2="${H - pB}" stroke="#c9bfb0"/>`;
     out += `<line x1="${pL}" y1="${pT}" x2="${pL}" y2="${H - pB}" stroke="#c9bfb0"/>`;
     out += `<text x="${pL - 6}" y="${pT + 6}" text-anchor="end" font-size="9.5" fill="#5b544b">${maxC}</text>`;
     out += `<text x="${pL - 6}" y="${H - pB}" text-anchor="end" font-size="9.5" fill="#5b544b">0</text>`;
     out += `<text x="12" y="${pT + (H - pT - pB) / 2}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5b544b" transform="rotate(-90 12 ${pT + (H - pT - pB) / 2})"># barajadas</text>`;
+
+    // Zona de rechazo (derecha del corte alpha)
+    out += `<rect x="${critX.toFixed(1)}" y="${pT}" width="${Math.max(0, W - pR - critX).toFixed(1)}" height="${H - pT - pB}" fill="#fdf4df" opacity="0.7"/>`;
 
     counts.forEach((c, i) => {
       const h = (c / maxC) * (H - pT - pB - 8);
@@ -892,34 +905,42 @@
       const tail = binVal >= obs;
       out += `<rect x="${x.toFixed(1)}" y="${(H - pB - h).toFixed(1)}" width="${(bw - 1.5).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${tail ? '#b8422a' : '#96a5b6'}" opacity="0.85"/>`;
     });
-    out += `<line x1="${obsX.toFixed(1)}" y1="${pT - 4}" x2="${obsX.toFixed(1)}" y2="${H - pB}" stroke="#1a7a52" stroke-width="2.6" stroke-dasharray="4 3"/>`;
-    out += `<text x="${Math.min(W - 58, Math.max(pL + 58, obsX)).toFixed(1)}" y="${pT - 8}" text-anchor="middle" font-size="10" font-weight="800" fill="#1a7a52">${pMode === 'real' ? 'QU0184 real (98.7%)' : 'Umbral ≤2% (98%)'}</text>`;
+
+    // Linea naranja del umbral alpha (se mueve al cambiar alpha SIN cambiar las barras)
+    out += `<line x1="${critX.toFixed(1)}" y1="${pT - 2}" x2="${critX.toFixed(1)}" y2="${H - pB}" stroke="#d97706" stroke-width="2" stroke-dasharray="3 2"/>`;
+    out += `<text x="${Math.min(W - 62, Math.max(pL + 56, critX)).toFixed(1)}" y="${pT - 14}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b45309">Corte α=${alpha.toFixed(2)} (Top ${Math.round(alpha*100)}%)</text>`;
+
+    // Linea verde del quipu real observado (FIJA)
+    out += `<line x1="${obsX.toFixed(1)}" y1="${pT + 2}" x2="${obsX.toFixed(1)}" y2="${H - pB}" stroke="#1a7a52" stroke-width="2.6" stroke-dasharray="4 3"/>`;
+    out += `<text x="${Math.min(W - 58, Math.max(pL + 58, obsX)).toFixed(1)}" y="${pT - 3}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1a7a52">${pMode === 'real' ? 'QU0184 real (98.7%)' : 'QU0048 criterio (98%)'}</text>`;
+
     out += `<text x="${pL}" y="${H - 12}" font-size="9.5" fill="#5b544b">${Math.round(minX * 100)}% cercanía</text>`;
     out += `<text x="${W - pR}" y="${H - 12}" text-anchor="end" font-size="9.5" fill="#5b544b">100% (exacto)</text>`;
-    out += `<text x="${pL + (W - pL - pR) / 2}" y="${H - 2}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5b544b">Eje X: qué tan cerca quedó la suma barajada</text>`;
+    out += `<text x="${pL + plotW / 2}" y="${H - 2}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5b544b">Eje X: qué tan cerca quedó la suma barajada</text>`;
     svg.innerHTML = out;
 
     const p = (1 + ge) / (n + 1);
     const pass = p <= alpha;
     document.getElementById('permCaption').innerHTML =
-      `Barajadas que empatan/superan el criterio (barras rojas): <strong>${ge}/${n}</strong> → <code>p = ${p.toFixed(3)}</code>. ` +
-      `Contra tu corte <code>α = ${alpha.toFixed(2)}</code>: ` +
+      `Barajadas que empatan/superan el criterio (barras rojas): <strong>${ge}/${n}</strong> → <code>p = ${p.toFixed(3)}</code> (fijo para estas 1 000 barajadas). ` +
+      `Contra tu corte <code>α = ${alpha.toFixed(2)}</code> (línea naranja): ` +
       (pass
-        ? `<strong style="color:var(--jade);">p ≤ α → RECHAZAS H₀ (Patrón real en QU0184: barajada real de sus 23 subsidiarias)</strong>.`
-        : `<strong style="color:var(--terra);">p &gt; α → NO rechazas H₀ (Azar en QU0048: 43 cuerdas AB saturan el rango; H-008 p=0.809)</strong>.`);
+        ? `<strong style="color:var(--jade);">p ≤ α → RECHAZAS H₀ (QU0184 queda más allá de la línea naranja: patrón genuino)</strong>.`
+        : `<strong style="color:var(--terra);">p &gt; α → NO rechazas H₀ (QU0048 cae muy antes de la línea naranja: falso positivo, H-008 p=0.809)</strong>.`);
   }
+  function drawPerm() { runShuffle(); }
   document.getElementById('pReal').addEventListener('click', (e) => {
-    pMode = 'real'; e.target.classList.add('active'); document.getElementById('pFake').classList.remove('active'); drawPerm();
+    pMode = 'real'; e.target.classList.add('active'); document.getElementById('pFake').classList.remove('active'); runShuffle();
   });
   document.getElementById('pFake').addEventListener('click', (e) => {
-    pMode = 'fake'; e.target.classList.add('active'); document.getElementById('pReal').classList.remove('active'); drawPerm();
+    pMode = 'fake'; e.target.classList.add('active'); document.getElementById('pReal').classList.remove('active'); runShuffle();
   });
-  document.getElementById('pRun').addEventListener('click', drawPerm);
+  document.getElementById('pRun').addEventListener('click', runShuffle);
   document.querySelectorAll('[data-alpha]').forEach((b) => {
     b.addEventListener('click', () => {
       alpha = Number(b.dataset.alpha);
       document.querySelectorAll('[data-alpha]').forEach((x) => x.classList.toggle('active', x === b));
-      drawPerm();
+      renderPerm(); // NO re-baraja: solo mueve la linea de corte alpha sobre el mismo histograma
     });
   });
 
