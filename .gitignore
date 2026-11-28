@@ -1,9 +1,11 @@
 # Datos oficiales del corpus — prohibido redistribuir fuera del evento (bases, sección 8)
 /data/
 /corpus/
+recursos/data/
 *.csv
 *.parquet
 *.xlsx
+*.sqlite
 
 # Python
 __pycache__/
