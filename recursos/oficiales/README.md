@@ -55,6 +55,31 @@ Tablas incluidas en la edición Large (SQLite y CSV): `accepted_color`, `accepte
 
 - **[Cómo reconstruir un quipu (PDF)](https://hackatonquipu.com/recursos/guia-reconstruir-un-quipu.pdf)** — `guia-reconstruir-un-quipu.pdf` (12 KB), incluido en esta carpeta.
 
+## Modelo de Huánuco (QU1001) — archivos oficiales
+
+Material oficial del **modelo etnohistórico de referencia**: la reconstrucción moderna del Quipu de Huánuco (26 cuerdas de nivel 1 + 2 subsidiarias) y la presentación de Alejo Rojas. El script los descarga en `data/modelo-huanuco/` (ignorado por git).
+
+> ⚠️ **No se versiona** (sección 8: el modelo etnohistórico y los materiales oficiales son solo para uso durante la hackatón). Se obtienen con el script o desde los enlaces.
+
+| Archivo | Enlace |
+| --- | --- |
+| Quipu Huánuco, de Alejo Rojas (PDF) | <https://hackatonquipu.com/recursos/huanuco/presentation.pdf> |
+| Huánuco (SQLite) | <https://hackatonquipu.com/recursos/huanuco/quipus.sqlite> |
+| Cuerdas de Huánuco (CSV) | <https://hackatonquipu.com/recursos/huanuco/cords.csv> |
+| Inventario de Huánuco (CSV) | <https://hackatonquipu.com/recursos/huanuco/quipus.csv> |
+| Espaciado del modelo (CSV) | <https://hackatonquipu.com/recursos/huanuco/model_group_spacing.csv> |
+
+El `cords.csv` del modelo trae el esquema completo con subsidiarias: `cord_id, quipu_id, record_index, recorded_order, total_value, color_pattern, value_status, color_status, okr_level, parent_cord_id, okr_classification, okr_group_id, group_spacing_cm`.
+
+## Referencias externas
+
+Material de terceros citado en las bases (no se redistribuye aquí; solo enlaces):
+
+| Referencia | Enlace |
+| --- | --- |
+| Extracto de la visita de 1549 (inglés) | <https://worldhistorycommons.org/report-general-inspection-chupaychu> |
+| John V. Murra — estudio de la mit'a y las waranqas (PDF) | <https://www.chungara.cl/Vols/1983/Vol10/La_mit%27a_al_Tawaitinsuyu.pdf> |
+
 ## El modelo etnohistórico de referencia — Quipu de Huánuco
 
 En 1549, un documento colonial registró los servicios que los chupaychos de Huánuco prestaban al Inca (cultivar, construir, tejer). El modelo (de Alejo Rojas) propone que ese registro se organizó en **dos bloques**:

@@ -45,4 +45,19 @@ echo ">> PDF guía"
 curl -fsSL "https://hackatonquipu.com/recursos/guia-reconstruir-un-quipu.pdf" \
   -o "$(dirname "$DIR")/guia-reconstruir-un-quipu.pdf"
 
-echo "Listo. Corpus en: $DIR"
+echo ">> Modelo de Huánuco (QU1001) — material oficial del modelo etnohistórico"
+mkdir -p "$DIR/modelo-huanuco"
+H="https://hackatonquipu.com/recursos/huanuco"
+curl -fsSL "$H/presentation.pdf"         -o "$DIR/modelo-huanuco/presentation.pdf"
+curl -fsSL "$H/quipus.sqlite"            -o "$DIR/modelo-huanuco/quipus.sqlite"
+curl -fsSL "$H/cords.csv"                -o "$DIR/modelo-huanuco/cords.csv"
+curl -fsSL "$H/quipus.csv"               -o "$DIR/modelo-huanuco/quipus.csv"
+curl -fsSL "$H/model_group_spacing.csv"  -o "$DIR/modelo-huanuco/model_group_spacing.csv"
+curl -fsSL "https://hackatonquipu.com/bases-y-reglas.md" -o "$DIR/bases-y-reglas-oficial.md"
+
+echo ">> Referencias externas"
+mkdir -p "$DIR/referencias"
+curl -fsSL "https://www.chungara.cl/Vols/1983/Vol10/La_mit%27a_al_Tawaitinsuyu.pdf" \
+  -o "$DIR/referencias/murra-mita-waranqas.pdf" || echo "   (Murra PDF no disponible; ver enlace en el README)"
+
+echo "Listo. Recursos en: $DIR"
