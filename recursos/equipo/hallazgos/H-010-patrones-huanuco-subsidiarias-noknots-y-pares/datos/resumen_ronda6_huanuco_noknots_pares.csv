@@ -1,0 +1,12 @@
+prueba,script,observado,esperado_nulo,p_crudo,p_corregido,veredicto,nota
+Simetria adyacente multiescala (>=2 escalas >=10),14,55/309 fichas,29.60,0.0005,0.0060,VALIDADO_GLOBAL,Preserva multiconjunto exacto y NULL; 0 fichas pasan FWER individual de ronda
+Ordenamiento monotono de 6 grupos (rho>=0.95),14,10 fichas,0.92 (mascara fija),0.0005,0.0360,VALIDADO_GLOBAL,Sobrevive nulo libre y mascara fija
+Ratios vecinos fijos {2:1 5:1 10:1},14,161 pares,145.74,0.0860,1.0000,DESCARTADO,0 fichas pasan FWER; mismo color p=0.138
+Orden puro 6 categorias locales (rho>=0.85),14,17 fichas,8.62 (mascara fija),0.0030,0.1440,DESCARTADO,Insuficiente sin mapeo semantico de bloques
+Forma en U apertura-cierre (todos grupos completos),14,6/26 fichas,6.62,0.6870,1.0000,DESCARTADO,Sin preferencia global demostrada
+Economia cromatica minima vs cuotas m10,14,OR=0.580 (N=201),,0.3520,1.0000,DESCARTADO,No predice cuotas redondas tras estratificar por tamano/catalogo
+Cuerdas intactas no_knots en borde de grupo,15,43.8% (2881/8592),36.3% (2591),0.0020,,VALIDADO,Funcionan como separadores estructurales (NULL != 0)
+Magnitud subsidiarias L2 vs padre L1,15,mediana L2/L1=0.250 (4538< vs 1114>),,0.0000,,VALIDADO,Jerarquia de magnitud real entre L1 y L2
+Redondez L2 y efecto 68 azul (color distinto),15,m10 L2=34.6% vs L1=21.1%; OR=0.95,,,DESCARTADO,L2 son MAS redondas no menos; rasgo especifico de QU1001
+Top Cords (T) = suma de grupo/total (Locke 1912),15,1/28 quipus (QU0071),,,DESCARTADO,Mayoria son encabezados o subtotales por color (QU0067 QU0246 QU0106)
+Pares duplicados: numeros vs color y R/V S/Z,15,QU0048<->QU0346 (32>=100) QU0094<->QU0571 (34>=100) color 0-31%,,,VALIDADO,Copian numeros (QU0094<->QU0571 con deltas +-10) sin fijar color ni invertir R/V o S/Z

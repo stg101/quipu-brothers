@@ -16,7 +16,7 @@ Asegúrate de haber descargado primero el corpus oficial (sección 8 de [`BASES.
 bash recursos/oficiales/descargar-corpus.sh
 ```
 
-## Scripts del pipeline (Rondas 1–5)
+## Scripts del pipeline (Rondas 1–6)
 
 | Script | Qué hace | Edición del corpus | Hallazgo asociado |
 | --- | --- | --- | --- |
@@ -33,6 +33,10 @@ bash recursos/oficiales/descargar-corpus.sh
 | [`11_incahuasi_y_pares_duplicados.py`](./11_incahuasi_y_pares_duplicados.py) | Auditoría integral de Incahuasi (Cañete: `6/29` vs `0/558`, Fisher `p = 8.58e-9`, jerarquía de 2 niveles en *Quipu del Maní* `QU0492`, 23 quipus extra en `Large`) y catálogo verificado de `21` pares físicos duplicados con `10 000` permutaciones (`RR = 13.86×`, duplicado inédito `QU0118↔QU0458` excluido). | Medium + Large | [`H-006`](../recursos/equipo/hallazgos/H-006-incahuasi-impuestos-y-pares-duplicados/README.md) |
 | [`12_gramatica_del_color.py`](./12_gramatica_del_color.py) | Gramática imperial del color sobre `356` quipus íntegros (`39 650` cuerdas): co-segmentación en bordes (`OR = 4.15`), `W` de apertura y mayor magnitud, `:` barber-pole de cierre (`W:KB` `OR = 2.54`), `-` moteado interior, giro a `KB` en L2/L3+, acoplamiento `Color ↔ R/V` (`z = +23.64`) y `Color ↔ S/Z` (`z = +15.69`) y paradoja de Simpson en cuerdas `T`. | Large | [`H-007`](../recursos/equipo/hallazgos/H-007-gramatica-imperial-del-color/README.md) |
 | [`13_auditoria_reconciliacion_contable.py`](./13_auditoria_reconciliacion_contable.py) | Auditoría estricta con `1 000` permutaciones de partida doble `Debe = Haber` (`QU0131` único `1/31`, `7/8` columnas exactas), subsidiarias por color (`QU0184` remoto, `QU0270` auto-padre, `QU0048` descartado `p = 0.809`), `V→R` puro (`QU0244`) y cuerdas-resumen aisladas (`QU0239`, `QU0343`, `QU0389`, `QU0007`, `QU0006`; `QU0230` descartado). | Large | [`H-008`](../recursos/equipo/hallazgos/H-008-reconciliacion-contable-y-partida-doble/README.md) |
+| [`14_patrones_modelo_huanuco_nulos.py`](./14_patrones_modelo_huanuco_nulos.py) | Pruebas con `1 999` permutaciones + FWER y máscara fija de las hipótesis de `presentacion-resumen.md`: simetría multiescala (`55/309`, `p_R6A = 0.006`), orden monótono (`p_R6A = 0.036`) y descartes de ratios `2:1`/`10:1`, orden puro de 6 categorías, forma en U y economía cromática. | Medium + Large + Modelo Huánuco | [`H-010`](../recursos/equipo/hallazgos/H-010-patrones-huanuco-subsidiarias-noknots-y-pares/README.md) |
+| [`15_subsidiarias_topcords_noknots_pares.py`](./15_subsidiarias_topcords_noknots_pares.py) | Auditoría del "efecto 68 azul" (`L1` vs `L2`), Top Cords (`1/28` suma Locke), cuerdas `no_knots` como separadores de borde (`43.8%` vs `36.3%`, `p = 0.002`) y autopsia cromática/constructiva de pares duplicados (copian números, color `0–31%`). | Large | [`H-010`](../recursos/equipo/hallazgos/H-010-patrones-huanuco-subsidiarias-noknots-y-pares/README.md) |
+| [`16_planificacion_benford_sierra_costa_nudos.py`](./16_planificacion_benford_sierra_costa_nudos.py) | Espectro Planificación vs. Ejecución Local (Benford + dígitos terminales, validando §4.4: `71.4%` museos Lima/Ica orgánicos), contraste binario Sierra vs. Costa (`R/V` `95%` vs `21.8%`), pan-imperialidad de `H-007`, asimetría `L` vs `S` (`16.13×`) y falsación del espejismo `Par/Impar ↔ S/Z`. | Large + Modelo Huánuco | [`H-011`](../recursos/equipo/hallazgos/H-011-planificacion-benford-sierra-costa-y-nudos/README.md) |
+| [`17_redes_interquipu_y_plantillas.py`](./17_redes_interquipu_y_plantillas.py) | Detector ciego de redes inter-quipu con `4 250` controles nulos inter-sitio (redescubre Puruchuco 3 niveles `14/14`, descubre 2.ª cadena Incahuasi `QU0502→QU0487/499` y 3 pares nuevos) + anatomía operativa de las 42 plantillas de `H-009` (`QU0027` `12:4:2:1`). | Medium + Large | [`H-012`](../recursos/equipo/hallazgos/H-012-redes-puruchuco-incahuasi-y-42-plantillas/README.md) |
 
 ## Ejecución
 
@@ -59,6 +63,12 @@ python3 analisis/10_contabilidad_restas_balances_periodos.py
 python3 analisis/11_incahuasi_y_pares_duplicados.py
 python3 analisis/12_gramatica_del_color.py
 python3 analisis/13_auditoria_reconciliacion_contable.py
+
+# Ronda 6 (Hipótesis presentacion-resumen.md, Benford, Sierra vs Costa, redes Puruchuco/Incahuasi y 42 plantillas)
+python3 analisis/14_patrones_modelo_huanuco_nulos.py
+python3 analisis/15_subsidiarias_topcords_noknots_pares.py
+python3 analisis/16_planificacion_benford_sierra_costa_nudos.py
+python3 analisis/17_redes_interquipu_y_plantillas.py
 ```
 
 Las salidas completas de ejecución se escriben por defecto en `/tmp/quipu-analisis/` (o en la ruta indicada por `QUIPU_OUT_DIR`) para no contaminar el repositorio. Las tablas resumidas derivadas viven en `recursos/equipo/hallazgos/H-00X-.../datos/`.

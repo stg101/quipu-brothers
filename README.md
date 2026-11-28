@@ -24,7 +24,7 @@ El objetivo del evento es lograr un avance verificable en el desciframiento del 
 ├── infra/                          # Terraform (Postgres privado en GCP) y túnel IAP
 ├── recursos/
 │   ├── oficiales/                  # Referencias oficiales (data/ ignorado por git)
-│   └── equipo/                     # Notas, borradores y hallazgos (H-001–H-009)
+│   └── equipo/                     # Notas, borradores y hallazgos (H-001–H-012)
 ├── BASES.md                        # Bases y reglas oficiales de la hackatón (referencia)
 ├── LICENSE                         # Licencia MIT
 └── README.md                       # Este archivo
@@ -51,7 +51,7 @@ bash recursos/oficiales/descargar-corpus.sh
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r analisis/requirements.txt
 
-# 4. Ejecutar el pipeline reproducible (Rondas 1–5; ver analisis/README.md)
+# 4. Ejecutar el pipeline reproducible (Rondas 1–6; ver analisis/README.md)
 python3 analisis/01_controles_nulos_h6.py
 python3 analisis/02_detector_planificacion.py
 python3 analisis/03_taxonomia_y_auditoria_large.py
@@ -65,6 +65,10 @@ python3 analisis/10_contabilidad_restas_balances_periodos.py
 python3 analisis/11_incahuasi_y_pares_duplicados.py
 python3 analisis/12_gramatica_del_color.py
 python3 analisis/13_auditoria_reconciliacion_contable.py
+python3 analisis/14_patrones_modelo_huanuco_nulos.py
+python3 analisis/15_subsidiarias_topcords_noknots_pares.py
+python3 analisis/16_planificacion_benford_sierra_costa_nudos.py
+python3 analisis/17_redes_interquipu_y_plantillas.py
 ```
 
 ## Uso del corpus
@@ -83,6 +87,9 @@ python3 analisis/13_auditoria_reconciliacion_contable.py
   - **Gramática imperial del color ([`H-007`](./recursos/equipo/hallazgos/H-007-gramatica-imperial-del-color/README.md)):** sobre `356` quipus íntegros (`39 650` cuerdas), el color actúa como sintaxis estructural: co-segmentación en bordes de grupo (`OR = 4.15`, `p = 8.8e-19`), blanco `W` como apertura (`OR = 2.76`) y mayor valor (`AUC = 0.573`), `:` barber-pole como cierre (`OR = 1.76`; `W:KB` `OR = 2.54`, validando `#26 = 500 W:KB` de Huánuco y `QU0552`), `-` moteado en el interior (`OR = 0.40`), giro a `KB` en L2/L3+ (`4.31×`/`7.23×`) y acoplamiento masivo `Color ↔ R/V` (`z = +23.64`) y `Color ↔ S/Z` (`z = +15.69`, `p = 0.0005`).
   - **Catálogo verificado de reconciliación contable y falsos positivos ([`H-008`](./recursos/equipo/hallazgos/H-008-reconciliacion-contable-y-partida-doble/README.md)):** bajo `1 000` permutaciones estrictas se verifican `QU0131` (`AS120`, único balance `Debe = Haber` `1/31`: `146 087` vs `146 088` con `7/8` columnas exactas), `QU0184` (única cabecera remota de subsidiarias por color, `p = 0.0010`), `QU0270` (auto-suma directa padre = 6 propios hijos `158 == 158`, `p = 0.0020`), `QU0244` (`V → R` puro) y la convención de cuerdas-resumen aisladas (`len(G)=1`) en `QU0239`, `QU0343`, `QU0389`, `QU0007` y `QU0006`; se descartan honestamente falsos positivos de quipus gigantes (`QU0048` `p = 0.809`, `QU0230` `p = 0.076`, `QU0079` `p = 0.312`).
   - **Clustering, geografía anti-museo, tasas exactas y perfiles proporcionales repetidos ([`H-009`](./recursos/equipo/hallazgos/H-009-clustering-geografia-tasas-y-perfiles-repetidos/README.md)):** el clustering ciego (`Ward K = 6`, `Silhouette = 0.089`, `p = 0.33`) no revela escuelas naturales y expone sesgo de colección (`C6`); en cambio, la asociación geográfica multivariada sobrevive incluso permutando dentro del mismo museo (`p_Holm = 0.0155`), `3` quipus muestran cuotas porcentuales exactas (`QU0552`, `QU0269`, `QU0153`, `FWER = 0.0192`), **`42/119`** fichas repiten perfiles proporcionales posicionales (`FWER = 0.0062` en Top 10) y `37` exhiben continuidad `lag-1` entre grupos consecutivos (descartando calendario de `365`/`730` días).
+  - **Pruebas formales de `presentacion-resumen.md`, separadores `no_knots` y pares numéricos ([`H-010`](./recursos/equipo/hallazgos/H-010-patrones-huanuco-subsidiarias-noknots-y-pares/README.md)):** se confirman la simetría adyacente multiescala global (`55/309`, `p_R6A = 0.006`), `no_knots` como separadores de borde (`43.8%` vs `36.3%`, `p = 0.002`) y que los pares duplicados copian números sin fijar color (`0–31%`); se descartan honestamente ratios `2:1`/`10:1` (`p = 0.086`), orden puro de 6 categorías, forma en "U", "efecto 68 azul" y Top Cords como suma de Locke (`1/28`).
+  - **Espectro Planificación vs. Ejecución (Benford), Sierra vs. Costa y falsación `Par/Impar ↔ S/Z` ([`H-011`](./recursos/equipo/hallazgos/H-011-planificacion-benford-sierra-costa-y-nudos/README.md)):** valida cuantitativamente que el `71.4%` de los museos de Lima/Ica son ejecución orgánica mientras `QU1001` está en el percentil `99.6`; separa Sierra vs. Costa (`R/V` `95.0%` vs `21.8%`, `L2/L1` `3.3×`) y gramática del color pan-imperial (`:`, `KB` en L2/L3+, `Color ↔ R/V`) vs. costeña (`W` apertura); expone la asimetría `L` vs `S` (`16.13×`) y desenmascara un espejismo `Par/Impar ↔ S/Z` de `z = +55.8` (`OR = 1.032` al controlar por tipo de nudo).
+  - **Redes inter-quipu de consolidación y anatomía de las 42 plantillas ([`H-012`](./recursos/equipo/hallazgos/H-012-redes-puruchuco-incahuasi-y-42-plantillas/README.md)):** el detector ciego con `4 250` controles nulos redescubre al 100% Puruchuco (`3` niveles, `14/14` columnas exactas), descubre una **2.ª cadena jerárquica en Incahuasi** (`QU0502 → QU0487/QU0499 -47`, `p = 0.0010`), certifica `3` nuevos pares físicos (`QU0423↔QU0424`, `QU0161↔QU0191`, `QU0209↔QU0410` → `24` pares) y clasifica las 42 plantillas de `H-009` (incluido `QU0027` con escalamiento exacto `12:4:2:1`).
 
 ## Declaración de uso de IA
 
@@ -110,7 +117,11 @@ De acuerdo con la sección 9 de las bases, se declara **qué herramientas de IA 
 | Antigravity / Gemini (Google) | Auditoría de Incahuasi y catálogo de 21 pares físicos duplicados (`analisis/11_incahuasi_y_pares_duplicados.py`, `H-006`) | Test de Fisher sobre Incahuasi (`6/29` vs `0/558`, `p = 8.58e-9`), decodificación de 2 niveles en *Quipu del Maní* (`QU0492`), inventario de 23 quipus extra en `Large`, búsqueda global de pares con `10 000` permutaciones (`RR = 13.86×`), detección del duplicado OKR inédito `QU0118`↔`QU0458` y certificación de reuniones transcontinentales. |
 | Antigravity / Gemini (Google) | Gramática imperial del color (`analisis/12_gramatica_del_color.py`, `H-007`) | Pruebas intra-ficha e intra-grupo sobre `356` quipus (`39 650` cuerdas): co-segmentación en bordes (`OR = 4.15`), rol posicional y numérico de `W`, `:` (`W:KB`), `-` y `KB` en L2/L3+, acoplamiento `Color ↔ R/V` y `Color ↔ S/Z`, y exposición de la paradoja de Simpson en cuerdas `T`. |
 | Antigravity / Gemini (Google) | Auditoría estricta de reconciliación contable, partida doble y consolidación Ronda 5 (`analisis/13_auditoria_reconciliacion_contable.py`, `H-006`–`H-009`) | Auditoría de `1 000` permutaciones sobre balances `Debe = Haber` (`QU0131`), subsidiarias por color (`QU0184`, `QU0270`, descarte de `QU0048`), `V→R` (`QU0244`, descarte de `QU0230`) y cuerdas-resumen aisladas (`QU0239`, `QU0343`, `QU0389`, `QU0007`, `QU0006`); redacción de fichas `H-006`–`H-009` y empaquetado reproducible de `analisis/09`–`13`. |
-| Antigravity / Gemini (Google) | Resumen visual interno de Rondas 1–6 (`recursos/equipo/notas/estado-investigacion-rondas-1-6.html`) | Generación de la presentación HTML autocontenida para el equipo con el embudo de filtros, hallazgos verificados de Rondas 1–6 (sintetizando también los frentes de Ronda 6 de Codex, Claude Code y Antigravity), falsos positivos descartados y mapa de estado del repositorio. |
+| Antigravity / Gemini (Google) | Resumen visual interno de Rondas 1–6 (`recursos/equipo/notas/estado-investigacion-rondas-1-6.html`) | Generación de la presentación HTML autocontenida para el equipo con el embudo de filtros, hallazgos verificados de Rondas 1–6 (`H-001`–`H-012`), falsos positivos descartados y mapa de estado del repositorio. |
+| Codex (OpenAI) | Pruebas formales de `presentacion-resumen.md` con FWER y máscara fija (`analisis/14_patrones_modelo_huanuco_nulos.py`, `H-010`) | Evaluación con `1 999` permutaciones de simetría adyacente multiescala (`55/309`, `p_R6A = 0.006`), orden monótono (`p_R6A = 0.036`), ratios vecinos `2:1`/`5:1`/`10:1`, economía cromática, perfil ordinal de 6 categorías y forma en "U" con nulo de máscara fija. |
+| Claude Code (Anthropic) | Auditoría de subsidiarias, Top Cords, `no_knots` y pares duplicados (`analisis/15_subsidiarias_topcords_noknots_pares.py`, `H-010`) | Prueba intra-quipu del "efecto 68 azul" y redondez `L1` vs `L2`, auditoría de los `28` quipus con Top Cords (`1/28` suma Locke), demostración de `no_knots` como separadores de borde (`p = 0.002`) y autopsia cromática/constructiva de los pares duplicados (color `0–31%`, deltas `±10` en `QU0094↔QU0571`). |
+| Antigravity / Gemini (Google) | Espectro Benford, contraste Sierra vs. Costa y microestructura de nudos (`analisis/16_planificacion_benford_sierra_costa_nudos.py`, `H-011`) | Construcción del índice Planificación vs. Ejecución Local (validación §4.4: `71.4%` museos Lima/Ica orgánicos), contraste binario Sierra vs. Costa (`R/V`, `L2/L1`, pan-imperialidad `H-007`), medición de la asimetría `L` vs `S` (`16.13×`) y falsación forense del espejismo `Par/Impar ↔ S/Z`. |
+| Antigravity / Gemini (Google) | Detector ciego de redes inter-quipu, anatomía de las 42 plantillas y consolidación Ronda 6 (`analisis/17_redes_interquipu_y_plantillas.py`, `H-010`–`H-012`) | Calibración nula de `4 250` pares/tríos inter-sitio, redescubrimiento ciego de Puruchuco (3 niveles), hallazgo de la 2.ª cadena paralela de Incahuasi (`QU0502→QU0487/QU0499`), certificación de `3` nuevos pares físicos, clasificación operativa de las 42 plantillas de `H-009` (`QU0027` `12:4:2:1`), documentación de `H-010`–`H-012` y empaquetado de `analisis/14`–`17`. |
 
 > Pendiente de declarar conforme se avance: visualización/demo en vivo, slides del pitch, etc.
 

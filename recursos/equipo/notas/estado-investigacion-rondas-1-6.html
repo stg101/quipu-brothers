@@ -872,12 +872,12 @@
   <section class="slide" data-title="9. Mapa de Hallazgos (Filtrable)">
     <div class="kicker">Inventario completo de resultados · Rondas 1 a 6</div>
     <h2>Mapa interactivo de todo lo producido hasta hoy</h2>
-    <p class="lead">Usa los botones de filtro para revisar qué está ya commiteado en el repo (<code>H-001</code>–<code>H-009</code>) y qué acaba de salir de Ronda 6 listo para consolidar.</p>
+    <p class="lead">Usa los botones de filtro para revisar todos los hallazgos y scripts de Rondas 1–6 ya consolidados en el repositorio (<code>H-001</code>–<code>H-012</code>, <code>analisis/01</code>–<code>17</code>).</p>
 
     <div class="filter-bar" id="filterBar">
       <button class="filter-btn active" data-filter="all">Todos (13)</button>
-      <button class="filter-btn" data-filter="committed">Ya en git (H-001..H-009)</button>
-      <button class="filter-btn" data-filter="ronda6">Nuevo Ronda 6 (por consolidar)</button>
+      <button class="filter-btn" data-filter="committed">Rondas 1–5 (H-001..H-009)</button>
+      <button class="filter-btn" data-filter="ronda6">Ronda 6 (H-010..H-012)</button>
       <button class="filter-btn" data-filter="top">Claves para el Pitch / Demo</button>
     </div>
 
@@ -942,28 +942,28 @@
             <td><span class="pill ok">En git</span></td>
           </tr>
           <tr data-tags="ronda6">
-            <td><code>6A</code> · Codex</td>
+            <td><code>H-010</code> · script 14 (6A)</td>
             <td>Patrones de <code>presentacion-resumen</code></td>
             <td>Simetría multiescala global (<code>55/309, p=0.006</code>) y orden monótono (<code>p=0.036</code>); descarta ratios <code>2:1/10:1</code>, 6 categorías puras y forma U.</td>
-            <td><span class="pill new">Ronda 6 (/tmp)</span></td>
+            <td><span class="pill ok">En git</span></td>
           </tr>
           <tr data-tags="ronda6 top">
-            <td><code>6B</code> · Claude</td>
+            <td><code>H-010</code> · script 15 (6B)</td>
             <td>Subsidiarias, Top Cords, <code>no_knots</code>, pares</td>
             <td><code>no_knots</code> = separadores de borde (<code>p=0.002</code>); pares copian números, no colores (0–31%); descarta "68 azul" y Top Cords = suma (1/28).</td>
-            <td><span class="pill new">Ronda 6 (/tmp)</span></td>
+            <td><span class="pill ok">En git</span></td>
           </tr>
           <tr data-tags="ronda6 top">
-            <td><code>6C</code> · Antigravity 1</td>
+            <td><code>H-011</code> · script 16 (6C)</td>
             <td>Benford, Sierra vs Costa y nudos</td>
             <td>71.4% museos Lima/Ica = ejecución orgánica (valida §4.4); Sierra vs Costa (<code>R/V 95% vs 22%</code>); gramática pan-imperial vs costeña; desenmascara espejismo <code>Par/Impar↔S/Z</code>.</td>
-            <td><span class="pill new">Ronda 6 (/tmp)</span></td>
+            <td><span class="pill ok">En git</span></td>
           </tr>
           <tr data-tags="ronda6 top">
-            <td><code>6D</code> · Antigravity 2</td>
+            <td><code>H-012</code> · script 17 (6D)</td>
             <td>Puruchuco, 2.ª red Incahuasi y 42 plantillas</td>
             <td>Redescubre Puruchuco (3 niveles, 14/14 cols); <strong>descubre 2.ª cadena Incahuasi <code>QU0502→QU0487/499 (-47)</code></strong>; +3 pares nuevos (total 24); clasifica las 42 plantillas (<code>QU0027</code> 12:4:2:1).</td>
-            <td><span class="pill new">Ronda 6 (/tmp)</span></td>
+            <td><span class="pill ok">En git</span></td>
           </tr>
         </tbody>
       </table>
@@ -982,9 +982,8 @@
       <div class="card jade">
         <h3>Ya listo y verificado ✅</h3>
         <ul class="clean">
-          <li><strong>Rondas 1–5 commiteadas en <code>master</code></strong> (commits <code>88c320b</code>, <code>d2e6366</code>, <code>de93303</code>, <code>90cc162</code>): scripts <code>analisis/01</code>–<code>13</code> verificados con exit 0 y hallazgos <code>H-001</code>–<code>H-009</code> con CSV derivados.</li>
-          <li><strong>Ronda 6 completa en <code>/tmp/</code></strong> (4 scripts ejecutados con exit 0 y 4 reportes listos para portar a <code>analisis/14–17</code> y <code>H-010–H-012</code>).</li>
-          <li><strong>Declaración de IA al día</strong> por componente (Codex, Claude Code, Antigravity/Gemini) en <code>README.md</code> hasta Ronda 5.</li>
+          <li><strong>Rondas 1–6 commiteadas en <code>master</code>:</strong> scripts reproducibles <code>analisis/01</code>–<code>17</code> verificados con exit 0 y hallazgos <code>H-001</code>–<code>H-012</code> con sus CSV derivados.</li>
+          <li><strong>Declaración de IA al día</strong> por componente (Codex, Claude Code, Antigravity/Gemini) en <code>README.md</code> cubriendo las 6 rondas completas.</li>
           <li><strong>Cero archivos del corpus commiteados</strong> (regla crítica de sección 8 de <code>BASES.md</code>).</li>
         </ul>
       </div>
@@ -992,10 +991,9 @@
       <div class="card gold">
         <h3>Pendiente antes de mañana (Dom 09:15) ⏳</h3>
         <ul class="clean">
-          <li><strong>1. Consolidar y commitear Ronda 6</strong> (<code>analisis/14–17</code>, <code>H-010–H-012</code>, actualizar tabla de IA en <code>README.md</code>) + <code>git push</code> cuando decidas.</li>
-          <li><strong>2. Elegir oficialmente nuestra Pregunta Guía principal</strong> en <code>README.md</code> (hoy dice <em>"por definir"</em>).</li>
-          <li><strong>3. Construir la Demo Interactiva en vivo</strong> (entregable clave): un explorador visual donde el jurado pueda hacer clic en Huánuco, el Top 5, Puruchuco, Incahuasi, los 24 pares y el "auditor anti-espejismos" en vivo.</li>
-          <li><strong>4. Armar el Pitch / Slides</strong> (claro, visual, 5–7 minutos, cada miembro del equipo pudiendo explicar cada módulo con sus propias palabras).</li>
+          <li><strong>1. Elegir oficialmente nuestra Pregunta Guía principal</strong> en <code>README.md</code> (hoy dice <em>"por definir"</em>).</li>
+          <li><strong>2. Construir la Demo Interactiva en vivo</strong> (entregable clave): un explorador visual donde el jurado pueda hacer clic en Huánuco, el Top 5, Puruchuco, Incahuasi, los 24 pares y el "auditor anti-espejismos" en vivo.</li>
+          <li><strong>3. Armar el Pitch / Slides</strong> (claro, visual, 5–7 minutos, cada miembro del equipo pudiendo explicar cada módulo con sus propias palabras).</li>
         </ul>
       </div>
     </div>
@@ -1027,7 +1025,7 @@
         <h3>Decisión 3 · Cierre de código hoy</h3>
         <p class="small"><strong>Plan recomendado para las próximas horas:</strong></p>
         <ul class="clean">
-          <li><strong>Paso A (15 min):</strong> Consolidar Ronda 6 en git (<code>analisis/14–17</code> + <code>H-010–H-012</code>) y declarar Pregunta Guía en <code>README.md</code>.</li>
+          <li><strong>Paso A (5 min):</strong> Declarar oficialmente la Pregunta Guía en <code>README.md</code> (Rondas 1–6 ya están 100% en git: <code>analisis/01–17</code> y <code>H-001–H-012</code>).</li>
           <li><strong>Paso B (2–3 h):</strong> Construir y probar la <strong>Demo Interactiva</strong> alimentada por JSONs derivados reproducibles (sin exponer el corpus crudo).</li>
           <li><strong>Paso C:</strong> Ensayar el guion del pitch entre los 4 (Ricardo, David, Jean Paul y Luigui).</li>
         </ul>
@@ -1035,7 +1033,7 @@
     </div>
 
     <div class="callout" style="margin-top:20px;">
-      <strong>Conclusión para el equipo:</strong> Ya no nos falta "más investigación a ciegas" — tenemos <strong>descubrimientos reales verificados</strong> (como la 2.ª cadena jerárquica de Incahuasi, la validación cuantitativa de museos de Lima/Ica, la gramática pan-imperial del color, el descarte forense del espejismo Par/Impar y el Top 5). El mayor retorno de inversión desde ahora es <strong>consolidar Ronda 6 y construir una demo imposible de olvidar</strong>.
+      <strong>Conclusión para el equipo:</strong> Ya no nos falta "más investigación a ciegas" — tenemos <strong>descubrimientos reales verificados y ya consolidados en el repositorio</strong> (como la 2.ª cadena jerárquica de Incahuasi, la validación cuantitativa de museos de Lima/Ica, la gramática pan-imperial del color, el descarte forense del espejismo Par/Impar y el Top 5). El mayor retorno de inversión desde ahora es <strong>construir una demo interactiva imposible de olvidar y pulir el pitch</strong>.
     </div>
   </section>
 

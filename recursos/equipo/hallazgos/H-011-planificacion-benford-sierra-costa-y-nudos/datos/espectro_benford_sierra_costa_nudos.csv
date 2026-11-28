@@ -1,0 +1,13 @@
+bloque,metrica,valor_costa_o_grupo,valor_sierra_o_ref,p_o_q,veredicto,nota
+Benford_6C1,Corpus limpio no-planificacion (N=282),69.9% (197/282),15.2% PlanF (43/282),,VALIDADO,41.3% pasa Benford Monte Carlo p>=0.05
+Benford_6C1,Museos Lima e Ica no-planificacion (N=126),71.4% (90/126),15.1% PlanF (19/126),,VALIDADO,Confirma cuantitativamente presentacion-resumen.md 4.4
+Benford_6C1,Benchmark QU1001 Huanuco,I_plan=0.889 (p99.6),m10=96.2%; m20=88.5%,0.0005,REFERENCIA,Superado solo por inventario plano QU0442 (0.932)
+Benford_6C1,Referentes Top 5 y archivos,"QU0184 #12 (m10=96.2%); QU0051 #14 (88.9%); QU0552 #36 (m20=38.5%)","QU0131 #215 (EjecOrg); QU0242 #231 (Benf p=0.928)",,VALIDADO,Separa planificacion estatal de ejecucion organica
+Sierra_vs_Costa,Biparticion R/V intra-quipu (UR),21.8% (26/119; med 0.000),95.0% (19/20; med 0.360),5.8e-10,VALIDADO,Separador estructural masivo controlando catalogador UR
+Sierra_vs_Costa,Densidad subsidiarias L2/L1 (UR),0.114,0.372 (3.3x),0.0066,VALIDADO,Sierra tiene tambien mas grupos (13.5 vs 7.0) y L3+ (55% vs 26%)
+Color_PanImperial,Barber-pole : en cierre de grupo,OR=1.99 (p=1.7e-21),OR=2.40 (sin W: 4.24),p_het=0.305,PAN_IMPERIAL,Indistinguible entre Costa y Sierra
+Color_PanImperial,Giro a KB en L2/L3+,OR=6.99,OR=1.97 (p=2.1e-7),,PAN_IMPERIAL,W cae a 0.26x en Costa y 0.57x en Sierra
+Color_PanImperial,Acoplamiento Color <-> R/V,z=+18.7 (2.33x),z=+13.8 (1.85x),0.0005,PAN_IMPERIAL,Activo en Pachacamac Ica Leymebamba e Incahuasi
+Color_Regional,Blanco W en apertura de grupo,OR=3.64 (Pach 5.41 Incah 5.50),OR=1.24 (p=0.36),p_het=1.8e-5,COSTENA,No replica en Leymebamba; tampoco Color<->S/Z (Sierra z=-0.26)
+Nudos_6C3,Asimetria intra-cuerda L (2..9) vs S (tens+),L=S->S=Z 1419 vs L=Z->S=S 88 (16.13x),Costa OR=47.59; E(1) vs S OR=0.92,9.1e-310,VALIDADO,Asimetria mecanica constructiva L vs S
+Nudos_6C3,Espejismo Par/Impar <-> S/Z (Hanan/Hurin),Crudo z=+55.80 (27/98 quipus),Controlado L OR=1.032 (0/34) S OR=1.055 (0/22),0.8040,ESPEJISMO_FALSADO,100% artefacto mecanico de nudos L vs S; tampoco en R/V (p=0.818)
