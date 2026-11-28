@@ -21,7 +21,7 @@ Las reglas oficiales están en [`BASES.md`](./BASES.md). **El agente debe respet
 - **Licencia abierta** (sección 8): el repo es público con licencia **MIT**. No introducir código ni dependencias incompatibles.
 - **No redistribuir el dataset** (sección 8): el corpus oficial va en `recursos/oficiales/data/`, que está **ignorado por git**. Nunca commitear datos del corpus al repositorio público.
 - **Transparencia** (secciones 8 y 9): reglas, supuestos y límites visibles. El equipo debe poder explicar cualquier módulo en sus propias palabras.
-- **Declarar el uso de IA** (sección 9): mantener actualizada la tabla "Declaración de uso de IA" en el [`README.md`](./README.md) con qué herramientas se usaron y en qué partes.
+- **Declarar el uso de IA** (sección 9): la tabla "Declaración de uso de IA" del [`README.md`](./README.md) es un documento vivo y se declara **por componente** (herramienta · parte/componente · qué hizo), no de forma general. **Cada vez que un agente de IA interviene en una parte nueva del proyecto, debe agregar su fila a esa tabla en el mismo cambio.** El estándar real es poder explicar cada módulo en palabras propias y no ocultar uso sustancial de IA.
 - **Trabajo original durante el evento** (sección 9): nada preparado de antemano ni copiado sin declarar.
 - **Reproducibilidad** (entregable 1): dejar instrucciones de reproducción claras.
 

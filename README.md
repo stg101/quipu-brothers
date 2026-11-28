@@ -54,13 +54,16 @@ cd quipu-brothers
 
 ## Declaración de uso de IA
 
-De acuerdo con la sección 9 de las bases, se declara el uso de herramientas de IA:
+De acuerdo con la sección 9 de las bases, se declara **qué herramientas de IA se usaron y en qué partes**. Esta tabla es un documento vivo: **cada vez que la IA interviene en una parte nueva del proyecto, se agrega una fila** (herramienta · parte/componente · qué hizo). El equipo puede explicar cualquier módulo en sus propias palabras.
 
-| Herramienta de IA | Dónde / en qué partes se usó |
-| --- | --- |
-| Claude Code (Anthropic) | Extracción y formateo de las bases oficiales a `BASES.md`, redacción inicial de este README y configuración del repositorio. |
+| Herramienta de IA | Parte / componente | Qué hizo |
+| --- | --- | --- |
+| Claude Code (Anthropic) | Infraestructura del repo | Estructura del repositorio, `.gitignore`, licencia MIT, `AGENTS.md`. |
+| Claude Code (Anthropic) | Documentación | Extracción y formateo de las bases a `BASES.md`, redacción del README y de los READMEs de recursos. |
+| Claude Code (Anthropic) | Recursos / corpus | Catálogo del corpus Open Quipu y script de descarga (`recursos/oficiales/descargar-corpus.sh`). |
+| Claude Code (Anthropic) | Gestión de tareas | Creación de las tareas iniciales en Linear. |
 
-_(Actualizar esta tabla conforme se use IA en otras partes del proyecto. El equipo puede explicar cualquier módulo en sus propias palabras.)_
+> Pendiente de declarar conforme se avance: análisis de patrones, consultas sobre el corpus, slides del pitch, etc.
 
 ## Equipo
 
