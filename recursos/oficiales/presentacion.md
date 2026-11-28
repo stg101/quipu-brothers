@@ -3,7 +3,7 @@
 - **Archivo fuente:** `recursos/oficiales/data/presentacion.mp4`
 - **Duración:** `01:11:11` (`71 min 11 s`)
 - **Evento:** Hackatón Global del Quipu 2026 — Instituto Superior Privado KHIPU (Cusco, sede San Sebastián, 27–29 de noviembre de 2026)
-- **Nota:** Transcripción íntegra en español con marcas de tiempo absolutas `[MM:SS]`. Este archivo reside en `recursos/oficiales/data/` (ignorado por git, conforme a la sección 8 de las bases).
+- **Nota:** Transcripción íntegra en español con marcas de tiempo absolutas `[MM:SS]`.
 
 ## Índice de secciones
 
