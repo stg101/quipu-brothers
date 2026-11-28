@@ -1,66 +1,77 @@
-# H-003 — Autopsia forense de QU0552 (PE037) y Top 5 preliminar del género de planificación estatal
+# H-003 — Autopsia forense de QU0552 (PE037), nulo multidimensional y Top 5 consolidado del género de planificación
 
 | Campo | Valor |
 | --- | --- |
-| **Estado** | 🔵 En validación |
-| **Pregunta guía** | Nivel 1 / Nivel 2 |
+| **Estado** | 🔵 En validación *(convergencia estadística condicional verificada en Ronda 3; pendiente validación semántica)* |
+| **Pregunta guía** | Nivel 1 / Nivel 2 / Nivel 3 |
 | **Autor(es)** | Ricardo Yrupailla Meza (equipo Quipu Brothers) |
-| **Fecha** | 2026-11-28 |
+| **Fecha** | 2026-11-28 *(actualizado tras auditoría de Ronda 3)* |
 | **Edición del corpus** | Medium (`quipus.sqlite`) + Large (`quipus.sqlite`) + Modelo Huánuco (`QU1001`) |
-| **Quipus involucrados** | `QU0552` (`PE037`), `QU0184` (`AS172`), `QU0442` (`UR219`), `QU0051` (`AS041`), `QU0032` (`AS031`) — además contrastados: `QU0223`, `QU0171`, `QU0452` |
-| **Uso de IA** | Claude Code (Anthropic), Antigravity (Google) y Codex (OpenAI): detector aritmético con p-valor binomial, auditoría forense en `large/quipus.sqlite` y contraste contra controles nulos |
+| **Quipus involucrados** | Top 5 consolidado: `QU0552` (`PE037`), `QU0184` (`AS172`), `QU0242` (`UR013`), `QU0051` (`AS041`), `QU0032` (`AS031`) — contrastados también: `QU0452`, `QU0505`, `QU0244`; retirado del Top 5: `QU0442` |
+| **Uso de IA** | Claude Code (Anthropic), Antigravity / Gemini (Google) y Codex (OpenAI): detector aritmético, auditoría forense en `large`, desciframiento interno, nulo multidimensional (10 000 permutaciones) y análisis de sensibilidad |
 
 > Declarado también por componente en la tabla "Declaración de uso de IA" del [README](../../../../README.md) (bases, sección 9).
 
 ## Descripción del patrón
 
-Dentro de los **208 `protocolo_multibloque`** aislados en [`H-002`](../H-002-taxonomia-y-auditoria-medium-vs-large/README.md) y tras descartar los artefactos de rotura/codificación de `large/quipus.sqlite`, un núcleo muy reducido exhibe la combinación estructural y aritmética del **género de planificación/reparto administrativo** representado por el Quipu de Huánuco (`QU1001`): aritmética limpia de cuotas (múltiplos de unidad base o particiones exactas), bipartición física en dos grandes secciones, sub-bloques ordenados y subsidiarias pequeñas de ajuste.
+Dentro del universo limpio de **`U2 = 150` `protocolo_multibloque` íntegros en `large/quipus.sqlite`** (y `U1 = 332` no-fragmentarios íntegros; excluyendo `> 25%` rotos y artefactos de [`H-002`](../H-002-taxonomia-y-auditoria-medium-vs-large/README.md)), evaluamos 5 señales observables del género administrativo de planificación/reparto (tasa base limpia recalculada en `Large`: **30.76%**, `2 994 / 9 733` cuerdas intactas):
 
-### Candidato #1 indiscutible del corpus: `QU0552` (`PE037` / `KH0567`, Costa Central — Huacho)
+- **`S1` (Cuotas aritméticas limpias):** `p_binom ≤ 0.001` y `≥ 5` valores distintos (cuota = `m10` o tercio compatible `|3v - 100k| ≤ 2`), o `≥ 60%` divisibles por una base `u ∈ {5..500}`. Tasa marginal en `U2`: `20/150` (`13.3%`).
+- **`S2` (Bipartición física por intervalo inter-clúster real):** `next.START_POSITION - prev.END_POSITION ≥ 3.0 cm` y `≥ 2× mediana` con `≥ 4` cuerdas por lado. Tasa en `U2`: `39/150` (`26.0%`).
+- **`S3` (Bipartición limpia por dirección de nudos `S ↔ Z`):** exactamente `1` transición y `≥ 5` cuerdas por lado. Tasa en `U2`: `4/150` (`2.7%`).
+- **`S4` (Subsidiarias de ajuste verificadas):** `≥ 2` subsidiarias L2 con `0 < sub/padre ≤ 0.30` y padre + hija intactos en `Large`. Tasa en `U2`: `76/150` (`50.7%`).
+- **`S5` (Escala y bloques compatibles):** `16 ≤ n_l1 ≤ 65` y al menos un lado con `4–7` grupos o bandas. Tasa en `U2`: `56/150` (`37.3%`).
+
+### Candidato #1: `QU0552` (`PE037` / `KH0567`, Costa Central — Huacho)
 
 Metadatos arqueológicos (`large/quipus.sqlite`): `INVESTIGATOR_NUM = HP037` (colección Hugo Pereyra), `MUSEUM_NUM = MNAAHP 4202`, `PROVENANCE = Costa Central, Huacho`, `NOTES = "1. Expedition Dr. Tello, 1932"`, cordón primario `64.0 cm` en algodón (`CN`), **96% intacto**.
 
-Evidencias independientes convergentes (Medium + Large):
+Evidencias verificadas y corregidas tras la auditoría de Ronda 3:
 
-1. **Escala idéntica al modelo:** exactamente **26 cuerdas de nivel 1** (como `QU1001`) + **6 subsidiarias de nivel 2** (`90, 40, 50, 50, 20, 10`).
-2. **Aritmética de reparto única en los 587 quipus (`1 de 587`, `p = 1.0e-12` vs tasa base empírica 34.6%):**
-   - **16/16** valores no múltiplos de 10 son **tercios exactos** de `100/3` y `400/3` (`133/134`, `266/267`, `666/667`, `1334`, `1434`, con `#20–#22 = 666 + 667 + 667 = 2 000` exacto y `G5 = 133 + 267 = 400` exacto). Ningún otro quipu del corpus supera 2 tercios.
-   - **10/10** valores restantes son múltiplos de `20` (incluyendo **`G4 = [40, 40, 40, 40] = 160`**, la unidad base canónica de Huánuco).
-   - Exceso de pares/corridas simétricas `+29 pp` sobre permutación aleatoria interna.
-3. **Doble bipartición física independiente (solo verificable al cruzar con `large`):**
-   - **Vacío de `9.3 cm` en `G6`** (`9.7 → 19.0 cm`, frente a `0.3–1.8 cm` en el resto) dividiendo **6 grupos (`#1–#16`, suma `4 586` = 49.2%)** vs **10 cuerdas (`#17–#26`, suma `4 733` = 50.8%)**.
-   - **Transición única y limpia de dirección de nudos `S → Z`** (`#1–#17` 100% nudos `S` con centenas a `2.5–4.0 cm` vs `#18–#26` 100% nudos `Z` con centenas desplazadas a `5.5–7.0 cm` y unidades a `16.5–17.5 cm`). Solo **6 de 587** quipus en todo el corpus tienen una bipartición limpia `S ↔ Z`, y **`QU0552` es el único con aritmética limpia**.
-4. **Reconstrucción forense del cierre `#23–#26`:** de las 32 cuerdas totales (26 L1 + 6 L2), **29 están intactas (`18–61 cm`)** y las **únicas 3 cuerdas rotas (`TERMINATION = 'B'`) están cortadas exactamente a `8.0 cm`** (`#25 = 300`, `sub #25 = 20`, `sub #26 = 10`). Como el clúster de 5 nudos simples (`500` y `50`) arranca a `6.5–7.0 cm`, la fractura a `8.0 cm` truncó los nudos inferiores: el cuarteto original intacto era casi con certeza **`4 × (500 + 50 sub = 10% exacto) = 2 000 (+ 200 subs)`**, cerrando en **`#26 = 500 (W:KB)`** (mismo color compuesto de cierre que `#26` de Huánuco) y con apertura cromática **`W → MB`** en sus 4 grandes bloques (`#1–2`, `#5–6`, `#17–18`, `#23–24`).
+1. **Escala y convergencia multidimensional (`FWER = 0.0127` en `U2`):** exactamente **26 cuerdas L1** (como `QU1001`) + **6 subsidiarias L2** (`90, 40, 50, 50, 20, 10`). Bajo 10 000 permutaciones estratificadas por tamaño, `QU0552` ocupa el **puesto #1 en `U1` (`FWER = 0.0190`) y `U2` (`p_ind = 0.0003`, `FWER = 0.0127`)**, y mantiene **`FWER = 0.0161`** incluso bajo el control conservador que preserva la dependencia `S2/S5` y la disponibilidad de registro `S/Z`.
+2. **Densidad aritmética excepcional del 100% (tercios + `m20`):**
+   - **16/26** (`61.5%`; `16/25` intactas) son tercios exactos no-m10 de `100/3` y `400/3` (`133/134`, `266/267`, `666/667`, `1334`, `1434`, con `#20–#22 = 666 + 667 + 667 = 2 000` y `G5 = 133 + 267 = 400`).
+   - **10/26** (`38.5%`; `9/25` intactas) son múltiplos de `20` (incluyendo **`G4 = [40, 40, 40, 40] = 160`**, único grupo de 4 valores iguales con 4 colores distintos `R0, RL, BG, W:RM`).
+   - *Precisión de Ronda 3:* otros quipus grandes tienen conteos absolutos altos de valores compatibles con tercios a baja densidad (p. ej. `QU0094`: `31/233 = 13.3%`), pero **ningún otro quipu iguala la pureza combinada del 100%** de `QU0552` (`p_mezcla_fichas = 7.11e-9` incluso permitiendo heterogeneidad entre piezas). Se **retira** la hipótesis de "`×3 ≈ 28 000`" (control nulo: el `14.2%` de las fichas cae a `≤ 0.2%` de un millar tras `×3` por azar).
+3. **Bipartición limpia por dirección de nudos `S → Z` + salto vertical + arquitectura `13R / 13V`:**
+   - **Dirección de nudos:** `#1–#17` son `100% S` (centenas `2.5–4.0 cm`, unidades `9.5–11.5 cm`) y `#18–#26` son `100% Z` (centenas `5.5–7.0 cm`, unidades `16.5–17.5 cm`; `VSHIFT_1s = +6.0 cm`, `AUC = 1.0`). Bajo barajado de etiquetas `17 S` y `9 Z`, `1` sola transición tiene `p_exacto = 6.40e-7`. `TWIST` es `100% S` en las 26 cuerdas: el cambio es **puramente de dirección de nudos**.
+   - **Geometría exacta del tramo de `9.3 cm` (corrección de Ronda 3):** en `okr_cord_cluster`, `9.3 cm` (`9.7 → 19.0 cm`) es el **ancho del clúster G6 (`#15–#16`)**, no el intervalo inter-clúster `G6→G7` (`19.0 → 19.5 cm = 0.5 cm`). Si `START`/`END` localizan los dos anclajes de G6, el gran espacio físico interno ocurre entre `#15` y `#16` (`4 320 | 4 999`, `15 | 11` cuerdas), escalonado a 2 cuerdas del giro `S→Z` (`#17→#18`, `5 252 | 4 067` = `56.4% | 43.6%`).
+   - **Anclaje `ATTACHMENT` (`13 R / 13 V`):** `8 V` puras consecutivas en `G2–G4` (`#5–#12`), alternancia `R-V×3` en `G5–G6+#17–#18`, y `7/8 R` en la cola `Z` (`#19–#26`).
+4. **Reconstrucción forense del cierre `#23–#26`:** las **únicas 3 cuerdas rotas (`B`)** entre las 32 del quipu (`#25 = 300`, `sub #25 = 20`, `sub #26 = 10`) están cortadas exactamente a **`8.0 cm`**, truncando el clúster de 5 nudos (`6.5–7.0 cm`): el cierre intacto sugiere **`4 × (500 + 50 sub = 10% exacto)`**, cerrando en `#26 = 500 (W:KB)` y con 4 pares `W → MB` (`p_exacto_cualquier_pos = 0.00234`, aunque no supera Bonferroni sobre `U2` tras selección a posteriori).
 
-### Límites honestos de `QU0552` (sin forzar los datos)
-- Su similitud coseno de los 6 grupos pre-salto `[1867, 1474, 153, 160, 400, 532]` contra `H6` es `0.902` (no valida la proporción exacta `H6` de Huánuco).
-- Todavía no existe prueba semántica que mapee cada uno de sus 6 grupos a los 6 oficios locales específicos de Huánuco.
+### Límites honestos y condicionalidad (por qué sigue 🔵 En validación)
+- **Dependencia de `S3` (`S→Z`):** al retirar `S3`, `QU0552` pasa a **#2** de `U2` (`FWER = 0.427`) y `QU0184` sube a **#1** (`FWER = 0.419`). `QU0184` tiene dirección `U` (no registrada en Ascher, no ausencia física).
+- **Sin validación semántica ni fuera de muestra:** `cos(H6) = 0.902` no valida las proporciones exactas de Huánuco y no hay mapeo semántico probado de sus 6 grupos a los 6 oficios locales. El `FWER = 0.0127` valida convergencia **condicional al protocolo congelado**, no una prueba independiente de la selección exploratoria previa.
 
-## Evidencia — Top 5 preliminar verificado en `Large` (Pregunta 2)
+## Evidencia — Top 5 consolidado tras sensibilidad en 18 configuraciones (Pregunta 2)
 
-Matriz completa de los 8 mejores protocolos genuinos en [`datos/top8_protocolos_vs_huanuco.csv`](./datos/top8_protocolos_vs_huanuco.csv).
+Tablas derivadas: [`datos/sensibilidad_top5_ronda3.csv`](./datos/sensibilidad_top5_ronda3.csv) y [`datos/top8_protocolos_vs_huanuco.csv`](./datos/top8_protocolos_vs_huanuco.csv).
 
-| # | Quipu (Alias) | Procedencia / Integridad | Evidencia verificada (`Medium` + `Large`) | Límites / objeciones |
-| --- | --- | --- | --- | --- |
-| **1** | **`QU0552`** (`PE037`) | Costa Central, Huacho · **96% intacto** | 26 cuerdas, 100% tercios+`m20` (`p=1e-12`, único 1/587), gap `9.3 cm` (`6 grps \| 10 crds`, `49/51%`), bipartición `S→Z` + salto vertical, `5/6` subs ajuste, cierre reconstruible `4×(500+50)` con `#26 W:KB`. | Sin mapeo semántico probado de las 6 categorías; `cos(H6)=0.902`. |
-| **2** | **`QU0184`** (`AS172`) | Pachacamac · **97% intacto** | `n=32`, gap real `32.0 cm`, bloque principal `100% m10` y `85% u=20` (`p=5.2e-11`), pares simétricos (`1000/1000`, `620/620`, `500/500`, `200/200`), `3/23` subs ajuste en cola + 16 subs `MB` paralelas (`23 192` vs cabecera `23 500`). | Escala muy alta (`14 430` / `23 500`); género híbrido entre planificación y registro paralelo. |
-| **3** | **`QU0442`** (`UR219`) | Ica · **92% intacto** | `n=65`, `100% m10` y `u=60` (66%) **verificados por alturas verticales de nudos en `large`** (`p=1.8e-27`), gap real `18.5 cm`, 4 bloques (cabecera `930` + cuerpo de cuotas `60/100` + cierre `500`). | Sin subsidiarias (`0/0`); cuerpo muy homogéneo (cuotas repetitivas). |
-| **4** | **`QU0051`** (`AS041`) | MNAAHP Lima · **97% intacto** | `n=32`, gap real `6.0 cm` (`46.4% \| 53.6%`), `u=5` (60%) / `m10=53%`, `5/18` subs ajuste (`30/460`, `20/70`), 6 colores presentes. | Semi-seriación leve (`LD` abre 9 de 10 grupos). |
-| **5** | **`QU0032`** (`AS031`) | Peabody Harvard · **82% intacto** | `n=54`, gap real `15.0 cm` (`40% \| 60%`) dividiendo `3 \| 6` grupos, **bipartición `Z→S` única**, suma total `2 020`, `3/19` subs ajuste. *(Alternativas empíricas: `QU0223` o `QU0452`.)* | Valores empíricos (`m10=24%`), no cuotas decimales puras. |
+| # | Quipu (Alias) | Procedencia / Integridad | Presencia Top 5 (18 conf.) | Evidencia verificada (`Medium` + `Large`) | Límites honestos |
+| --- | --- | --- | :---: | --- | --- |
+| **1** | **`QU0552`** (`PE037`) | Huacho (Costa Central) · **96%** | **18 / 18** (#1 con `S/Z`, #2 sin) | 26 cuerdas, densidad 100% tercios+`m20` (`p_mix=7.1e-9`), `S×17→Z×9` (`p=6.4e-7`) + salto vertical `AUC=1.0`, `13R/13V` por bloques, `5/6` subs ajuste, reconstrucción `#25` rota a 8 cm, `FWER = 0.0127`. | `9.3 cm` es ancho de G6 (`G6→G7 = 0.5 cm`); FWER depende de `S3`; sin mapeo semántico de 6 oficios. |
+| **2** | **`QU0184`** (`AS172`) | Pachacamac · **97%** | **18 / 18** (#1 sin `S/Z`, #2 con) | `n=32`, gap inter-clúster real **`32.0 cm`**, B1 `100% m10` / `85% u=20`, pares simétricos (`1000/1000`, `620/620`, `500/500`, `200/200`), **desciframiento contable verificado en [`H-004`](../H-004-desciframiento-interno-y-variables-constructivas-large/README.md): `#2 = 23 500 (MB)` ≈ 17 subs `MB = 23 204` (`98.7%`)**. | Dirección de nudos `U` (no registrada); cabecera `#1 = 14 430 (W)` vs `ΣW = 12 327` (`85.4%`) no cierra; escala muy alta. |
+| **3** | **`QU0242`** (`UR013`) | **Leymebamba (Sierra Norte)** · **92%** | **18 / 18** | Gap real `5.5 cm` (`44% \| 56%`), bipartición de anclaje casi pura `7R \| 14V \| 1R`, subs L2+L3, y **físicamente atado por un nudo en el cordón principal a `QU0241` (`UR12`) y `QU0244` (`UR15`, `6R\|45V\|11R`)** (archivo de Chachapoyas). | Valores empíricos sin base decimal limpia (`S1 = 0`). |
+| **4** | **`QU0051`** (`AS041`) | MNAAHP Lima · **97%** | **10 / 18** | `n=32`, **4 señales (`S1,S2,S4,S5`)**, gap real `6.0 cm` (`46.4% \| 53.6%`), `u=5 (60%) / m10=53%`, `5/18` subs de ajuste (`30/460`, `20/70`), 6 colores. | Semi-seriación leve (`LD` abre 9 de 10 grupos); dirección `U`. |
+| **5** | **`QU0032`** (`AS031`) *(alternativa: `QU0452`)* | Peabody Harvard · **82%** | **5 / 18** (`QU0452`: 6/18) | **Triple cerradura constructiva alineada** (`KDIR Z→S @33 == VSHIFT_10s -8.5 cm AUC=1.0 @33` + salto cromático `W→LB\|W` + gap `15.0 cm` dividiendo `3 \| 6` grupos), suma `2 020`, `4` señales. | Valores empíricos (`m10 = 24%`); puesto sensible a retirar `S3`. *(Mención constructiva: `QU0505`, única `17R→15V` pura.)* |
+
+*Retirado del Top 5 tras Ronda 3:* **`QU0442` (`UR219`, Ica)** — aunque sus múltiplos de 10/60 son genuinos en `Large`, aparece **0/18 veces** en sensibilidad (`2` señales, `0` subs) y la autopsia de Ronda 3 confirma que es un inventario repetitivo (`38×60 = 2 280`) sin cierre contable interno.
 
 ## Cómo reproducirlo
 
 ```bash
 python3 analisis/02_detector_planificacion.py
 python3 analisis/03_taxonomia_y_auditoria_large.py
+python3 analisis/04_nulo_multidimensional.py
+python3 analisis/05_desciframiento_interno.py
+python3 analisis/06_variables_constructivas_large.py
 ```
 
 ## Controles e incertidumbre (¿no es azar?)
 
-- La tasa base empírica de cuotas (múltiplo de 10 o tercio) sobre los `14 965` valores `≥ 10` de Medium es **34.6%** (`31.1%` múltiplos de 10; `3.47%` residuos de tercio). Sobre esa tasa base, `QU0552` obtiene `p = 1.0e-12` (y es el único espécimen de 587 con 16 tercios exactos).
-- Todos los candidatos del Top 5 pasaron la auditoría física de `large/quipus.sqlite` (`≤ 18%` cuerdas rotas, sin notas de lectura inválida ni desplazamiento ×10).
-- **Pendiente para Ronda 3 (para pasar de 🔵 En validación a 🟢 Validado):** construir un **nulo conjunto multidimensional** para el puntaje de género planificación (p-valor global de la combinación aritmética + bipartición física + `S↔Z` + subsidiarias) e investigar en profundidad la estructura interna de los 6 grupos de `QU0552` y los otros 5 quipus con bipartición `S↔Z`.
+- **Exceso global de convergencia (`≥ 4` señales):** en `U2` se observan **5 fichas vs `1.543` esperadas** (`p = 0.0077`, `Bonferroni-6 = 0.0462`); bajo el control que preserva `S2/S5` juntas y estratifica por disponibilidad `S/Z`, se esperan `2.168` (`p = 0.0261`, `Bonferroni-3 = 0.0783`). Ninguna ficha cumple las 5 señales estrictas simultáneamente.
+- **Evaluación transparente:** los `FWER` controlan el rastreo sobre todo el universo `U1`/`U2`, pero no la elección exploratoria de variables entre Rondas 1 y 3. Por ello se reportan explícitamente tanto el escenario con `S3` (`FWER = 0.0127`) como sin `S3` (`FWER = 0.427`).
 
 ## Siguientes pasos / notas
 
-- Explorar en Ronda 3 si `QU0552`, `QU0184` y los demás quipus `S↔Z` comparten convenciones constructivas o cromáticas adicionales en `large/quipus.sqlite` (p. ej. torsión de cuerdas, fibra, anclajes `R`/`V`).
+- Profundizar en el **paquete vinculado de Leymebamba (`QU0242`–`QU0241`–`QU0244`)** y en el contraste **planificado vs ejecutado** en `QU0184` (subsidiarias `MB` vs cuerdas `W`) y `QU0552`.

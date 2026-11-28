@@ -37,5 +37,6 @@ H-00X-nombre-corto/
 | ID | Título | Pregunta guía | Quipus | Estado | Autor |
 | --- | --- | --- | --- | --- | --- |
 | [`H-001`](./H-001-jerarquia-magnitudes-y-controles-nulos/README.md) | Ordenamiento jerárquico de magnitudes en grupos OKR y límites estadísticos de la firma H6 | Nivel 1 / 3 | Corpus Medium (587 fichas) | 🟢 Validado | Ricardo Yrupailla Meza |
-| [`H-002`](./H-002-taxonomia-y-auditoria-medium-vs-large/README.md) | Taxonomía estructural del corpus y auditoría forense anti-artefactos (Medium vs Large) | Nivel 1 / 3 | 587 fichas (8 artefactos expuestos) | 🟢 Validado | Ricardo Yrupailla Meza |
-| [`H-003`](./H-003-qu0552-y-top5-genero-planificacion/README.md) | Autopsia forense de QU0552 (PE037) y Top 5 preliminar del género de planificación estatal | Nivel 1 / 2 | `QU0552`, `QU0184`, `QU0442`, `QU0051`, `QU0032` | 🔵 En validación | Ricardo Yrupailla Meza |
+| [`H-002`](./H-002-taxonomia-y-auditoria-medium-vs-large/README.md) | Taxonomía estructural del corpus y auditoría forense anti-artefactos (Medium vs Large) | Nivel 1 / 3 | 587 fichas (9 artefactos expuestos) | 🟢 Validado | Ricardo Yrupailla Meza |
+| [`H-003`](./H-003-qu0552-y-top5-genero-planificacion/README.md) | Autopsia forense de QU0552 (PE037), nulo multidimensional y Top 5 consolidado del género de planificación | Nivel 1 / 2 / 3 | `QU0552`, `QU0184`, `QU0242`, `QU0051`, `QU0032` | 🔵 En validación | Ricardo Yrupailla Meza |
+| [`H-004`](./H-004-desciframiento-interno-y-variables-constructivas-large/README.md) | Desciframiento contable interno de QU0184, censo constructivo en Large y paquete vinculado de Leymebamba | Nivel 1 / 2 / 3 | `QU0184`, `QU0552`, `QU0505`, `QU0032`, `QU0242`/`QU0241`/`QU0244` | 🟢 Validado | Ricardo Yrupailla Meza |

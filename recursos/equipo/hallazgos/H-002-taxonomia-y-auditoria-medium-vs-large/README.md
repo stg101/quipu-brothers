@@ -7,7 +7,7 @@
 | **Autor(es)** | Ricardo Yrupailla Meza (equipo Quipu Brothers) |
 | **Fecha** | 2026-11-28 |
 | **Edición del corpus** | Medium (`quipus.sqlite`) + Large (`quipus.sqlite`: `okr_khipu_main`, `okr_cord`, `okr_cord_cluster`, `okr_knot`, `okr_knot_cluster`) |
-| **Quipus involucrados** | 587 fichas L1; falsos positivos descartados: `QU0568`, `QU0420`, `QU0377`, `QU0136`, `QU0386`, `QU0376`, `QU0112`, `QU0113` (y por subgénero: `QU0389`, `QU0507`, `QU0150`, `QU0454`, `QU0548`) |
+| **Quipus involucrados** | 587 fichas L1; 9 falsos positivos de aritmética/espaciado descartados en `Large`: `QU0568`, `QU0420`, `QU0377`, `QU0136`, `QU0386`, `QU0376`, `QU0112`, `QU0113`, `QU0434` (y por subgénero: `QU0389`, `QU0507`, `QU0150`, `QU0454`, `QU0548`) |
 | **Uso de IA** | Antigravity (Google) y Claude Code (Anthropic): diseño de la taxonomía estructural reproducible y auditoría forense de tablas `large/quipus.sqlite` |
 
 > Declarado también por componente en la tabla "Declaración de uso de IA" del [README](../../../../README.md) (bases, sección 9).
@@ -45,8 +45,9 @@ Tablas derivadas en [`datos/taxonomia_corpus.csv`](./datos/taxonomia_corpus.csv)
 | `QU0420` | `UR197` | `63% m10`, `n=216` | Nota: *'"Analyze Values" algorithm... an extra zero has been added... uncertain'* |
 | `QU0112` | `AS101-PART2` | `100% m10`, `u=30 (69%)` | Solo nudos `S`; nota de desplazamiento ×10 respecto a lectura Ascher |
 | `QU0113` | `AS102` | `89% m10`, gap `19 cm` | Nota: *"only one cluster of single knots... all have been interpreted as in the 10's"* |
+| `QU0434` | `UR211` | `99% m10` (`p=7.5e-81`), `n=95`, `90%` intacto | **`128/129` nudos son `TF` (*turfted knots*, valor=1)** recodificados por altura como potencias de 10 (`1120, 110, 10`) |
 
-Por contraste, **`QU0442` (`UR219`, Ica)** fue verificado como **100% genuino** en `large` pese a tener solo nudos `S`: tiene `92%` de cuerdas intactas terminadas en `K` (`25–56 cm`) con alturas verticales consistentes (`100` a `8–9.5 cm`, `60` a `16.5–19 cm`).
+Por contraste, **`QU0442` (`UR219`, Ica)** fue verificado como **100% genuino** en `large` pese a tener solo nudos `S`: tiene `92%` de cuerdas intactas terminadas en `K` (`25–56 cm`) con alturas verticales consistentes (`100` a `8–9.5 cm`, `60` a `16.5–19 cm`), aunque en Ronda 3 fue reclasificado como inventario de unidades repetidas (`38×60`) y no protocolo jerárquico de planificación.
 
 ## Cómo reproducirlo
 
@@ -55,6 +56,7 @@ Desde la raíz del repositorio (con `medium/quipus.sqlite`, `large/quipus.sqlite
 ```bash
 python3 analisis/03_taxonomia_y_auditoria_large.py
 python3 analisis/02_detector_planificacion.py
+python3 analisis/06_variables_constructivas_large.py
 ```
 
 ## Controles e incertidumbre (¿no es azar?)

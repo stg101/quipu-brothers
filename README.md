@@ -51,10 +51,13 @@ bash recursos/oficiales/descargar-corpus.sh
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r analisis/requirements.txt
 
-# 4. Ejecutar el pipeline reproducible del avance inicial (ver analisis/README.md)
+# 4. Ejecutar el pipeline reproducible (Rondas 1–3; ver analisis/README.md)
 python3 analisis/01_controles_nulos_h6.py
 python3 analisis/02_detector_planificacion.py
 python3 analisis/03_taxonomia_y_auditoria_large.py
+python3 analisis/04_nulo_multidimensional.py
+python3 analisis/05_desciframiento_interno.py
+python3 analisis/06_variables_constructivas_large.py
 ```
 
 ## Uso del corpus
@@ -62,11 +65,12 @@ python3 analisis/03_taxonomia_y_auditoria_large.py
 > Qué quipus se usaron, cómo se filtraron o muestrearon y qué evidencias se obtuvieron.
 > **El corpus oficial no se redistribuye en este repositorio** (prohibido por las bases, sección 8). Aquí solo se documenta su uso.
 
-- **Ediciones empleadas:** Open Quipu **Medium** (600 quipus, 587 fichas con nivel 1, 52 706 cuerdas con subsidiarias y espaciados) y **Large** (38 tablas OKR/Ascher para auditoría física de terminaciones, nudos, direcciones `S`/`Z`, posiciones verticales y `NOTES`), contrastadas contra la reconstrucción del **Modelo de Huánuco (`QU1001`)**.
-- **Filtrado y taxonomía reproducible ([`H-002`](./recursos/equipo/hallazgos/H-002-taxonomia-y-auditoria-medium-vs-large/README.md)):** de las 587 fichas L1, se clasificaron y excluyeron 379 fichas (217 fragmentarias/escasas, 84 seriadas cromáticas, 43 tallies planos, 33 sumación y 2 planas), aislando **208 `protocolo_multibloque`** (donde cae `QU1001`). La auditoría en `large` descartó además 8 falsos positivos de "múltiplos de 10" por rotura física (62–90% de cuerdas rotas) o desplazamiento ×10 documentado en `NOTES`.
+- **Ediciones empleadas:** Open Quipu **Medium** (600 quipus, 587 fichas con nivel 1, 52 706 cuerdas con subsidiarias y espaciados) y **Large** (38 tablas OKR/Ascher para auditoría física de terminaciones, nudos, direcciones `S`/`Z`, anclajes `R`/`V`, torsión, posiciones verticales y `NOTES`), contrastadas contra la reconstrucción del **Modelo de Huánuco (`QU1001`)**.
+- **Filtrado y taxonomía reproducible ([`H-002`](./recursos/equipo/hallazgos/H-002-taxonomia-y-auditoria-medium-vs-large/README.md)):** de las 587 fichas L1, se clasificaron y excluyeron 379 fichas (217 fragmentarias/escasas, 84 seriadas cromáticas, 43 tallies planos, 33 sumación y 2 planas), aislando **208 `protocolo_multibloque`** (donde cae `QU1001`). La auditoría en `large` expuso **9 falsos positivos** de "múltiplos de 10" por rotura física (62–90% rotos), desplazamiento ×10 en `NOTES` o nudos `TF` recodificados (`QU0434`), dejando un universo limpio de `U2 = 150`–`153` protocolos íntegros.
 - **Evidencias principales:**
   - Regularidad estadística robusta de **ordenamiento jerárquico de magnitudes** en grupos OKR (`z = +7.54`, `p = 0.0005`, 1 999 permutaciones de grupos intactos) junto con límites demostrados frente a `H6` y el número 6 ([`H-001`](./recursos/equipo/hallazgos/H-001-jerarquia-magnitudes-y-controles-nulos/README.md)).
-  - Candidato #1 verificado del género planificación: **`QU0552` (`PE037`, Huacho)** — 26 cuerdas, único en 587 con aritmética exacta de tercios + `m20` (`p = 1.0e-12`), doble bipartición física (vacío `9.3 cm` + transición única `S→Z` con salto vertical) y reconstrucción forense del cuarteto de cierre `4×(500+50)` — junto al Top 5 preliminar con `QU0184`, `QU0442`, `QU0051` y `QU0032` ([`H-003`](./recursos/equipo/hallazgos/H-003-qu0552-y-top5-genero-planificacion/README.md)).
+  - **Convergencia multidimensional condicional y Top 5 consolidado ([`H-003`](./recursos/equipo/hallazgos/H-003-qu0552-y-top5-genero-planificacion/README.md)):** bajo 10 000 permutaciones estratificadas en `U2`, 5 fichas alcanzan `≥ 4` señales vs `1.543` esperadas (`p = 0.0077`, `Bonf-6 = 0.0462`), lideradas por **`QU0552`** (`FWER = 0.0127`, condicional a `S3`; densidad 100% tercios+`m20`, `p_mix = 7.1e-9`) junto a **`QU0184`** (`18/18` en sensibilidad), **`QU0242`** (`18/18`), **`QU0051`** (`10/18`) y **`QU0032`** (triple cerradura constructiva).
+  - **Desciframiento contable interno y censo constructivo en `Large` ([`H-004`](./recursos/equipo/hallazgos/H-004-desciframiento-interno-y-variables-constructivas-large/README.md)):** en `QU0184`, la cabecera `#2 = 23 500 (MB)` totaliza sus 17 subsidiarias `MB = 23 204` (`98.7%`); `TWIST`/`FIBER` presentan `0` biparticiones limpias en 281 quipus íntegros; solo 4/153 protocolos muestran triple cerradura alineada (`QU0552`, `QU0032`, `QU0452`, `QU0374`); y los tres candidatos de Leymebamba (`QU0242`, `QU0241`, `QU0244`) forman un paquete físico atado en el cordón principal.
 
 ## Declaración de uso de IA
 
@@ -80,11 +84,14 @@ De acuerdo con la sección 9 de las bases, se declara **qué herramientas de IA 
 | Claude Code (Anthropic) | Gestión de tareas | Creación de las tareas iniciales en Linear. |
 | Claude Code (Anthropic) | Infraestructura y base de datos (`app/`, `infra/`) | Scaffold de Terraform (Postgres privado en GCP), migraciones Kysely del esquema del corpus y loader Python (`db/load.py`). |
 | Antigravity / Gemini (Google) | Transcripción de la presentación (`recursos/oficiales/presentacion.md`) | Extracción de audio con `ffmpeg` y transcripción íntegra a Markdown del video de inauguración y presentación del modelo (`presentacion.mp4`). |
-| Antigravity / Gemini (Google) | Orquestación de investigación, taxonomía y auditoría forense (`analisis/03_taxonomia_y_auditoria_large.py`, `H-002`, `H-003`) | Coordinación del loop de 2 rondas sobre Medium + Large, diseño de la taxonomía estructural de 587 fichas, auditoría forense de `QU0552` (`S→Z` y rotura a 8 cm) y descarte de artefactos de rotura/codificación en `large/quipus.sqlite`; redacción de fichas `H-001`–`H-003` y empaquetado reproducible en `analisis/`. |
+| Antigravity / Gemini (Google) | Orquestación de investigación, taxonomía y auditoría forense (`analisis/03_taxonomia_y_auditoria_large.py`, `H-002`, `H-003`) | Coordinación del loop de Rondas 1–3 sobre Medium + Large, diseño de la taxonomía estructural de 587 fichas, auditoría forense de `QU0552` (`S→Z` y rotura a 8 cm) y descarte de artefactos de rotura/codificación en `large/quipus.sqlite`; redacción de fichas `H-001`–`H-004` y empaquetado reproducible en `analisis/`. |
 | Codex (OpenAI) | Controles nulos y pruebas anti-artefacto (`analisis/01_controles_nulos_h6.py`, `H-001`) | Barrido de patrones cromáticos `A-B-A-B-A-B`, pruebas permutacionales (1 999 permutaciones) para 1A/1B/1C, test de especificidad de las 360 permutaciones de `H6`, nulo estricto de grupos intactos, contraste del número 6 y cruce con cuotas. |
 | Claude Code (Anthropic) | Detector de aritmética de planificación y auditoría inicial (`analisis/02_detector_planificacion.py`, `H-003`) | Evaluación de firmas numéricas y macro-partición (con descarte autocrítico de 50/50 y coseno `P15`), cálculo de tasa base empírica (34.6%) y p-valores binomiales por ficha, detección inicial de `QU0552` y auditoría de metadatos/notas en `large/quipus.sqlite`. |
+| Codex (OpenAI) | Nulo multidimensional y auditoría de sensibilidad (`analisis/04_nulo_multidimensional.py`, `H-003`) | 10 000 permutaciones estratificadas en `U1`/`U2`, p-valores individuales y FWER (con control dependiente `S2/S5` + observabilidad `S/Z`), corrección geométrica del ancho `9.3 cm` de G6 y densidad de tercios en `QU0552`, y barrido de sensibilidad en 18 configuraciones del Top 5. |
+| Claude Code (Anthropic) | Desciframiento interno y auditoría `S↔Z` (`analisis/05_desciframiento_interno.py`, `H-003`, `H-004`) | Comprobación contable de `QU0184` (`#2 = 23 500 MB` ≈ 17 subs `MB = 23 204`, 98.7%), descarte nulo de la hipótesis `×3 ≈ 28 000` (14.2% al azar), descarte de `QU0442` como inventario y auditoría de `TWIST`/`ATTACHMENT`/dirección de nudos en los quipus `S↔Z`. |
+| Antigravity / Gemini (Google) | Censo de variables constructivas en `Large` (`analisis/06_variables_constructivas_large.py`, `H-002`, `H-004`) | Censo de `ATTACHMENT` (`R↔V`), `TWIST`, `FIBER` y saltos verticales de nudos sobre los 153 protocolos limpios, exposición del 9.º artefacto (`QU0434`, nudos `TF`), identificación de las 4 triples cerraduras constructivas, detección de `QU0505` (`17R→15V`) y verificación del paquete vinculado de Leymebamba (`QU0242`/`QU0241`/`QU0244`). |
 
-> Pendiente de declarar conforme se avance: Ronda 3, visualización/demo en vivo, slides del pitch, etc.
+> Pendiente de declarar conforme se avance: visualización/demo en vivo, slides del pitch, etc.
 
 ## Equipo
 

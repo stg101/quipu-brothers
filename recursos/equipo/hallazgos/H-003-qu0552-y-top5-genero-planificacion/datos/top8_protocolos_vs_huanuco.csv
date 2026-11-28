@@ -1,10 +1,10 @@
-rank,quipu_id,alias,procedencia,score_protocolo,n_l1,n_groups,gap_biparticion_cm,biparticion_sz,unidad_base,m10_pct,subs_ajuste,pct_intacto_large,subfamilia
-0,QU1001,Modelo Huánuco,Huánuco (Sierra Central),7.49,26,7,6.0 (ilustrativo),NA,u=40 (69%),96,2/2,100,referencia_modelo
-1,QU0552,PE037,Costa Central Huacho,10.80,26,7,9.3 (49.2%|50.8%),S->Z (17|9),tercios 100/3+400/3 + m20 (100%),38 (100% cuota),5/6,96,planificacion_cuotas
-2,QU0184,AS172,Pachacamac,9.21,32,12,32.0 (99.7%|0.3%),NA,u=20 (61%; 85% bloque1),81 (100% bloque1),3/23 (+16 paralelas),97,planificacion_cuotas
-3,QU0223,AS209,Sin procedencia (ROM),7.00,56,7,10.0 (10%|90%),no,ninguna,11,74/76,100,empirico_biparticionado
-4,QU0032,AS031;UR044,Sin procedencia (Peabody),6.85,54,9,15.0 (40%|60%),Z->S (31|15),ninguna (suma 2020),24,3/19,82,empirico_biparticionado
-5,QU0171,AS159,Entre Ica y Pisco,6.75,35,8,9.0 (72%|28%),no,ninguna,3,7/17,100,empirico_biparticionado
-6,QU0452,UR230,Pachacamac,6.65,36,7,3.5 + tramo 9.0 (61.8%|38.2%),Z->S (8|17),ninguna,3,16/20,78,empirico_biparticionado
-7,QU0051,AS041,Sin procedencia (MNAAHP),6.15,32,10,6.0 (46.4%|53.6%),no,u=5 (60%),53,5/18,97,planificacion_cuotas
-8,QU0442,UR219,Ica,5.96,65,4,18.5 (88.3%|11.7%),100% Z,u=60 (66%),100,0/0,92,planificacion_cuotas
+rank,quipu_id,alias,procedencia,top5_en_18_configs,n_l1,n_groups,gap_intercluster_real_cm,biparticion_constructiva,unidad_base,subs_ajuste_verificadas,pct_intacto_large,subfamilia
+0,QU1001,Modelo Huánuco,Huánuco (Sierra Central),Ref,26,7,4.0 / 6.0 (ilustrativo),NA,u=40 (69%),2/2,100,referencia_modelo
+1,QU0552,PE037,Costa Central Huacho,18/18,26,7,1.1 (ancho G6 9.3 entre #15-#16),KDIR S->Z (17|9) + VSHIFT_1s +6cm (AUC=1.0) + 13R/13V,tercios 61.5% + m20 38.5% = 100%,5/6 (3 intactas),96,planificacion_cuotas
+2,QU0184,AS172,Pachacamac,18/18,32,12,32.0 (20|12),VSHIFT_10s -5.8cm (AUC=1.0) + cierre #2 MB = 98.7% subs MB,u=20 (85% bloque1; 100% m10),3/23 (+17 subs MB),97,planificacion_cuotas_paralelas
+3,QU0242,UR013,Leymebamba (Sierra Norte),18/18,24,7,5.5 (44%|56%),ATT 7R|14V|1R + atado fisicamente a QU0241 y QU0244,empirico,subs L2+L3,92,archivo_vinculado_sierra
+4,QU0051,AS041,Sin procedencia (MNAAHP),10/18,32,10,6.0 (46.4%|53.6%),no (U en Ascher),u=5 (60%) / m10=53%,5/18,97,planificacion_cuotas
+5,QU0032,AS031;UR044,Sin procedencia (Peabody),5/18,54,9,15.0 (40%|60%; 3|6 grps),KDIR Z->S + VSHIFT_10s -8.5cm (AUC=1.0) + W->LB|W,empirico (suma 2020),3/19,82,empirico_triple_cerradura
+6,QU0452,UR230,Pachacamac,6/18,36,7,3.5 (tramo 9.0 en G3),KDIR Z->S + VSHIFT_10s -11.2cm (AUC=0.955),empirico,16/20,78,empirico_triple_cerradura
+7,QU0505,UR282,Armatambo,NA,32,5,0.5,ATT 17R->15V (100% pura) + TWIST Z + VSHIFT +8cm (AUC=1.0) + cierre [10x4] GG:W,escala baja (sum=181),0/0,97,biparticion_RV_pura
+8,QU0244,UR015,Leymebamba (Sierra Norte),NA,62,15,4.0,ATT 6R|45V|11R + VSHIFT -5cm + atado a QU0242/QU0241,m10=38%,9/11,82,archivo_vinculado_sierra

@@ -1,0 +1,7 @@
+variable_large,universo_protocolos_limpios,con_datos,biparticiones_limpias,casi_limpias,ejemplos_clave,interpretacion
+TWIST_SZ,153,117,0,0,Armatambo QU0505/QU0506/QU0510 (100% Z),Rasgo global de taller/sitio; no divisor interno
+FIBER,153,78,0,0,NA,No actua como divisor bipartito
+AXIS_ORIENTATION,153,73,0,0,NA,No actua como divisor bipartito
+ATTACHMENT_RV,153,98,2,2,QU0505 (17R->15V); QU0345 (11V->12R); QU0242 (7R|14V|1R),Divisor constructivo muy raro y nitido
+KNOT_DIRECTION_SZ,153,114,4,7,QU0552 (17S->9Z); QU0032 (31Z->15S); QU0452 (8Z->17S); QU0094,Rasgo real y raro; sin acoplamiento universal
+VSHIFT_ALINEADO_CONSTRUCTIVO,153,153,4,0,QU0552; QU0032; QU0452; QU0374,Triple cerradura fisica (2.6% de protocolos)
