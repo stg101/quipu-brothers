@@ -7,6 +7,10 @@ recursos/oficiales/data/
 *.xlsx
 *.sqlite
 
+# Excepción: evidencia derivada del equipo (CSV pequeños de hallazgos). El corpus
+# oficial sigue ignorado por las reglas de arriba (recursos/oficiales/data/).
+!recursos/equipo/**/*.csv
+
 # Python
 __pycache__/
 *.py[cod]
