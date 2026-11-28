@@ -66,7 +66,10 @@ _(Actualizar esta tabla conforme se use IA en otras partes del proyecto. El equi
 
 **Quipu Brothers**
 
-- _(integrantes por definir)_
+- Ricardo Yrupailla Meza
+- David Yrupailla Meza
+- Jean Paul Yrupailla Meza
+- Luigui Mamani Rojas
 
 ## Licencia
 
