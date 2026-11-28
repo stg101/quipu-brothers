@@ -1,0 +1,7 @@
+arquetipo,fichas_n,pct_corpus_587,pct_no_fragmentarios_370,ejemplos_control
+fragmentario_escaso,217,37.0,,Fragmentos cortos (n<12) o <60% valores
+protocolo_multibloque,208,35.4,56.2,QU1001 (Huánuco); QU0552; QU0184; QU0442; QU0051; QU0032
+seriado_cromatico,84,14.3,22.7,QU0507 (k=4); QU0150 (k=7); QU0454 (k=6)
+tally_plano,43,7.3,11.6,QU0548 (med=1)
+sumacion,33,5.6,8.9,QU0389 (6 top-cords + 4 sumas exactas)
+no_seriado_plano,2,0.3,0.5,QU0525

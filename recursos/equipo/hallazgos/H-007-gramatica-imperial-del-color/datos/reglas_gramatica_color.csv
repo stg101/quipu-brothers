@@ -1,0 +1,14 @@
+regla,comparacion,tamanio_efecto,p_cmh_o_perm,p_wilcoxon_quipu,n_quipus,veredicto
+co_segmentacion_fronteras,Cambio color en frontera grupo vs interior,OR=4.153,0.0,8.8e-19,287,confirmada
+W_abre_grupo,Blanco solido W en pos=1 de grupo m>=3,OR=2.755,5.2e-71,0.0002,218,confirmada
+compuestos_cierran_grupo,Compuesto vs solido no-W en pos=m,OR=1.762,8.6e-20,0.0101,190,confirmada
+WKB_cierra_grupo,W:KB / KB:W en pos=m de grupo,OR=2.536,5.4e-10,0.0055 (fin quipu),190,confirmada
+moteado_interior,Operador - en bordes de grupo vs interior,OR=0.401,2.2e-12,0.0062 (extremos),190,confirmada
+W_valores_mayores,W vs solidos no-W (magnitud intra-ficha),AUC=0.573 (+145/-67),2.2e-08,2.2e-08,222,confirmada
+subsidiarias_W_depletado,W en L2 vs L1,OR=0.429,3.9e-145,2.3e-10,200+,confirmada
+subsidiarias_KB_enriquecido,KB marron oscuro en L2 / L3+ vs L1,OR=4.314 / 7.231,9.3e-90 / 1.3e-33,3.8e-06 / 0.0136,200+,confirmada
+acoplamiento_color_RV,Informacion mutua Color <-> R/V intra-ficha / intra-grupo,1.93x (z=+23.64) / z=+9.18,0.0005 / 0.0010,23/73 FDR<0.05,73,confirmada
+acoplamiento_color_SZ,Informacion mutua Color <-> Nudos S/Z intra-ficha / intra-grupo,1.58x (z=+15.69) / z=+5.09,0.0005 / 0.0010,16/92 FDR<0.05,92,confirmada
+bipolaridad_motivos,MONOCHROME (37.5%) y RAINBOW (17.5%) vs nulo,z=+55.4 / z=+8.8,0.001 / 0.001,,259,confirmada
+top_cords_compuestos,Top-cords T compuestos vs L1 (intra-ficha),OR=0.903 (crudo 42.7% vs 22.7%),0.68,,356,falsada_paradoja_simpson
+compuestos_vs_noW_magnitud,Compuesto vs solido no-W en valores positivos,AUC=0.499,0.65,0.65,222,falsada_confundida_por_W

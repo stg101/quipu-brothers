@@ -1,0 +1,7 @@
+pieza_lc1,quipu_id,alias,atado_cdf,n_l1,conocidos_l1,n_groups,suma_l1_obs,l2_cords,l3_plus,eje_rv,hallazgo_clave
+257A,QU0240,UR011,no,176,132,24,235373,143,24,mixto_bloques,Sumario mayor; cos_monotono=0.988 > H6=0.951
+257B,QU0231,UR002,nota_trio,72,69,10,34756,40,4,mixto_68S,Grandes agregados (G4=20312; par 8817/8661)
+257C,QU0241,UR012,si,50,39,12,2019,54,22,mixto_2V_10R,G1=1176 (58%); 2019 vs QU0244 G6=2018 es exploratorio (FWER=0.435)
+257D,QU0242,UR013,si_nexo,24,16,7,451,31,4,7R|14V|1R,Nudo en cordon primario que une C-D-F; Top5 18/18; 27/31 subs<=5
+257E,QU0243,UR014,no,23,13,10,224,21,0,9R_4V,Registro menor de detalle
+257F,QU0244,UR015,si,65,56,11,27438,13,10,6R|45V|11R,Convenio V->R confirmado: #57=2018=G6; #60=220=G8; #58+#59=2763 vs G7=2761

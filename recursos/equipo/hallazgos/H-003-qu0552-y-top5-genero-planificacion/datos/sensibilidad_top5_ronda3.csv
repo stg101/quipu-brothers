@@ -1,0 +1,8 @@
+quipu_id,alias,procedencia,n_l1,senales_U2,score_U2,p_ind_U2,FWER_U2,rank_con_SZ,rank_sin_SZ,FWER_sin_SZ,top5_en_18_configs,estado_ronda3
+QU0552,PE037,Costa Central Huacho,26,10111 (4),22.644,0.0003,0.0127,1,2,0.4274,18/18,Top5_#1_condicional_SZ
+QU0184,AS172,Pachacamac,32,11011 (4),15.367,0.0123,0.5777,2,1,0.4186,18/18,Top5_#2_cierre_MB_98.7pct
+QU0242,UR013,Leymebamba (Sierra Norte),24,01011 (3),13.428,0.0238,0.8927,4,3,0.7919,18/18,Top5_#3_archivo_vinculado_Sierra
+QU0051,AS041,Sin procedencia (MNAAHP),32,11011 (4),12.497,0.0486,0.9748,7,5,0.9338,10/18,Top5_#4_cuotas_base5_gap6cm
+QU0032,AS031;UR044,Sin procedencia (Peabody),54,01111 (4),12.501,0.0086,0.9742,6,22,1.0000,5/18,Top5_#5_triple_cerradura_ZS
+QU0452,UR230,Pachacamac,36,01111 (4),13.745,0.0279,0.8563,3,20,1.0000,6/18,Alternativa_#5_triple_cerradura_ZS
+QU0442,UR219,Ica,65,11000 (2),8.114,0.1109,1.0000,21,19,1.0000,0/18,Retirado_inventario_38x60

@@ -1,0 +1,5 @@
+numpy>=2.0
+scipy>=1.14
+# Opcionales para analisis/09_clustering_geografia_y_tasas.py (incluye fallback en NumPy puro si faltan):
+scikit-learn>=1.5
+matplotlib>=3.9

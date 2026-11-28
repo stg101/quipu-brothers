@@ -1,0 +1,12 @@
+categoria,especimenes,sitio_o_museos,metrica_clave,evidencia,p_valor
+deduccion_fija,QU0488,Incahuasi (Canete),d=15 (16 tripletas),106-15=91; 206-15=191; 238-15=223; 215-15=200,0.002
+deduccion_fija,QU0489,Incahuasi (Canete),d=10 (13-14 tripletas),613-10=603; 328-10=318; 660-10=650; 601-10=591,0.002
+deduccion_fija,QU0499,Incahuasi (Canete),d=47 (7 tripletas),1653-47=1606; 1737-47=1690; 1891-47=1844; 2247-47=2200,0.002
+deduccion_fija,QU0491,Incahuasi (Canete),d=46 (9 tripletas),Triada del mani con QU0487 y QU0499,8.58e-09 (Fisher sitio)
+deduccion_fija,QU0476 / QU0477,Incahuasi (Canete),d=15 / d=10 (8-10 tripletas),141-126=15; 357-347=10; 8/8 triples a=b+c en QU0476,0.002
+jerarquia_2_niveles,QU0492 -> QU0496/98 + QU0495/97,Incahuasi Unidad 20N,L1 exacto +-0 y L2 +-2,Totales L1 en UR273B/274B (-17 en QU0498); totales L2 en atados UR273A/274A (-30 en QU0497),verificado_exacto
+par_duplicado_transcontinental,QU0048 <-> QU0346 <-> QU0223,Lima - Gotemburgo - Toronto,L=31 r=0.9995 MRE=0.00%,12 numeros exactos de 4 digitos entre MNAAHP Lima y Gotemburgo (Suecia),0.0002 (A1-especifico)
+par_duplicado_transcontinental,QU0187 <-> QU0455,Berlin (Pachacamac vs Huacho),L=80 r=0.9972 MRE=0.00%,24 exactos y 7 sumas de grupo entre dos objetos fisicos distintos,0.0008 (A1-estricto)
+par_duplicado_transcontinental,QU0094 <-> QU0571,Quai Branly Paris - MNAAHP Lima,L=22 r=0.9982,9 valores exactos en objetos distintos (319 L1 vs 189 L1),0.0008 (A1-estricto)
+par_duplicado_sitio,QU0288 <-> QU0292 / QU0290 <-> QU0291,Puruchuco / Huaquerones,L=22 r=1.0000 / L=11 exactos,Reproduccion ciega de los pares de auditoria de Urton y Brezine 2005,0.0008 (A1-estricto)
+duplicado_catalogo_excluido,QU0118 <-> QU0458,Berlin (VA24370B vs VA66834),No documentado en OKR,Mismo especimen fisico invertido (coincide al cm en las 29 cuerdas); excluido del conteo,higiene_datos
