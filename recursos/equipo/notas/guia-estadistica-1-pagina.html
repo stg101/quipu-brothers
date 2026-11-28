@@ -137,32 +137,49 @@
   input[type="range"] { width: 100%; accent-color: var(--terra); }
   ul.tight { margin: 4px 0 8px; padding-left: 18px; font-size: 13.5px; }
   ul.tight li { margin-bottom: 4px; }
+  .part-banner {
+    background: linear-gradient(135deg, #1d1a16 0%, #342c24 100%);
+    color: #f8f5ef; border-radius: 16px; padding: 20px 26px; margin: 28px 0 18px;
+    border: 1px solid #4a3f33;
+  }
+  .part-banner .kicker { color: #e8b85a; }
+  .part-banner h2 { color: #fff; font-size: 22px; margin-bottom: 4px; }
+  .part-banner p { color: #d5cbbd; margin: 0; font-size: 13.5px; }
+  .tag-ok { display:inline-block; background:var(--jade-bg); color:var(--jade); font-weight:800; font-size:11px; padding:2px 8px; border-radius:999px; }
+  .tag-no { display:inline-block; background:var(--terra-bg); color:var(--terra); font-weight:800; font-size:11px; padding:2px 8px; border-radius:999px; }
+  .tag-new { display:inline-block; background:var(--purple-bg); color:var(--purple); font-weight:800; font-size:11px; padding:2px 8px; border-radius:999px; }
+  .chain { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:10px 0; font-size:12.5px; }
+  .node { background:#fff; border:1px solid var(--border); padding:6px 10px; border-radius:9px; font-weight:700; }
+  .node.hi { border-color:var(--gold); background:var(--gold-bg); }
+  .node.ok { border-color:var(--jade); background:var(--jade-bg); }
 </style>
 </head>
 <body>
 
 <nav class="topbar">
-  <strong style="font-size:13.5px;">🪜 Escalera Conceptual Autocontenida · Quipu Brothers</strong>
+  <strong style="font-size:13px;">🪜 Guía Maestra Autocontenida · Quipu Brothers</strong>
   <div class="toc">
-    <a href="#e0">0. Inicio</a>
-    <a href="#e1">1. Azar, p y α</a>
-    <a href="#e2">2. M pruebas (FWER/FDR)</a>
-    <a href="#e3">3. z-score y Rangos</a>
-    <a href="#e4">4. Tablas 2×2 (OR/Fisher)</a>
-    <a href="#e5">5. Simpson (Confusores)</a>
-    <a href="#e6">6. Ley de Benford</a>
-    <a href="#e7">7. Espacio y Redes</a>
-    <a href="#e8">8. Mapa + Jurado</a>
+    <a href="#e0">0–3. p, α, FWER, z</a>
+    <a href="#e4">4–5. OR y Simpson</a>
+    <a href="#e6">6–7. Benford y Redes</a>
+    <a href="#parte2" style="background:var(--gold-bg); border-color:var(--gold); color:var(--ink);">▼ Parte II: Investigación</a>
+    <a href="#e8">8. Limpieza (H-001/2)</a>
+    <a href="#e9">9. Top 5 y Benford</a>
+    <a href="#e10">10. Contab. Interna</a>
+    <a href="#e11">11. Redes y 24 Pares</a>
+    <a href="#e12">12. Color y Sierra/Costa</a>
+    <a href="#e13">13. Auditoría Modelo</a>
+    <a href="#e14">14. Final + Jurado</a>
   </div>
 </nav>
 
 <main class="page">
 
   <header class="hero">
-    <div class="kicker">Lectura secuencial de arriba abajo · Cero conceptos sin demostrar antes</div>
-    <h1>Cómo deducir (desde cero) toda la estadística que usamos en Quipu Brothers</h1>
+    <div class="kicker">Documento único autocontenido · De cero hasta los resultados finales (Rondas 1–6)</div>
+    <h1>Toda nuestra matemática y toda nuestra investigación, construida escalón por escalón</h1>
     <p style="margin:0; color:var(--muted);">
-      Esta página está construida como una <strong>escalera lógica</strong>: el Escalón 0 solo usa sentido común y fracciones. Cada escalón define <strong>exactamente de dónde sale cada símbolo</strong> apoyándose únicamente en los escalones anteriores. Si la lees de principio a fin (10 minutos), podrás deducir y explicar al jurado cada número del proyecto sin memorizar jerga.
+      Solo necesitas leer <strong>esta única página de principio a fin</strong> (15 minutos) para entender el 100% del proyecto. En la <strong>Parte I (Escalones 0–7)</strong> deducimos desde cero cada concepto estadístico sin usar ningún símbolo antes de demostrarlo. En la <strong>Parte II (Escalones 8–14)</strong> aplicamos exactamente esos mismos escalones a las 6 rondas de investigación hasta llegar a nuestros descubrimientos finales y los espejismos descartados.
     </p>
   </header>
 
@@ -536,21 +553,242 @@
     </div>
   </section>
 
-  <!-- ESCALON 8 -->
+  <!-- PARTE II: LA INVESTIGACION PASO A PASO -->
+  <div class="part-banner" id="parte2">
+    <div class="kicker">Parte II · Historia completa de Rondas 1 a 6 (H-001 hasta H-012)</div>
+    <h2>Ahora aplicamos los Escalones 0–7 al corpus Open Quipu, ronda por ronda</h2>
+    <p>Cada paso de abajo explica <strong>qué pregunta teníamos</strong>, <strong>qué herramienta de la Parte I aplicamos</strong>, <strong>qué falló y por qué lo descartamos</strong>, y <strong>qué hallazgo quedó demostrado</strong>.</p>
+  </div>
+
+  <!-- ESCALON 8: LIMPIEZA FORENSE Y TAXONOMIA (RONDAS 1-2) -->
   <section class="step" id="e8">
     <div class="step-head">
-      <div style="display:flex; align-items:center;"><span class="step-badge">Escalón 8</span><h2>Todo el método en 1 línea + 6 respuestas rápidas al jurado</h2></div>
-      <span class="prereq">Resumen final · BASES.md §9</span>
+      <div style="display:flex; align-items:center;"><span class="step-badge">Escalón 8</span><h2>Rondas 1–2: El punto de partida, los 9 artefactos y la taxonomía (<code>H-001</code> y <code>H-002</code>)</h2></div>
+      <span class="prereq">Usa: Escalón 1 (1 999 barajadas) + Escalón 3 (z-score)</span>
     </div>
-    <div class="box gold" style="margin-bottom:14px; text-align:center; font-size:13.5px;">
-      <strong>Cadena completa Quipu Brothers:</strong>&nbsp;
+    <p>
+      <strong>El punto de partida:</strong> teníamos el modelo etnohistórico de <strong>Huánuco (<code>QU1001</code>)</strong> —26 cuerdas que representan un presupuesto estatal sobre 4 guarangas (4 000 unidades), casi todo en cuotas redondas múltiplos de 10 (<code>m10 = 96.2%</code>), con pares simétricos (<code>400/400</code>, <code>500/500</code>) y apertura/cierre en <code>W</code> y <code>W:KB</code>— frente a <strong>600 quipus arqueológicos</strong> en Open Quipu (<code>587</code> fichas con cuerdas principales <code>L1</code>).
+    </p>
+    <div class="grid-2">
+      <div class="box terra">
+        <h3>El primer gran golpe forense: ¿por qué descartamos 9 clones aparentes?</h3>
+        <p class="small" style="color:var(--ink);">
+          Al buscar en la edición <em>Medium</em> quipus con "100% múltiplos de 10" como Huánuco, aparecieron <strong>9 candidatos perfectos</strong>. En vez de celebrarlos, abrimos la edición <strong>Large</strong> (que guarda el estado físico de cada cuerda, cada nudo y las notas del arqueólogo) y descubrimos que los 9 eran <strong>espejismos de conservación o digitación</strong>:
+        </p>
+        <ul class="tight" style="font-size:12.5px;">
+          <li><strong>5 quipus rotos abajo</strong> (<code>62%–90%</code> de cuerdas con <code>TERMINATION='B'</code>): al romperse la punta inferior se perdieron las unidades y solo quedaron las decenas arriba (<code>QU0568, QU0420, QU0377, QU0136, QU0386</code>).</li>
+          <li><strong>3 quipus desplazados ×10 en <code>NOTES</code></strong> (<code>QU0376, QU0112, QU0113</code>).</li>
+          <li><strong>1 quipu con nudos recodificados</strong> (<code>QU0434</code> concentra el 100% de los 128 nudos <code>TF</code> de toda la base).</li>
+        </ul>
+      </div>
+      <div class="box jade">
+        <h3>Lo que quedó limpio y probado (<code>H-001</code> y <code>H-002</code>)</h3>
+        <ul class="tight" style="font-size:12.5px;">
+          <li><strong>Embudo de integridad:</strong> exigiendo <code>≥ 12</code> cuerdas <code>L1</code>, <code>≤ 25%</code> rotas, <code>NULL ≠ 0</code> y sin los 9 artefactos, quedaron <strong>356–357 quipus íntegros limpios</strong>.</li>
+          <li><strong>Taxonomía estructural (<code>H-002</code>):</strong> de las 587 fichas separamos fragmentarios (217), seriados cromáticos repetitivos (84), tallies planos (43), sumación (33) y planos (2), aislando <strong>208 protocolos multibloque</strong> (el género de <code>QU1001</code>), de los cuales <strong>150–153 están íntegros en Large</strong> (universo <code>U2</code>).</li>
+          <li><strong>Primera ley verificada (<code>H-001</code>, Escalón 1 + 3):</strong> barajando grupos intactos 1 999 veces demostramos que los quipus ordenan sus magnitudes jerárquicamente por bloque (<strong><code>z = +7.54, p = 0.0005</code></strong>). En cambio <strong>descartamos</strong> que la secuencia de 6 bloques <code>H6</code> o el número <code>6</code> sean exclusivos de Huánuco.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESCALON 9: TOP 5 Y BENFORD (RONDA 3 + 6C.1) -->
+  <section class="step" id="e9">
+    <div class="step-head">
+      <div style="display:flex; align-items:center;"><span class="step-badge">Escalón 9</span><h2>Ronda 3 (+ 6C): Por qué casi nadie es igual a Huánuco — y nuestro Top 5 (<code>H-003</code>, <code>H-004</code>, <code>H-011</code>)</h2></div>
+      <span class="prereq">Usa: Escalón 1 (10 000 perms) + Escalón 2 (FWER) + Escalón 6 (Benford)</span>
+    </div>
+    <p>
+      Ya con el universo limpio <code>U2</code> (150–153 protocolos), buscamos cuáles son los <strong>5 quipus arqueológicos que mejor representan el género de planificación de Huánuco</strong>. Primero eliminamos métricas engañosas: dividir un quipu 50/50 ocurre en <strong>83.3%</strong> al azar, la similitud coseno plana tiene media nula <code>0.921</code>, el ajuste <code>×3 ≈ 28 000</code> en <code>QU0552</code> sale <code>14.2%</code> al azar y <code>QU0442</code> resultó ser un inventario plano de 38 cuerdas iguales de 60.
+    </p>
+    <div class="proof">
+      <div class="proof-title">El porqué profundo (Escalón 6 — Ley de Benford + §4.4 de Alejo Rojas)</div>
+      Cuando aplicamos la <strong>Ley de Benford</strong> y dígitos terminales a 282 quipus limpios (<code>H-011</code>), todo hizo clic: <strong><code>QU1001</code> (Huánuco) está en el percentil 99.6</strong> de planificación estatal (cuotas redondas <code>m10 = 96.2%</code>, rompe Benford con <code>p = 0.0005</code>). En cambio, el <strong>69.9%</strong> del corpus —y el <strong>71.4% de los quipus de museos de Lima e Ica</strong>— son <strong>registros locales de ejecución orgánica</strong> (conteos reales donde el 41% pasa Benford). Eso demuestra matemáticamente la tesis de Alejo Rojas en <code>presentacion-resumen.md §4.4</code>: en museos costeños casi nunca aparece un presupuesto imperial puro, sino sus hojas locales de ejecución.
+    </div>
+    <p style="margin-top:8px;">Con <strong>10 000 permutaciones estratificadas por tamaño (Escalón 1 + 2)</strong> y un barrido de <strong>18 configuraciones de sensibilidad</strong>, los 5 candidatos que sobreviven en el género de planificación son:</p>
+    <table>
+      <thead><tr><th>#</th><th>Quipu</th><th>Estabilidad</th><th>Evidencia concreta verificada</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1</strong></td><td><code>QU0552</code> (PE037)</td><td>Líder <strong>FWER = 0.0127</strong></td><td>100% densidad de tercios + múltiplos de 20 (<code>p = 7.1×10⁻⁹</code>); bloque <code>G4 = 4×40/160</code> (25% exacto, FWER 0.019); cierra en <code>#26 = 500 W:KB</code> igual que <code>QU1001</code>; cambia dirección <code>S→Z</code> en el gran espacio.</td></tr>
+        <tr><td><strong>2</strong></td><td><code>QU0184</code> (AS172)</td><td><strong>18 / 18</strong> sensibilidad</td><td><code>m10 = 96.2%</code> (idéntico a <code>QU1001</code>, #12/282 en planificación) y <strong>desciframiento interno probado (Escalón 1)</strong>: su cabecera <code>#2 MB = 23 500</code> suma sus 17 subsidiarias <code>MB = 23 204</code> (98.7%, <code>p = 0.0010</code>).</td></tr>
+        <tr><td><strong>3</strong></td><td><code>QU0242</code> (UR013)</td><td><strong>18 / 18</strong> · Sierra</td><td>Representante de Sierra (Leymebamba, atado físicamente en el paquete <code>LC1-257</code>). Conteo orgánico (Benford <code>p = 0.928</code>) con arquitectura multibloque y jerarquía <code>L2/L3</code>.</td></tr>
+        <tr><td><strong>4</strong></td><td><code>QU0051</code> (AS041)</td><td><strong>10 / 18</strong> sensibilidad</td><td>Planificación fuerte (#14/282, <code>m10 = 88.9%</code>), estructura multibloque íntegra y jerarquía de magnitudes.</td></tr>
+        <tr><td><strong>5</strong></td><td><code>QU0032</code> (AS031)</td><td>Triple cerradura</td><td>Uno de solo <strong>4/153</strong> protocolos de todo <code>Large</code> con triple cerradura constructiva alineada (espaciado + <code>R/V</code> + <code>S/Z</code>).</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ESCALON 10: CONTABILIDAD INTERNA Y FALSOS POSITIVOS (RONDAS 4-5) -->
+  <section class="step" id="e10">
+    <div class="step-head">
+      <div style="display:flex; align-items:center;"><span class="step-badge">Escalón 10</span><h2>Rondas 4–5: Contabilidad interna verificada vs. falsos positivos de quipus gigantes (<code>H-005</code> y <code>H-008</code>)</h2></div>
+      <span class="prereq">Usa: Escalón 1 (1 000 perms) + Escalón 2 (FWER66)</span>
+    </div>
+    <p>
+      El éxito de descifrar <code>QU0184</code> nos llevó a preguntarnos: <strong>¿qué otros mecanismos de suma o partida doble existen DENTRO de un mismo quipu, y cuáles son espejismos?</strong>
+    </p>
+    <div class="grid-2">
+      <div class="box jade">
+        <h3>5 mecanismos internos verificados (<code>p ≤ 0.002</code>)</h3>
+        <ul class="tight" style="font-size:12.5px; margin-bottom:0;">
+          <li><strong>1. Balance tabular <code>Debe = Haber</code> (<code>QU0131</code> / <code>AS120</code>, Ica):</strong> único balance estricto del corpus limpio (1/31 sin <code>NULL</code>, 1/59 incluso contando <code>no_knots=0</code>). Un gap físico de <code>4.5 cm</code> separa <code>G1 = 146 087</code> de <code>G2+G3+G4 = 146 088</code> (<code>Δ = −1</code>), con <strong>7/8 columnas exactas</strong> emparejadas por color (<code>p = 0.001</code>).</li>
+          <li><strong>2. Cabecera remota de subsidiarias por color (<code>QU0184</code>):</strong> único caso remoto verificado (<code>23 500</code> vs <code>23 204</code>, <code>p = 0.001</code>).</li>
+          <li><strong>3. Auto-suma directa padre = propios hijos (<code>QU0270</code>, Pueblo Libre):</strong> <code>#21 AB:W = 158 == Σ 6</code> hijos propios <code>AB:W</code> (<code>0.00%</code>, <code>p = 0.002</code>; atadura física especial documentada por Urton).</li>
+          <li><strong>4. Resumen por anclaje puro <code>V → R</code> (<code>QU0244</code>, Leymebamba):</strong> único caso puro (<code>#57(R)=2 018==G6(4V)</code>, <code>#60(R)=220==G8(2V)</code>, <code>#58+#59=2 763≈G7=2 761</code>, <code>p = 0.001</code>).</li>
+          <li><strong>5. Cuerdas-resumen aisladas (<code>len(G)=1</code>):</strong> <code>QU0239</code> (5/5 aisladas a <code>±1</code>, <code>p = 0.002</code>), más <code>QU0343</code>, <code>QU0389</code>, <code>QU0007</code> y <code>QU0006</code> (todas <code>p ≤ 0.005</code>).</li>
+        </ul>
+      </div>
+      <div class="box terra">
+        <h3>Lo que el control nulo (Escalón 1 + 2) descartó honestamente</h3>
+        <ul class="tight" style="font-size:12.5px; margin-bottom:0;">
+          <li><strong>Vínculos entre quipus en Leymebamba (<code>LC1-257</code>, <code>H-005</code>):</strong> aunque <code>QU0242/241/244</code> estaban atados juntos, al compararlos contra 1 000 lotes externos nulos (<strong>FWER66, Escalón 2</strong>) <em>no</em> superan el azar en sumas inter-quipu. La contabilidad demostrada de <code>QU0244</code> es interna.</li>
+          <li><strong><code>QU0048</code> como suma de subsidiarias:</strong> parecía coincidir a <code>0.25%</code> (<code>3 524 ≈ 3 533</code>), pero al barajar colores (Escalón 1) tiene 43 cuerdas <code>AB</code> saturando el rango → el azar acierta el <strong>80.9% de las veces</strong> (<code>p = 0.809</code>).</li>
+          <li><strong><code>QU0230</code> (406 cuerdas) y <code>QU0079</code> (1 650 cuerdas):</strong> en quipus gigantes hay tantos números que siempre aparecen coincidencias casuales (<code>p = 0.076</code> y <code>p = 0.312</code>).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESCALON 11: INCAHUASI, PURUCHUCO, 24 PARES Y 42 PLANTILLAS (RONDAS 5-6) -->
+  <section class="step" id="e11">
+    <div class="step-head">
+      <div style="display:flex; align-items:center;"><span class="step-badge">Escalón 11</span><h2>Rondas 5–6: Impuestos de Incahuasi, Redes Multi-Quipu, 24 Pares y 42 Plantillas (<code>H-006</code>, <code>H-009</code>, <code>H-012</code>)</h2></div>
+      <span class="prereq">Usa: Escalón 4 (Fisher) + Escalón 7 (Nulo inter-sitio y Coherencia 1−V/E₀)</span>
+    </div>
+    <p>
+      Al ampliar la búsqueda más allá del molde de Huánuco, emergió toda la <strong>maquinaria operativa de la contabilidad local inca</strong>:
+    </p>
+    <div class="grid-2">
+      <div class="box gold">
+        <h3>1. Impuestos de monto fijo en Incahuasi (Cañete)</h3>
+        <p class="small" style="color:var(--ink);">
+          Las tripletas de resta con sustraendo constante (<code>a − d = c</code>, <code>d ≥ 5</code>) aparecen en <strong>6 de 29 quipus de Incahuasi (20.7%)</strong> y en <strong>0 de 558 (0.0%)</strong> en el resto del corpus → <strong>Test Exacto de Fisher (Escalón 4): <code>p = 8.58×10⁻⁹</code></strong>. En permutaciones (<code>p = 0.002</code>): <code>QU0488 (−15)</code>, <code>QU0489 (−10)</code>, <code>QU0499 (−47)</code>, <code>QU0476/77 (−15/−10)</code>.
+        </p>
+        <h3 style="margin-top:10px;">2. Redes jerárquicas (4 250 controles nulos inter-sitio · Escalón 7)</h3>
+        <div class="chain">
+          <span class="node">Puruchuco (Control +)</span> →
+          <span class="node ok">QU0287 → QU0288/292 → QU0290/291 (14/14 cols · 5.2× máx nulo)</span>
+        </div>
+        <div class="chain">
+          <span class="node hi">Incahuasi Cadena 1</span> →
+          <span class="node">QU0492 (Maní) → QU0496/98 (−17) + QU0495/97 (−30)</span>
+        </div>
+        <div class="chain">
+          <span class="node hi">Incahuasi Cadena 2 <span class="tag-new">NUEVA</span></span> →
+          <span class="node ok">QU0502 (37 grps m=9) → QU0487 (18/33) + QU0499 (−47, 15/33) · p=0.001</span>
+        </div>
+        <p class="small" style="margin:4px 0 0;">En Pachacamac, Ica, Nazca y Armatambo ninguna red aditiva multi-nivel superó el control nulo (reportado con honestidad).</p>
+      </div>
+
+      <div class="box blue">
+        <h3>3. Red de 24 Pares Físicos Duplicados ("Checks &amp; Balances")</h3>
+        <p class="small" style="color:var(--ink);">
+          Tras detectar y excluir un <strong>duplicado de catálogo inédito en OKR</strong> (<code>QU0118↔QU0458</code>, mismo objeto registrado invertido), certificamos <strong>24 pares físicos distintos</strong> (<code>13.86×</code> más frecuentes dentro del mismo sitio, <code>p = 0.0008</code>): incluye reuniones transcontinentales como <strong>Lima ↔ Gotemburgo</strong> (<code>QU0048↔QU0346</code>, 32 exactos ≥100) y <strong>París ↔ Lima</strong> (<code>QU0094↔QU0571</code>, 34 exactos + deltas de auditoría <code>±10</code>), más 3 pares nuevos en Ronda 6 (<code>QU0423↔QU0424</code> atados físicamente en Pachacamac, <code>QU0161↔QU0191</code>, <code>QU0209↔QU0410</code>).
+        </p>
+        <p class="small" style="color:var(--ink);">
+          <strong>Descubrimiento clave (Ronda 6B):</strong> las copias reproducen <strong>números</strong> y mantienen <code>R/V</code> y <code>S/Z</code>, pero <strong>casi no preservan colores (0%–31%)</strong> — confirmando empíricamente <code>presentacion-resumen.md §4.1</code>.
+        </p>
+        <h3 style="margin-top:8px;">4. Las 42 Plantillas Repetidas (Coherencia <code>1−V/E₀</code> · Escalón 7)</h3>
+        <p class="small" style="color:var(--ink); margin:0;">
+          <strong>42/119</strong> fichas superan <code>FWER = 0.0062</code>: 5 son sumas/restas intra-grupo, 1 es matriz tabular (<code>QU0131</code>), 5 cuotas fijas (<code>QU0571</code>, <code>QU0161</code>), 5 <strong>escalamientos proporcionales puros</strong> (liderados por <strong><code>QU0027</code></strong> con <strong><code>CV = 0.00</code> y factores exactos <code>12:4:2:1</code></strong>) y 26 perfiles posicionales jerárquicos (incluyendo <code>QU0292</code>, <code>QU0492</code> y <code>QU0502</code>).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESCALON 12: GRAMATICA DEL COLOR Y SIERRA VS COSTA -->
+  <section class="step" id="e12">
+    <div class="step-head">
+      <div style="display:flex; align-items:center;"><span class="step-badge">Escalón 12</span><h2>Rondas 5–6: La Gramática Pan-Imperial del Color y la brecha Sierra vs. Costa (<code>H-007</code>, <code>H-010</code>, <code>H-011</code>)</h2></div>
+      <span class="prereq">Usa: Escalón 3 (z, Mann-Whitney) + Escalón 4 (OR, McNemar) + Escalón 5 (Simpson)</span>
+    </div>
+    <p>
+      Si los pares duplicados casi no coinciden en paleta cromática (Escalón 11), ¿entonces el color no tenía reglas? <strong>Sí tenía — pero a nivel de sintaxis estructural (puntuación), no de diccionario fijo de colores!</strong> Sobre <strong>356 quipus íntegros (39 650 cuerdas)</strong> separamos qué reglas funcionaban en <em>todo el imperio</em> y cuáles solo en la Costa:
+    </p>
+    <div class="grid-3">
+      <div class="box jade">
+        <h3>Reglas PAN-IMPERIALES (Costa + Sierra)</h3>
+        <ul class="tight" style="font-size:12.5px; margin:0;">
+          <li><strong>Cuerdas <code>no_knots</code> intactas (Escalón 1):</strong> separadores de borde (43.8% vs 36.3%, <code>p = 0.002</code>) → prueba física de que <code>NULL ≠ 0</code>.</li>
+          <li><strong><code>:</code> Barber-pole (<code>W:KB</code>, Escalón 4):</strong> cierra grupos en Costa (<code>OR=1.99</code>) y Sierra (<code>OR=2.40</code>, sin <code>W</code>: <code>4.24×</code>; <code>p_het=0.305</code>). Valida <code>#26 W:KB</code> de Huánuco y <code>QU0552</code>.</li>
+          <li><strong>Marrón oscuro <code>KB</code> en L2/L3+:</strong> domina subsidiarias en Costa (<code>6.99×</code>) y Sierra (<code>1.97×</code>) mientras <code>W</code> cae a la mitad.</li>
+          <li><strong><code>Color ↔ R/V</code> (Escalón 3):</strong> acoplamiento masivo en los 4 sitios grandes (Costa <code>z=+18.7</code>, Sierra <code>z=+13.8</code>, <code>p=0.0005</code>).</li>
+        </ul>
+      </div>
+      <div class="box gold">
+        <h3>Reglas COSTEÑAS y brecha Sierra vs. Costa</h3>
+        <ul class="tight" style="font-size:12.5px; margin:0;">
+          <li><strong><code>W</code> en apertura y <code>-</code> interior:</strong> muy fuertes en Costa (<code>W OR=3.64</code>, <code>- OR=0.33</code>), pero <strong>no replican en Leymebamba</strong> (<code>W OR=1.24, p=0.36</code>). Igual con <code>Color ↔ S/Z</code> (Costa <code>z=+13.4</code> vs Sierra <code>−0.26</code>).</li>
+          <li><strong>Brecha Sierra vs. Costa (Mann-Whitney, Escalón 3, fijando catalogador <code>UR</code>):</strong> la bipartición <code>R/V</code> intra-quipu ocurre en <strong>95.0% (19/20)</strong> de Sierra vs solo <strong>21.8% (26/119)</strong> en Costa (<code>q = 5.8×10⁻¹⁰</code>), y Sierra tiene <strong>3.3× más subsidiarias <code>L2/L1</code></strong> (<code>q = 0.0066</code>).</li>
+        </ul>
+      </div>
+      <div class="box terra">
+        <h3>Nudos <code>L</code> vs <code>S</code> y el mayor espejismo desenmascarado</h3>
+        <ul class="tight" style="font-size:12.5px; margin:0;">
+          <li><strong>Asimetría mecánica (McNemar, Escalón 4):</strong> dentro de una misma cuerda, <code>L=S → S=Z</code> (1 419) supera <strong>16.13×</strong> (<strong>47.59×</strong> en Costa) a <code>L=Z → S=S</code> (88, <code>p=9.1×10⁻³¹⁰</code>), mientras <code>E(1)</code> vs <code>S</code> es neutro (<code>OR=0.92</code>).</li>
+          <li><strong>Falsación de <code>Par/Impar ↔ S/Z</code> (Simpson/CMH, Escalón 5):</strong> el test crudo de <code>z=+55.8</code> se evapora al 100% al controlar por tipo de nudo (<code>OR=1.032, p=0.804</code>).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESCALON 13: AUDITORIA COMPLETA DEL MODELO (QUE SI Y QUE NO) -->
+  <section class="step" id="e13">
+    <div class="step-head">
+      <div style="display:flex; align-items:center;"><span class="step-badge">Escalón 13</span><h2>Ronda 6: Auditoría honesta de <code>presentacion-resumen.md</code> — Qué SÍ se sostiene y Qué NO (<code>H-009</code> y <code>H-010</code>)</h2></div>
+      <span class="prereq">Usa: Escalón 2 (FWER + máscara fija) + Escalón 7 (PERMANOVA, Silhouette, lag-1)</span>
+    </div>
+    <p>
+      Tras incorporar el resumen oficial de la presentación de Alejo Rojas, pusimos a prueba <strong>cada una de sus hipótesis y de la literatura clásica</strong>. Este balance transparente es nuestro mayor escudo ante el jurado:
+    </p>
+    <table>
+      <thead><tr><th>Hipótesis evaluada</th><th>Herramienta (Parte I)</th><th>Resultado medido</th><th>Veredicto</th></tr></thead>
+      <tbody>
+        <tr><td>Museos de Lima/Ica son ejecución local (§4.4)</td><td>Escalón 6 (Benford + m10)</td><td>71.4% fuera de planificación; <code>QU1001</code> percentil 99.6</td><td><span class="tag-ok">CONFIRMADO</span></td></tr>
+        <tr><td>División simétrica multiescala global (§2.1)</td><td>Escalón 1 + 2 (FWER R6A)</td><td>55/309 fichas vs 29.6 esperadas (<code>p_R6A = 0.006</code>)</td><td><span class="tag-ok">CONFIRMADO (global)</span></td></tr>
+        <tr><td>Variación geográfica real sin efecto museo</td><td>Escalón 7 (PERMANOVA)</td><td>Sobrevive permutando dentro del mismo museo (<code>p_Holm = 0.0155</code>)</td><td><span class="tag-ok">CONFIRMADO (global)</span></td></tr>
+        <tr><td>Continuidad secuencial entre grupos</td><td>Escalón 7 (<code>lag-1</code>)</td><td>37 quipus con <code>r &gt; 0.3, p ≤ 0.05</code> (pero 0/24 suman 365/730 días)</td><td><span class="tag-ok">lag-1 SÍ</span> · <span class="tag-no">Calendario NO</span></td></tr>
+        <tr><td>Ratios vecinos exactos <code>2:1, 5:1, 10:1</code> (§2.2)</td><td>Escalón 1 + 2 (FWER)</td><td>161 obs vs 145.7 esp. (<code>p = 0.086</code>; 0 fichas FWER)</td><td><span class="tag-no">DESCARTADO</span></td></tr>
+        <tr><td>Orden puro 6 categorías (§4.3) y forma en "U"</td><td>Escalón 2 (máscara fija)</td><td><code>p_R6A = 0.144</code> y <code>p = 0.687</code> (solo sobrevive orden monótono <code>0.036</code>)</td><td><span class="tag-no">DESCARTADO</span></td></tr>
+        <tr><td>"Efecto 68 azul" / subsidiarias menos redondas (§2.6)</td><td>Escalón 3 + 4 (Wilcoxon/OR)</td><td>L2 es 1/4 del padre (sí), pero <em>más</em> redonda (34.6% vs 21.1%; <code>OR=0.95</code>)</td><td><span class="tag-no">NO SE GENERALIZA</span></td></tr>
+        <tr><td>Top Cords (<code>T</code>) = suma clásica de Locke (1912)</td><td>Escalón 1 (auditoría 28 quipus)</td><td>Solo 1/28 quipus (<code>QU0071</code>) suma grupo/total; resto encabezados/subtotales color</td><td><span class="tag-no">NO DOMINA</span></td></tr>
+        <tr><td>Escuelas discretas por clustering no supervisado</td><td>Escalón 7 (Ward/Silhouette)</td><td><code>Silhouette = 0.089</code> (<code>p = 0.33</code>); <code>C6</code> expone efecto catalogador <code>AS</code></td><td><span class="tag-no">DESCARTADO</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ESCALON 14: RESPUESTA FINAL + CHULETA JURADO -->
+  <section class="step" id="e14">
+    <div class="step-head">
+      <div style="display:flex; align-items:center;"><span class="step-badge">Escalón 14</span><h2>Síntesis final: las 3 Preguntas Guía + 6 respuestas rápidas al jurado</h2></div>
+      <span class="prereq">Cierre completo · BASES.md §3 y §9</span>
+    </div>
+    <div class="box gold" style="margin-bottom:14px; text-align:center; font-size:13px;">
+      <strong>Todo nuestro método en 1 línea:</strong>&nbsp;
       <code>Auditoría Large (sin 9 artefactos, NULL≠0)</code> →
-      <code>Medir estadístico T</code> →
-      <code>Barajar B veces (H₀) → p-valor vs α</code> →
+      <code>Estadístico T</code> →
+      <code>Barajar B veces (H₀) → p vs α</code> →
       <code>Corregir M pruebas (FWER / q)</code> →
-      <code>Controlar confusores (CMH / intra-museo)</code> →
-      <strong style="color:var(--jade);">Hallazgo Verificado ✓</strong>
+      <code>Controlar confusores (CMH / museo)</code> →
+      <strong style="color:var(--jade);">Avance Verificable ✓</strong>
     </div>
+
+    <div class="grid-3" style="margin-bottom:14px;">
+      <div class="box jade">
+        <h3>Pregunta 3 (PRINCIPAL)</h3>
+        <p class="small" style="color:var(--ink); margin:0;">Demostramos regularidad vs coincidencia con auditoría física <em>Medium↔Large</em> (9 artefactos expulsados), <code>NULL ≠ 0</code> probado (<code>p=0.002</code>), controles nulos (500–10 000 perms + FWER/BH-FDR) y el descarte documentado de 10+ espejismos (incl. <code>Par/Impar↔S/Z</code> y <code>QU0048</code>).</p>
+      </div>
+      <div class="box blue">
+        <h3>Pregunta 1 (Secundaria)</h3>
+        <p class="small" style="color:var(--ink); margin:0;">Identificamos patrones verificados más allá del azar: espectro Benford (71.4% ejecución local vs planificación), gramática pan-imperial del color, 42 plantillas (<code>QU0027</code> 12:4:2:1), impuestos fijos de Incahuasi, 2.ª cadena <code>QU0502→QU0487/499</code> y 24 pares duplicados.</p>
+      </div>
+      <div class="box gold">
+        <h3>Pregunta 2 (Secundaria)</h3>
+        <p class="small" style="color:var(--ink); margin:0;">Top 5 consolidado y estable en 18 configuraciones: <code>QU0552</code> (FWER 0.0127), <code>QU0184</code> (18/18, suma interna <code>23 500</code>), <code>QU0242</code> (18/18, Sierra), <code>QU0051</code> (10/18, <code>m10=88.9%</code>) y <code>QU0032</code> (triple cerradura).</p>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:8px;">Chuleta de bolsillo: 6 preguntas difíciles del jurado (y cómo responder en 15 segundos)</h3>
     <div class="grid-3">
       <div class="box">
         <h3>"¿De dónde sale <code>α = 0.05</code>?"</h3>
@@ -573,8 +811,8 @@
         <p class="small" style="color:var(--ink); margin:0;">Que el 71.4% de los quipus de museos de Lima e Ica se comportan como conteos orgánicos de ejecución local, mientras Huánuco está en el percentil 99.6 de cuotas planificadas (validando a Alejo Rojas).</p>
       </div>
       <div class="box">
-        <h3>"¿Por qué <code>NULL ≠ 0</code> importa tanto?"</h3>
-        <p class="small" style="color:var(--ink); margin:0;">Porque demostramos con permutaciones (<code>p = 0.002</code>) que las cuerdas intactas sin nudos se concentran en bordes de grupo como separadores físicos. Rellenarlas con 0 distorsiona medias y sumas.</p>
+        <h3>"¿Cómo validan <code>QU0502 → QU0487</code>?"</h3>
+        <p class="small" style="color:var(--ink); margin:0;">Con 4 250 pares nulos de sitios distintos del mismo tamaño: el máximo del azar es <code>57.8</code>; <code>QU0502 → QU0487</code> alcanza <code>131.2</code> (2.27× el máximo nulo, <code>p = 0.001</code>) y el mismo detector redescubre ciegamente Puruchuco al 100%.</p>
       </div>
     </div>
   </section>
