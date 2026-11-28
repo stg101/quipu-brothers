@@ -37,7 +37,10 @@ Esto incluye, por ejemplo: cambiar la licencia, commitear datos del corpus, usar
 - **Commits:** cada cambio va firmado únicamente por la persona (usuario) que lo realizó. La autoría de los commits es individual, no compartida.
 - **Estructura de recursos:**
   - `recursos/oficiales/` → material original de la organización (no se modifica).
-  - `recursos/equipo/` → todo lo que produce el equipo (notas, derivados, hallazgos, referencias).
+  - `recursos/equipo/` → lo que produce el equipo:
+    - `borradores/<persona>/` → trabajo personal; estructura libre, no editar la de otro sin avisar.
+    - `notas/` → notas compartidas / en limpio (p. ej. `idea-inicial.md`).
+    - `hallazgos/` → patrones con evidencia (copiar `PLANTILLA.md` por cada hallazgo).
 - **Idioma:** español para documentación y comunicación del equipo.
 - **Gestión de tareas:** las tareas viven en Linear (workspace `quipu-hackaton`, proyecto *Quipu Brothers*).
 
