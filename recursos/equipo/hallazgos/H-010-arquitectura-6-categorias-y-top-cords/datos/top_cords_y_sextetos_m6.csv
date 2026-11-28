@@ -1,0 +1,23 @@
+quipu_id,kh_id,provenance,museum,n_top_cords,n_exact_group_sums,n_near_1pct_sums,n_exact_on_m6,m6_complete_groups,m6_profile_pct,r_centroid_m6,r_huanuco_h6
+QU0001,KH0002,,"National Museum of the American Indian, New York, NY; Washington D.C., USA",2,1,1,1,2,4-32-6-42-6-9,0.921,0.253
+QU0002,KH0003,,"National Museum of the American Indian, New York, NY; Washington D.C., USA",1,1,1,1,1,17-7-9-43-14-11,0.847,-0.223
+QU0003,KH0004,,"National Museum of the American Indian, New York, NY; Washington D.C., USA",1,1,1,1,1,5-13-49-9-18-5,-0.191,-0.049
+QU0004,KH0005,,"National Museum of the American Indian, New York, NY; Washington D.C., USA",1,1,1,1,1,3-6-13-55-16-6,0.921,-0.318
+QU0006,KH0007,,"National Museum of the American Indian, New York, NY; Washington D.C., USA",6,3,3,3,6,5-24-9-45-8-9,0.987,0.089
+QU0007,KH0008,,"National Museum of the American Indian, New York, NY; Washington D.C., USA",10,5,7,2,6,8-15-28-23-14-12,0.476,-0.125
+QU0054,KH0055,,"Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru",11,6,9,6,8,6-26-12-40-8-9,0.966,0.183
+QU0067,KH0068,,"Museo Regional de Ica Adolfo Bermúdez Jenkins, Ica, Peru",2,2,2,0,1,25-25-25-25-0-0,0.389,0.777
+QU0076,KH0079,,"Óscar Núñez del Prado, Cuzco, Peru",19,11,11,0,0,,,
+QU0106,KH0109,Pachacamac,"Museum Fünf Kontinente, Munich, Germany",8,6,8,6,7,12-8-65-6-4-6,-0.230,0.132
+QU0211,KH0217,,"American Museum of Natural History, New York, NY, USA",12,8,11,8,9,14-15-20-30-11-11,0.890,0.067
+QU0229,KH0235,Nazca,"Hood Museum of Art, Hanover, NH, USA",1,1,1,1,1,5-18-9-49-13-5,0.985,-0.071
+QU0230,KH0237,Leymebamba,"Centro Mallqui, Museo Leymebamba, Leymebamba, Peru",1,1,1,0,0,,,
+QU0233,KH0240,Leymebamba,"Centro Mallqui, Museo Leymebamba, Leymebamba, Peru",9,2,4,0,1,0-0-2-2-21-74,-0.294,-0.558
+QU0269,KH0277,"Pueblo Libre, Lima, Peru","Museo Larco, Lima, Peru",4,2,2,1,2,12-12-12-12-42-12,-0.256,-0.622
+QU0310,KH0323,Santa,"Biblioteca Museo Temple Radicati, Lima, Peru",9,8,9,8,33,5-9-12-58-8-8,0.963,-0.160
+QU0342,KH0358,Paracas,"Världskulturmuseet, Gothenburg, Sweden",17,7,14,7,18,4-21-10-41-15-8,0.974,-0.081
+QU0343,KH0359,Paracas,"Världskulturmuseet, Gothenburg, Sweden",8,5,5,5,19,4-18-10-49-7-13,0.992,-0.072
+QU0389,KH0405,"Huando, Chancay, Peru (Gaffron Collection)","American Museum of Natural History, New York, NY, USA",6,4,4,0,0,,,
+QU0409,KH0424,"Hda. Huando, Chancay","American Museum of Natural History, New York, NY, USA",7,2,4,2,4,22-13-40-19-3-3,0.050,0.408
+QU0462,KH0477,,"Ethnologisches Museum, Berlin, Germany",4,1,2,0,0,,,
+QU0467,KH0482,Pachacamac,"Ethnologisches Museum, Berlin, Germany",4,1,2,0,1,4-7-66-9-7-7,-0.159,0.005
