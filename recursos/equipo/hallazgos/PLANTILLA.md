@@ -8,6 +8,9 @@
 | **Fecha** | AAAA-MM-DD |
 | **Edición del corpus** | Small / Medium / Large |
 | **Quipus involucrados** | `quipu_id` o `okr_id` (lista) |
+| **Uso de IA** | Ninguno / herramienta y en qué parte del hallazgo (ej. "Claude Code: consulta SQL") |
+
+> Si usaste IA para encontrar o analizar este patrón, decláralo arriba **y** agrega la fila correspondiente en la tabla "Declaración de uso de IA" del [README](../../../README.md) (bases, sección 9).
 
 ## Descripción del patrón
 
