@@ -1,0 +1,9 @@
+quipu_id,alias,senal_medium,pct_rotas_large,causa_descarte_large
+QU0568,PE052,100% m10 y 5/7 subs ajuste,62,Rotura masiva + nota OKR 'cannot read the recorded values'
+QU0386,UR162,100% m10 y cuotas grandes,82,Rotura masiva (14/17 B) y 0 nudos L/E
+QU0377,UR153,70% m10 y gap 6.0 cm,90,Rotura masiva (46/51 B) y gap real 1.5 cm
+QU0136,AS124DETAIL1,65% m10 y 5/5 subs,83,Rotura masiva (19/23 B) pierde unidades
+QU0376,UR152,73% m10 y gap 7.5 cm,62,Rotura masiva (15/24 B) + nota 'Break at 20.0 cm' + gap real 1.0 cm
+QU0420,UR197,63% m10 (n=216),0,Nota OKR 'an extra zero has been added... uncertain'
+QU0112,AS101-PART2,100% m10 (u=30),0,Solo nudos S desplazados x10 respecto a Ascher
+QU0113,AS102,89% m10 y gap 19 cm,0,Nota OKR 'only one cluster of single knots... interpreted as 10s'
