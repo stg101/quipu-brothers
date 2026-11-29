@@ -48,6 +48,15 @@ class AccessPrimitivesTest(unittest.TestCase):
             (web / 'assets/app.js').write_text('javascript')
             (root / 'private.sqlite').write_text('private')
             (web / 'assets/linked').symlink_to(root / 'private.sqlite')
+            for route in server.HISTORICAL_ASSETS:
+                resource = web / route.lstrip('/')
+                resource.parent.mkdir(parents=True, exist_ok=True)
+                resource.write_bytes(b'presentation asset')
+                self.assertEqual(server.static_file(web, route), resource)
+            self.assertEqual(server.static_file(web, '/historia/'), web / 'historia/index.html')
+            for route in ('/historia/README.md', '/historia/private.sqlite', '/historia/../private.sqlite', '/historia/fonts/../../private.sqlite'):
+                self.assertIsNone(server.static_file(web, route))
+
             self.assertEqual(server.static_file(web, '/'), web / 'index.html')
             self.assertEqual(server.static_file(web, '/reto.html'), web / 'reto.html')
             self.assertEqual(server.static_file(web, '/slides.html'), web / 'slides.html')
@@ -178,6 +187,19 @@ class PublicPresentationHTTPTest(unittest.TestCase):
     def setUp(self):
         PrivateHTTPTest.setUp(self)
         self.httpd.public_presentation = True
+
+    def test_historical_slides_assets_open_with_the_same_csp(self):
+        for route in server.HISTORICAL_ASSETS:
+            path = self.httpd.web_dir / route.lstrip('/')
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b'local asset')
+            status, body, headers = self.request(route)
+            self.assertEqual(status, 200, route)
+            self.assertEqual(body, b'local asset')
+            self.assertIn("script-src 'self';", headers['Content-Security-Policy'])
+        self.assertEqual(self.request('/historia/')[0], 200)
+        self.assertEqual(self.request('/historia/README.md')[0], 404)
+        self.assertEqual(self.request('/historia/quipus.sqlite')[0], 404)
 
     def test_public_pages_and_summaries_never_read_corpus(self):
         with patch.object(server.demo, 'research', side_effect=AssertionError('raw corpus accessed')), patch.object(server.demo, 'network_examples', side_effect=AssertionError('raw corpus accessed')):

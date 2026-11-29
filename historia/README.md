@@ -23,8 +23,10 @@ python3 -m http.server 5175 --bind 127.0.0.1 --directory historia
 
 Abrir <http://127.0.0.1:5175/>. Se sirve únicamente esta carpeta. Las tipografías se solicitan a Google Fonts y tienen fuentes de respaldo si no hay conexión.
 
-La presentación permanece separada del build y del despliegue actuales. No cambia la navegación de las páginas existentes.
+La app integra ahora esta presentación en `/slides.html` mediante `app/historical-slides.mts`. El generador conserva estos cuatro originales: externaliza los scripts, sirve fuentes locales y añade navegación en los archivos compilados. El cuadro conserva sus resultados originales y enlaza al balance actualizado de P1. La vista directa con Python sigue siendo una previsualización del original.
 
 ## Autoría y uso de IA
 
 La rama original declara Claude Code (Anthropic) para el guion, ilustraciones, programación y cuadros de evidencia. Codex (OpenAI) realizó únicamente la integración selectiva, verificó la identidad de los cuatro archivos y sus dependencias locales, y documentó el alcance.
+
+La adaptación al build de Slides (scripts externos, fuentes locales y navegación) también fue realizada por Codex y está declarada por componente en el README del proyecto. No modifica estos originales ni los resultados de investigación.

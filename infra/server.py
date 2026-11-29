@@ -85,15 +85,29 @@ def valid_session(config: AccessConfig, cookie_header: str, now: int) -> bool:
         return False
 
 
+HISTORICAL_ASSETS = frozenset({
+    '/historia/index.html', '/historia/evidencia.html', '/historia/personajes.js',
+    '/historia/evidencia-datos.js', '/historia/presentacion.js', '/historia/cuadro.js',
+    '/historia/fuentes.css', '/historia/fonts/bricolage-grotesque-latin-wght-normal.woff2',
+    '/historia/fonts/ibm-plex-mono-latin-400-normal.woff2',
+    '/historia/fonts/ibm-plex-mono-latin-500-normal.woff2',
+    '/historia/fonts/bricolage-OFL.txt', '/historia/fonts/ibm-plex-mono-OFL.txt',
+})
+
+
 def static_file(directory: Path, request_path: str) -> Path | None:
     try:
         path = unquote(request_path, errors='strict')
         if '\\' in path or '\x00' in path:
             return None
         # La aplicación usa anclas: no necesita servir index.html para rutas arbitrarias.
-        if path in ('/', '/index.html'):
+        if path == '/historia/':
+            candidate = directory / 'historia/index.html'
+        elif path in ('/', '/index.html'):
             candidate = directory / 'index.html'
         elif path in ('/reto.html', '/slides.html', '/recorrido.html', '/metodologia.html'):
+            candidate = directory / path.lstrip('/')
+        elif path in HISTORICAL_ASSETS:
             candidate = directory / path.lstrip('/')
         elif path.startswith('/assets/'):
             candidate = directory / path.lstrip('/')

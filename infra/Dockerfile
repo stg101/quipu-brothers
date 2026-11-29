@@ -2,8 +2,9 @@ FROM node:22-bookworm-slim AS frontend
 WORKDIR /build
 COPY app/package.json app/package-lock.json ./
 RUN npm ci
-COPY app/index.html app/reto.html app/recorrido.html app/metodologia.html app/slides.html app/yupana.html app/tsconfig.web.json app/vite.config.mts ./
+COPY app/index.html app/reto.html app/recorrido.html app/metodologia.html app/yupana.html app/tsconfig.web.json app/vite.config.mts app/historical-slides.mts ./
 COPY app/src ./src
+COPY historia /historia
 RUN npm run build
 RUN mkdir -p dist/assets/licenses && \
     cp node_modules/@fontsource-variable/dm-sans/LICENSE dist/assets/licenses/dm-sans-OFL.txt && \

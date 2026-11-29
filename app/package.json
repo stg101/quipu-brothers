@@ -11,9 +11,11 @@
     "charts:summary": "python3 demo/build_chart_summary.py",
     "test:validation": "node --import tsx scripts/check-validation.mts",
     "test:slides": "node --import tsx scripts/check-slides.mts",
-    "test:ethno": "node --import tsx scripts/check-ethno.mts"
+    "test:ethno": "node --import tsx scripts/check-ethno.mts",
+    "test:slides:legacy": "node --import tsx scripts/check-slides-legacy.mts"
   },
   "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "5.3.0",
     "@fontsource-variable/dm-sans": "^5.3.0",
     "@fontsource/ibm-plex-mono": "^5.3.0",
     "lucide-react": "^1.83.0",

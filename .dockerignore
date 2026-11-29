@@ -7,10 +7,10 @@
 !app/reto.html
 !app/recorrido.html
 !app/metodologia.html
-!app/slides.html
 !app/yupana.html
 !app/tsconfig.web.json
 !app/vite.config.mts
+!app/historical-slides.mts
 !app/src/
 !app/src/**
 !app/demo/
@@ -49,3 +49,9 @@
 
 !recursos/equipo/notas/datos/presentacion-publica/
 !recursos/equipo/notas/datos/presentacion-publica/*.json
+
+!historia/
+!historia/index.html
+!historia/evidencia.html
+!historia/personajes.js
+!historia/evidencia-datos.js

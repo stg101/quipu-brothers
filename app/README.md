@@ -4,7 +4,7 @@ Demo React y API Python local para explorar la evidencia del equipo. La infraest
 
 ## Demo interactiva — seguir el hilo
 
-Interfaz React + TypeScript + Vite, animaciones Motion e iconos Lucide. Las fuentes DM Sans e IBM Plex Mono se sirven localmente; la interfaz no depende de una CDN. React, Vite y Motion tienen licencia MIT; Lucide usa ISC; las fuentes usan SIL OFL 1.1 (sus licencias se conservan en los paquetes).
+Interfaz React + TypeScript + Vite, animaciones Motion e iconos Lucide. Las fuentes DM Sans, Bricolage Grotesque e IBM Plex Mono se sirven localmente; la interfaz no depende de una CDN. React, Vite y Motion tienen licencia MIT; Lucide usa ISC; las fuentes usan SIL OFL 1.1 (sus licencias se conservan en los paquetes).
 
 Requisitos: Node 22.12+ (o una versión más reciente compatible con Vite), npm y Python 3.11+. Descargar primero los recursos oficiales con `bash recursos/oficiales/descargar-corpus.sh`, desde la raíz. El explorador lee `data/modelo-huanuco/cords.csv` y `data/medium/quipus.sqlite`; los otros capítulos consultan las tablas derivadas y los documentos públicos del equipo en `recursos/equipo/hallazgos/`.
 
@@ -213,26 +213,17 @@ La tabla conserva únicamente **Hipótesis · Pruebas usadas · Resultado**, con
 
 Verificación de fidelidad: `npm --prefix app run test:validation` lee resultados públicos mediante la API Python en memoria y contrasta los nueve veredictos, incluidos QU0168 condicionado, QU0120 sin respaldo corregido y el cambio entre márgenes del 5/10 % en parejas extremas.
 
-## Slides: exposición de tres minutos
+## Slides: presentación histórica animada
 
-**Página independiente:** `http://127.0.0.1:5173/slides.html#slide-1`. Comparte identidad visual y datos con el reto, con su propia entrada React y sin sidebar ni recorrido largo.
+**Entrada de la app:** `http://127.0.0.1:5173/slides.html`. Abre «Los camayos son muertos», la presentación importada de `presentacion-historia`, con personajes SVG, cuerdas Canvas, escenas, guion, reproducción y sonido opcional. El enlace de Slides ya no usa el ancla de las seis láminas anteriores.
 
-| Slide | Pregunta | Tiempo | Idea y gráfico |
-| --- | --- | --- | --- |
-| 1 | 1, principal | 20 s | Relaciones del modelo: pareja, trío y razón 10:1. |
-| 2 | 1 | 30 s | Coincidencias exactas por motivo con sus denominadores, desde el catálogo ampliado. |
-| 3 | 1 | 35 s | Repartos localizados de QU0168 y QU0120, con respaldo condicionado/descriptivo visible. |
-| 4 | 1 | 35 s | Mapa real de las 292 piezas y medianas que describen el grupo de 22. Huánuco usa un punto discreto, identificado solo en la leyenda. |
-| 5 | 2, adicional | 30 s | Cinco candidatos anteriores: razón de estudio, persistencia en configuraciones y límite. |
-| 6 | 3, adicional | 30 s | Tres hipótesis con sus controles y resultados; conclusión de alcance. |
+El cuadro original se abre en `/historia/evidencia.html`. Conserva los cálculos de aquella presentación y muestra un enlace visible al balance actualizado de P1 (`/reto.html#pregunta-1--8`). No sustituye el análisis, las API ni las conclusiones actuales.
 
-Total: **180 segundos**, con 120 centrados en la pregunta principal. Los tiempos son una pauta de ensayo, no avance automático. Las notas de cada slide tienen un guion breve; se revisa su extensión con `npm --prefix app run test:slides`.
+`historical-slides.mts` genera ambas páginas y sus assets desde los cuatro originales de `historia/`. En desarrollo sirve las mismas rutas. Extrae el JavaScript inline a archivos locales, conserva `script-src 'self'` y sirve Bricolage Grotesque e IBM Plex Mono con sus licencias OFL; las páginas compiladas no dependen de Google Fonts. Añade navegación a Reto, Recorrido y Metodología. El servidor de producción admite solo la lista explícita de esos archivos, sin acceso al corpus ni al resto del repositorio.
 
-Controles: flechas, espacio y PageUp/PageDown; Home/End para extremos. «Guion» o N abre las notas del slide actual. El cronómetro empieza solo al pulsar reproducir y puede pausarse/reiniciarse; llegar a cero no cambia de slide. Se incluyen pantalla completa y fuentes Markdown por slide. Los atajos no interfieren con enlaces, botones, entradas o diálogos.
+Controles originales: flechas, espacio, PageUp/PageDown, Home/End; P para reproducir, N para guion, F para pantalla completa y S para sonido. El usuario activa el sonido. Se conservan los gestos táctiles y la preferencia de movimiento reducido.
 
-Los gráficos leen las mismas API de datos derivados que el resto de la presentación. Las coincidencias del catálogo ampliado no heredan la significación de H-016. El mapa conserva distorsión explícita; el modelo se añade después y no recibe grupo. La lista de candidatos no se convierte en una selección nueva validada.
-
-`slides.html` está permitido expresamente en el servidor privado y recibe el mismo acceso por sesión. Un enlace de acceso abierto en esa página regresa a ella después de autenticarse. Docker incluye la nueva entrada; no se ha desplegado una versión remota en este cambio.
+`npm run test:slides` comprueba la presentación nueva: scripts externos, assets locales, navegación, fuentes y equivalencia entre el generador y el build. El guion React anterior permanece en el código, fuera de la ruta pública; su comprobación histórica se puede ejecutar con `npm run test:slides:legacy`.
 
 ## Navegación y metodología de desarrollo
 
