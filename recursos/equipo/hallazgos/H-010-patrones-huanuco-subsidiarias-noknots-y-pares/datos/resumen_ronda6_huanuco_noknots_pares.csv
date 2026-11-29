@@ -8,5 +8,5 @@ Economia cromatica minima vs cuotas m10,14,OR=0.580 (N=201),,0.3520,1.0000,DESCA
 Cuerdas intactas no_knots en borde de grupo,15,43.8% (2881/8592),36.3% (2591),0.0020,,VALIDADO,Funcionan como separadores estructurales (NULL != 0)
 Magnitud subsidiarias L2 vs padre L1,15,mediana L2/L1=0.250 (4538< vs 1114>),,0.0000,,VALIDADO,Jerarquia de magnitud real entre L1 y L2
 Redondez L2 y efecto 68 azul (color distinto),15,m10 L2=34.6% vs L1=21.1%; OR=0.95,,,DESCARTADO,L2 son MAS redondas no menos; rasgo especifico de QU1001
-Top Cords (T) = suma de grupo/total (Locke 1912),15,1/28 quipus (QU0071),,,DESCARTADO,Mayoria son encabezados o subtotales por color (QU0067 QU0246 QU0106)
+Top Cords (T) = suma de grupo adyacente (Locke 1912),15,20/43 quipus (56 T ady. exactas; U1 limpio 46/127 vs 3.29 nulo),3.29 (U1),0.0005,,VALIDADO,Corregido emparejamiento por adyacencia fisica e inclusion de okr_level=1 cls=T; 69.6% en M=6 (ver H-013)
 Pares duplicados: numeros vs color y R/V S/Z,15,QU0048<->QU0346 (32>=100) QU0094<->QU0571 (34>=100) color 0-31%,,,VALIDADO,Copian numeros (QU0094<->QU0571 con deltas +-10) sin fijar color ni invertir R/V o S/Z

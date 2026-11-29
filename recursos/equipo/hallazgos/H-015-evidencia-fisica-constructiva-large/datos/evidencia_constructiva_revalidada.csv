@@ -1,0 +1,9 @@
+prueba,quipus_evaluados,quipus_positivos,porcentaje,magnitud_efecto,p_valor_binomial
+"Pre-corte uniforme (CORD_LENGTH anudadas < no_knots intactas, global U1)",174,150,86.2%,-4.07 cm,8.985e-24
+Pre-corte uniforme vs no_knots de BORDE de grupo (intactas),150,119,79.3%,-3.17 cm,1.172e-13
+Pre-corte uniforme vs no_knots INTERIORES de grupo (intactas),155,134,86.5%,-4.70 cm,1.217e-21
+"Consumo físico de cuerda: r(n_clusters, CORD_LENGTH) < 0 intra-quipu",281,185,65.8%,más clústeres => cuerda más corta,6.032e-08
+"Consumo físico fijando 1 solo clúster: r(log10(val), CORD_LENGTH) < 0",237,146,61.6%,más vueltas en 1 clúster => cuerda más corta,2.142e-04
+Control negativo: longitud en padres con subsidiarias > sin subsidiarias,163,68,41.7%,sin pre-alargamiento por subsidiarias,0.9860
+Grilla métrica NO circular (clúster único: solo S 10..90 arriba de solo L/E 1..9),153,146,95.4%,mean AUC = 0.9100 (93 con AUC>=0.95),3.114e-35
+Canutos en okr_canuto: QU0368 (Pisco) + inventario de 7 KHIPU_ID sin mapear,8,1,descriptivo,QU0368: 24 x 4..4 = 96 cuerdas (8.42 cm); otros 7 KHIPU_ID (212 canutos),descriptivo_exacto
