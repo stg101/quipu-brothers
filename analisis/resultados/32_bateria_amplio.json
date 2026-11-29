@@ -1,0 +1,880 @@
+{
+ "_universo": {
+  "fichas_totales": 588,
+  "limpias": 373,
+  "modo": "amplio"
+ },
+ "A1_pares_iguales": {
+  "obs": 60,
+  "media": 31.463,
+  "sd": 3.9236,
+  "z": 7.27,
+  "p": 0.00049975,
+  "n_perm": 2000,
+  "max_nulo": 48,
+  "razon": 1.91,
+  "n": 330,
+  "hist": [
+   [
+    19,
+    1
+   ],
+   [
+    20,
+    4
+   ],
+   [
+    21,
+    2
+   ],
+   [
+    22,
+    15
+   ],
+   [
+    23,
+    18
+   ],
+   [
+    24,
+    34
+   ],
+   [
+    25,
+    41
+   ],
+   [
+    26,
+    89
+   ],
+   [
+    27,
+    108
+   ],
+   [
+    28,
+    138
+   ],
+   [
+    29,
+    168
+   ],
+   [
+    30,
+    178
+   ],
+   [
+    31,
+    218
+   ],
+   [
+    32,
+    215
+   ],
+   [
+    33,
+    184
+   ],
+   [
+    34,
+    161
+   ],
+   [
+    35,
+    136
+   ],
+   [
+    36,
+    85
+   ],
+   [
+    37,
+    77
+   ],
+   [
+    38,
+    47
+   ],
+   [
+    39,
+    36
+   ],
+   [
+    40,
+    22
+   ],
+   [
+    41,
+    12
+   ],
+   [
+    42,
+    2
+   ],
+   [
+    43,
+    5
+   ],
+   [
+    44,
+    3
+   ],
+   [
+    48,
+    1
+   ]
+  ],
+  "duro": {
+   "nombre": "barajar solo dentro de cada grupo",
+   "obs": 60,
+   "media": 46.0105,
+   "sd": 3.9113,
+   "z": 3.58,
+   "p": 0.00049975,
+   "n_perm": 2000,
+   "max_nulo": 59,
+   "razon": 1.3
+  }
+ },
+ "A2_top_suma": {
+  "obs": 46,
+  "media": 3.293,
+  "sd": 1.2482,
+  "z": 34.22,
+  "p": 0.00049975,
+  "n_perm": 2000,
+  "max_nulo": 9,
+  "razon": 13.97,
+  "n": 127,
+  "fichas": 23,
+  "hist": [
+   [
+    1,
+    63
+   ],
+   [
+    2,
+    492
+   ],
+   [
+    3,
+    712
+   ],
+   [
+    4,
+    410
+   ],
+   [
+    5,
+    214
+   ],
+   [
+    6,
+    79
+   ],
+   [
+    7,
+    23
+   ],
+   [
+    8,
+    5
+   ],
+   [
+    9,
+    2
+   ]
+  ],
+  "duro": {
+   "nombre": "mismos grupos, vecino cambiado",
+   "obs": 46,
+   "media": 7.9355,
+   "sd": 3.5842,
+   "z": 10.62,
+   "p": 0.00049975,
+   "n_perm": 2000,
+   "max_nulo": 26,
+   "razon": 5.8
+  }
+ },
+ "A3_top_en_seis": {
+  "obs": 32,
+  "media": 26.9624,
+  "sd": 2.0329,
+  "z": 2.48,
+  "p": 0.0079984,
+  "n_perm": 5000,
+  "max_nulo": 33,
+  "razon": 1.19,
+  "n": 46,
+  "fichas": 14,
+  "fichas_con_seis": 10
+ },
+ "A4_plantilla_seis": {
+  "obs": 0.1632,
+  "media": 0.0002,
+  "sd": 0.0331,
+  "z": 4.93,
+  "p": 0.00149925,
+  "n_perm": 2000,
+  "max_nulo": 0.1962,
+  "razon": 1020.4,
+  "n": 20,
+  "duro": {
+   "nombre": "una pieza por museo",
+   "n": 13,
+   "obs": 0.1039,
+   "media": 0.0005,
+   "sd": 0.0508,
+   "z": 2.04,
+   "p": 0.04297851,
+   "n_perm": 2000,
+   "max_nulo": 0.2924,
+   "razon": 191.84
+  }
+ },
+ "A5_copia_lima_gotemburgo": {
+  "obs": 27,
+  "media": 2.4204,
+  "sd": 0.5836,
+  "z": 42.12,
+  "p": 0.00019996,
+  "n_perm": 5000,
+  "max_nulo": 5,
+  "razon": 11.16,
+  "n": 72,
+  "hist": [
+   [
+    1,
+    15
+   ],
+   [
+    2,
+    3080
+   ],
+   [
+    3,
+    1708
+   ],
+   [
+    4,
+    182
+   ],
+   [
+    5,
+    15
+   ]
+  ],
+  "duro": {
+   "nombre": "mejor par entre 94 quipus (4371 pares) al barajar",
+   "obs": 27,
+   "media": 9.5271,
+   "sd": 0.9489,
+   "z": 18.41,
+   "p": 0.002,
+   "n_perm": 499,
+   "max_nulo": 13,
+   "razon": 2.83
+  }
+ },
+ "A6_copias_mismo_sitio": {
+  "obs": 6,
+  "n": 7561,
+  "resto": 2,
+  "n_resto": 34924,
+  "razon": 13.86,
+  "p": 0.0006384663738495265,
+  "z": 4.23,
+  "origen": "conteos de H-006"
+ },
+ "A7_puruchuco": {
+  "obs": 13,
+  "media": 4.1471,
+  "sd": 0.5465,
+  "z": 16.2,
+  "p": 0.0005,
+  "n_perm": 1999,
+  "max_nulo": 7,
+  "razon": 3.13,
+  "n": 13
+ },
+ "A8_incahuasi_cadena": {
+  "obs": 17,
+  "media": 2.878,
+  "sd": 1.5967,
+  "z": 8.84,
+  "p": 0.00049975,
+  "n_perm": 2000,
+  "max_nulo": 10,
+  "razon": 5.91,
+  "n": 31,
+  "duro": {
+   "nombre": "mejor par entre 18 x 28 pares de Incahuasi",
+   "obs": 17,
+   "media": 14.7099,
+   "sd": 1.8591,
+   "z": 1.23,
+   "p": 0.1725,
+   "n_perm": 1999,
+   "max_nulo": 20,
+   "razon": 1.16
+  }
+ },
+ "A9_deduccion_fija": {
+  "obs": 6,
+  "n": 29,
+  "resto": 0,
+  "n_resto": 558,
+  "p": 8.577256977585846e-09,
+  "z": 10.8
+ },
+ "A10_balance_QU0131": {
+  "obs": 7,
+  "media": 0.0005,
+  "sd": 0.0221,
+  "z": 316.28,
+  "p": 1e-05,
+  "n_perm": 100000,
+  "max_nulo": 1,
+  "razon": 14285.71,
+  "n": 8,
+  "grupos": [
+   8,
+   8,
+   8,
+   8
+  ]
+ },
+ "A11_cabecera_QU0184": {
+  "obs": 1.26,
+  "media": 26.9,
+  "sd": 7.22,
+  "z": 3.55,
+  "p": 2e-05,
+  "n_perm": 100947,
+  "n": 17,
+  "suma": 23204,
+  "unidad": "% de error"
+ },
+ "A12_resumen_QU0244": {
+  "obs": 2,
+  "media": 0.0111,
+  "sd": 0.1091,
+  "z": 18.23,
+  "p": 0.00047999,
+  "n_perm": 50000,
+  "max_nulo": 2,
+  "razon": 180.18,
+  "n": 16
+ },
+ "A13_arbol_QU0333": {
+  "obs": 17,
+  "media": 2.505,
+  "sd": 1.5219,
+  "z": 9.52,
+  "p": 1e-06,
+  "n_perm": 1000000,
+  "max_nulo": 12,
+  "razon": 6.79,
+  "n": 95
+ },
+ "A14_mismas_proporciones": {
+  "obs": 26,
+  "media": 2.0185,
+  "sd": 1.1889,
+  "z": 20.17,
+  "p": 0.0005,
+  "n_perm": 1999,
+  "max_nulo": 7,
+  "razon": 12.88,
+  "n": 373
+ },
+ "A15_ABAB": {
+  "obs": 33,
+  "media": 18.5658,
+  "sd": 4.8785,
+  "z": 2.96,
+  "p": 0.0035,
+  "n_perm": 1999,
+  "max_nulo": 40,
+  "razon": 1.78,
+  "n": 2832
+ },
+ "A16_continuidad": {
+  "obs": 59,
+  "n": 170,
+  "media": 8.5,
+  "z": 17.77,
+  "p": 5.892366942580862e-71,
+  "razon": 6.94
+ },
+ "B1_color_cambia_en_borde": {
+  "obs": 184,
+  "n": 242,
+  "media": 121.0,
+  "z": 8.1,
+  "p": 9.293494946543067e-17,
+  "tasa": 0.76,
+  "dif": 0.2013,
+  "wil_z": 8.1,
+  "wil_p": 5.393192307760717e-16,
+  "or_mh": 4.11,
+  "cmh_z": 40.33,
+  "cmh_p": 0.0
+ },
+ "B2_blanco_abre": {
+  "obs": 92,
+  "n": 164,
+  "media": 82.0,
+  "z": 1.56,
+  "p": 0.06883082509873421,
+  "tasa": 0.561,
+  "dif": 0.1177,
+  "wil_z": 3.39,
+  "wil_p": 0.0007018210543400371,
+  "or_mh": 2.19,
+  "cmh_z": 16.46,
+  "cmh_p": 7.407515831333999e-61,
+  "duro": {
+   "nombre": "solo sierra (Leymebamba)",
+   "obs": 4,
+   "n": 11,
+   "media": 5.5,
+   "z": -0.9,
+   "p": 0.8867187499999997,
+   "tasa": 0.364,
+   "dif": 0.0764,
+   "wil_z": 0.44,
+   "wil_p": 0.6566419342620566,
+   "or_mh": 1.47,
+   "cmh_z": 1.81,
+   "cmh_p": 0.06979184616433129
+  }
+ },
+ "B3_compuesto_cierra": {
+  "obs": 73,
+  "n": 135,
+  "media": 67.5,
+  "z": 0.95,
+  "p": 0.19475131448806546,
+  "tasa": 0.541,
+  "dif": 0.0909,
+  "wil_z": 2.07,
+  "wil_p": 0.038659670207548916,
+  "or_mh": 1.66,
+  "cmh_z": 9.23,
+  "cmh_p": 2.804737907653836e-20,
+  "duro": {
+   "nombre": "solo sierra (Leymebamba)",
+   "obs": 8,
+   "n": 15,
+   "media": 7.5,
+   "z": 0.26,
+   "p": 0.49999999999999983,
+   "tasa": 0.533,
+   "dif": 0.0957,
+   "wil_z": 1.14,
+   "wil_p": 0.25598851167013814,
+   "or_mh": 3.54,
+   "cmh_z": 8.87,
+   "cmh_p": 7.052151152111492e-19
+  }
+ },
+ "B4_oscuro_en_subsidiarias": {
+  "obs": 73,
+  "n": 106,
+  "media": 53.0,
+  "z": 3.89,
+  "p": 6.411036473418112e-05,
+  "tasa": 0.689,
+  "dif": 0.1051,
+  "wil_z": 4.31,
+  "wil_p": 1.6078740662238685e-05,
+  "or_mh": 2.11,
+  "cmh_z": 16.77,
+  "cmh_p": 3.749177470152849e-63
+ },
+ "B5_color_anclaje": {
+  "obs": 796.3667,
+  "media": 409.634,
+  "sd": 15.8057,
+  "z": 24.47,
+  "p": 0.0005,
+  "n_perm": 1999,
+  "max_nulo": 473.3417,
+  "razon": 1.94,
+  "n": 88,
+  "duro": {
+   "nombre": "desplazamiento circular (respeta los bloques)",
+   "obs": 796.3667,
+   "media": 593.9402,
+   "sd": 26.7678,
+   "z": 7.56,
+   "p": 0.0005,
+   "n_perm": 1999,
+   "max_nulo": 679.5261,
+   "razon": 1.34
+  }
+ },
+ "B6_color_direccion_nudo": {
+  "obs": 157.1131,
+  "media": 106.3611,
+  "sd": 8.342,
+  "z": 6.08,
+  "p": 0.0005,
+  "n_perm": 1999,
+  "max_nulo": 135.8381,
+  "razon": 1.48,
+  "n": 38,
+  "duro": {
+   "nombre": "desplazamiento circular (respeta los bloques)",
+   "obs": 157.1131,
+   "media": 126.0903,
+   "sd": 10.6655,
+   "z": 2.91,
+   "p": 0.005,
+   "n_perm": 1999,
+   "max_nulo": 181.5718,
+   "razon": 1.25
+  }
+ },
+ "B7_vacias_en_borde": {
+  "obs": 1990,
+  "media": 1912.3232,
+  "sd": 23.1996,
+  "z": 3.35,
+  "p": 0.001,
+  "n_perm": 1999,
+  "max_nulo": 1992,
+  "razon": 1.04,
+  "n": 204,
+  "duro": {
+   "nombre": "desplazamiento circular",
+   "obs": 1990,
+   "media": 1911.2411,
+   "sd": 31.2973,
+   "z": 2.52,
+   "p": 0.009,
+   "n_perm": 1999,
+   "max_nulo": 2029,
+   "razon": 1.04
+  }
+ },
+ "B8_mismo_color_misma_cuota": {
+  "obs": 70,
+  "n": 118,
+  "media": 59.0,
+  "z": 2.03,
+  "p": 0.026374174838694954,
+  "tasa": 0.593,
+  "dif": 0.0333,
+  "wil_z": 2.44,
+  "wil_p": 0.014861412439285909,
+  "or_mh": 1.62,
+  "cmh_z": 5.73,
+  "cmh_p": 9.895629010003365e-09
+ },
+ "B9_anclaje_sierra_costa": {
+  "obs": 18,
+  "n": 20,
+  "resto": 18,
+  "n_resto": 126,
+  "p": 2.7190566392938688e-11,
+  "z": 7.3,
+  "razon": 6.3
+ },
+ "C1_anudadas_mas_cortas": {
+  "obs": 151,
+  "n": 175,
+  "media": 87.5,
+  "z": 9.6,
+  "p": 5.2003637222044406e-24,
+  "tasa": 0.863,
+  "dif_cm": 4.0783,
+  "wil_z": 9.54,
+  "wil_p": 1.466257148897297e-21
+ },
+ "C2_altura_decimal": {
+  "obs": 104,
+  "n": 107,
+  "media": 53.5,
+  "z": 9.76,
+  "p": 1.258874093312913e-27,
+  "tasa": 0.972,
+  "dif_cm": 6.2818,
+  "wil_z": 8.94,
+  "wil_p": 4.0519948866336537e-19
+ },
+ "M1_seis_categorias": {
+  "obs": 12,
+  "media": 7.5218,
+  "sd": 2.41,
+  "z": 1.86,
+  "p": 0.055,
+  "n_perm": 1999,
+  "max_nulo": 17,
+  "razon": 1.6,
+  "n": 321,
+  "duro": {
+   "nombre": "puesto entre los 360 ordenes posibles",
+   "puesto": 48,
+   "ordenes": 360,
+   "mejor": 22,
+   "p": 0.1528
+  }
+ },
+ "M2_orden_decreciente": {
+  "obs": 21,
+  "media": 7.2261,
+  "sd": 2.3893,
+  "z": 5.76,
+  "p": 0.0005,
+  "n_perm": 1999,
+  "max_nulo": 17,
+  "razon": 2.91,
+  "n": 321,
+  "duro": {
+   "nombre": "puesto entre los 360 ordenes posibles",
+   "puesto": 3,
+   "ordenes": 360,
+   "p": 0.0111
+  }
+ },
+ "M3_mitades_5pct": {
+  "obs": 25,
+  "media": 17.8555,
+  "sd": 2.4072,
+  "z": 2.97,
+  "p": 0.0029985,
+  "n_perm": 2000,
+  "max_nulo": 26,
+  "razon": 1.4,
+  "n": 39
+ },
+ "M3b_mitades_2pct": {
+  "obs": 13,
+  "media": 9.1405,
+  "sd": 2.222,
+  "z": 1.74,
+  "p": 0.07296352,
+  "n_perm": 2000,
+  "max_nulo": 18,
+  "razon": 1.42,
+  "n": 39
+ },
+ "M3c_mitades_90pct_datos": {
+  "obs": 58,
+  "media": 49.6455,
+  "sd": 3.7319,
+  "z": 2.24,
+  "p": 0.01549225,
+  "n_perm": 2000,
+  "max_nulo": 63,
+  "razon": 1.17,
+  "n": 97
+ },
+ "M4_cierre_en_par": {
+  "obs": 5,
+  "media": 5.189,
+  "sd": 2.0073,
+  "z": -0.09,
+  "p": 0.61338661,
+  "n_perm": 1000,
+  "max_nulo": 12,
+  "razon": 0.96,
+  "n": 373
+ },
+ "M5_ratios_2_10": {
+  "obs": 152,
+  "media": 125.98,
+  "sd": 10.4015,
+  "z": 2.5,
+  "p": 0.007,
+  "n_perm": 1999,
+  "max_nulo": 173,
+  "razon": 1.21,
+  "n": 373
+ },
+ "M6_detector_huanuco": {
+  "obs": 0.8179,
+  "media": 0.7577,
+  "sd": 0.0368,
+  "z": 1.63,
+  "p": 0.05588822,
+  "n_perm": 500,
+  "max_nulo": 0.9044,
+  "razon": 1.08,
+  "n": 248,
+  "umbral95": 0.8198,
+  "mas_parecidos": [
+   [
+    0.818,
+    "QU0124",
+    "Between Ica and Pisco"
+   ],
+   [
+    0.781,
+    "QU0114",
+    "Ica"
+   ],
+   [
+    0.78,
+    "QU0333",
+    "Nazca"
+   ],
+   [
+    0.778,
+    "QU0125",
+    "Between Ica and Pisco"
+   ],
+   [
+    0.778,
+    "QU0076",
+    ""
+   ]
+  ]
+ },
+ "M7_control_positivo": {
+  "umbral": 0.8198,
+  "copias_por_celda": 300,
+  "potencia": [
+   {
+    "ruido": 0,
+    "falta": 0,
+    "deteccion": 1.0
+   },
+   {
+    "ruido": 0,
+    "falta": 0.1,
+    "deteccion": 0.987
+   },
+   {
+    "ruido": 0,
+    "falta": 0.2,
+    "deteccion": 0.74
+   },
+   {
+    "ruido": 0.05,
+    "falta": 0,
+    "deteccion": 1.0
+   },
+   {
+    "ruido": 0.05,
+    "falta": 0.1,
+    "deteccion": 0.983
+   },
+   {
+    "ruido": 0.05,
+    "falta": 0.2,
+    "deteccion": 0.72
+   },
+   {
+    "ruido": 0.1,
+    "falta": 0,
+    "deteccion": 1.0
+   },
+   {
+    "ruido": 0.1,
+    "falta": 0.1,
+    "deteccion": 0.983
+   },
+   {
+    "ruido": 0.1,
+    "falta": 0.2,
+    "deteccion": 0.797
+   },
+   {
+    "ruido": 0.2,
+    "falta": 0,
+    "deteccion": 1.0
+   },
+   {
+    "ruido": 0.2,
+    "falta": 0.1,
+    "deteccion": 0.99
+   },
+   {
+    "ruido": 0.2,
+    "falta": 0.2,
+    "deteccion": 0.737
+   },
+   {
+    "ruido": 0.3,
+    "falta": 0,
+    "deteccion": 1.0
+   },
+   {
+    "ruido": 0.3,
+    "falta": 0.1,
+    "deteccion": 0.987
+   },
+   {
+    "ruido": 0.3,
+    "falta": 0.2,
+    "deteccion": 0.753
+   },
+   {
+    "ruido": 0.4,
+    "falta": 0,
+    "deteccion": 1.0
+   },
+   {
+    "ruido": 0.4,
+    "falta": 0.1,
+    "deteccion": 0.98
+   },
+   {
+    "ruido": 0.4,
+    "falta": 0.2,
+    "deteccion": 0.717
+   },
+   {
+    "ruido": 0.6,
+    "falta": 0,
+    "deteccion": 0.98
+   },
+   {
+    "ruido": 0.6,
+    "falta": 0.1,
+    "deteccion": 0.96
+   },
+   {
+    "ruido": 0.6,
+    "falta": 0.2,
+    "deteccion": 0.733
+   },
+   {
+    "ruido": 0.8,
+    "falta": 0,
+    "deteccion": 0.787
+   },
+   {
+    "ruido": 0.8,
+    "falta": 0.1,
+    "deteccion": 0.757
+   },
+   {
+    "ruido": 0.8,
+    "falta": 0.2,
+    "deteccion": 0.59
+   }
+  ]
+ },
+ "M8_copia_literal": {
+  "obs": 5,
+  "media": 4.496,
+  "sd": 0.6219,
+  "z": 0.81,
+  "p": 0.45309381,
+  "n_perm": 500,
+  "max_nulo": 7,
+  "razon": 1.11,
+  "n": 248
+ },
+ "M9_procedencia": {
+  "quipus": 600,
+  "sin_dato": 225,
+  "huanuco": 0,
+  "sierra": 23
+ }
+}

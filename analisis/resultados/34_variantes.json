@@ -1,0 +1,72 @@
+[
+ {
+  "version": "el documento tal cual (28)",
+  "cuerdas": 28,
+  "quipus": 190,
+  "mejor": 0.704,
+  "quipu": "QU0435",
+  "umbral": 0.781,
+  "p": 0.667,
+  "recupera": 0.99
+ },
+ {
+  "version": "sin oro ni plata, que eran otra pregunta (26)",
+  "cuerdas": 26,
+  "quipus": 201,
+  "mejor": 0.716,
+  "quipu": "QU0435",
+  "umbral": 0.799,
+  "p": 0.692,
+  "recupera": 0.98
+ },
+ {
+  "version": "sin el 10 y el 20, agregados despues (26)",
+  "cuerdas": 26,
+  "quipus": 201,
+  "mejor": 0.808,
+  "quipu": "QU0453",
+  "umbral": 0.816,
+  "p": 0.085,
+  "recupera": 0.99
+ },
+ {
+  "version": "sin lo que algun testigo niega (25)",
+  "cuerdas": 25,
+  "quipus": 205,
+  "mejor": 0.786,
+  "quipu": "QU0222",
+  "umbral": 0.815,
+  "p": 0.199,
+  "recupera": 0.98
+ },
+ {
+  "version": "solo lo que otro testigo confirma (19)",
+  "cuerdas": 19,
+  "quipus": 243,
+  "mejor": 0.909,
+  "quipu": "QU0435",
+  "umbral": 0.913,
+  "p": 0.075,
+  "recupera": 0.94
+ },
+ {
+  "version": "solo la parte local, desde plumas (18)",
+  "cuerdas": 18,
+  "quipus": 252,
+  "mejor": 0.939,
+  "quipu": "QU0094",
+  "umbral": 0.958,
+  "p": 0.124,
+  "recupera": 0.74
+ },
+ {
+  "version": "solo la parte del Cuzco y guardias (8)",
+  "cuerdas": 8,
+  "quipus": 308,
+  "mejor": 0.977,
+  "quipu": "QU0030",
+  "umbral": 0.995,
+  "p": 0.861,
+  "recupera": 0.41
+ }
+]
