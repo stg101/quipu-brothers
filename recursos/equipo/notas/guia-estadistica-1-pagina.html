@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Escalera Conceptual de Estadística — Quipu Brothers (1 Página Autocontenida)</title>
+<style>
+  :root {
+    --bg: #f8f5ef;
+    --card: #ffffff;
+    --soft: #f2ede3;
+    --ink: #1d1a16;
+    --muted: #5b544b;
+    --border: #e2d9c9;
+    --gold: #a97310;
+    --gold-bg: #fdf4df;
+    --jade: #1a7a52;
+    --jade-bg: #e7f6ee;
+    --terra: #b8422a;
+    --terra-bg: #fcebe7;
+    --blue: #1e5b96;
+    --blue-bg: #e8f2fb;
+    --purple: #6844a4;
+    --purple-bg: #f2ebfc;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    line-height: 1.6;
+  }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 9px 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .toc { display: flex; gap: 5px; flex-wrap: wrap; }
+  .toc a {
+    text-decoration: none; color: var(--muted); font-size: 11.5px; font-weight: 700;
+    padding: 4px 8px; border-radius: 999px; background: var(--soft); border: 1px solid var(--border);
+  }
+  .toc a:hover { color: var(--ink); border-color: var(--gold); background: var(--gold-bg); }
+
+  .page { max-width: 1060px; margin: 20px auto 64px; padding: 0 18px; }
+
+  .hero {
+    background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+    padding: 26px 30px; margin-bottom: 18px;
+    box-shadow: 0 6px 20px rgba(29,26,22,0.05);
+  }
+  .kicker {
+    font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--gold); margin-bottom: 4px;
+  }
+  h1 { font-size: 27px; margin: 0 0 8px; letter-spacing: -0.02em; line-height: 1.2; }
+  h2 { font-size: 20px; margin: 0; letter-spacing: -0.015em; }
+  h3 { font-size: 15px; margin: 0 0 6px; }
+  p { margin: 0 0 10px; font-size: 14.5px; }
+
+  .step {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 24px 28px; margin-bottom: 18px;
+    box-shadow: 0 4px 16px rgba(29,26,22,0.04);
+    scroll-margin-top: 64px;
+  }
+  .step-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px;
+  }
+  .step-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 3px 10px; border-radius: 8px; background: var(--ink); color: #fff;
+    font-weight: 800; font-size: 12px; margin-right: 9px;
+  }
+  .prereq {
+    font-size: 11.5px; font-weight: 700; color: var(--blue);
+    background: var(--blue-bg); border: 1px solid #bad5f2;
+    padding: 3px 9px; border-radius: 999px;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 820px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+  .box {
+    background: var(--soft); border: 1px solid var(--border);
+    border-radius: 12px; padding: 15px 17px;
+  }
+  .box.jade { background: var(--jade-bg); border-color: #b7e2cc; }
+  .box.terra { background: var(--terra-bg); border-color: #f0c0b5; }
+  .box.gold { background: var(--gold-bg); border-color: #ecd298; }
+  .box.blue { background: var(--blue-bg); border-color: #bad5f2; }
+
+  .proof {
+    background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--blue);
+    border-radius: 0 10px 10px 0; padding: 11px 14px; margin: 10px 0; font-size: 13.5px;
+  }
+  .proof-title {
+    font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--blue); margin-bottom: 4px;
+  }
+  .formula {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px; background: var(--soft); border: 1px solid var(--border);
+    padding: 7px 11px; border-radius: 8px; margin: 7px 0; display: block;
+    color: #2c241b; overflow-x: auto;
+  }
+  .say {
+    border-left: 4px solid var(--jade); background: var(--jade-bg);
+    padding: 9px 13px; border-radius: 0 10px 10px 0; font-size: 13px; margin-top: 10px;
+  }
+  .say strong { color: var(--jade); }
+
+  .btn {
+    border: 1px solid var(--border); background: #fff; color: var(--ink);
+    padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .btn:hover { border-color: var(--gold); background: var(--gold-bg); }
+  .btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  .small { font-size: 12.5px; color: var(--muted); }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11.5px; background: #ece5d8; padding: 1px 5px; border-radius: 4px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; background: #fff; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+  th { background: var(--soft); text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--border); }
+  td { padding: 7px 10px; border-bottom: 1px solid #efe9df; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  svg { width: 100%; height: auto; display: block; }
+  input[type="range"] { width: 100%; accent-color: var(--terra); }
+  ul.tight { margin: 4px 0 8px; padding-left: 18px; font-size: 13.5px; }
+  ul.tight li { margin-bottom: 4px; }
+  .part-banner {
+    background: linear-gradient(135deg, #1d1a16 0%, #342c24 100%);
+    color: #f8f5ef; border-radius: 16px; padding: 20px 26px; margin: 28px 0 18px;
+    border: 1px solid #4a3f33;
+  }
+  .part-banner .kicker { color: #e8b85a; }
+  .part-banner h2 { color: #fff; font-size: 22px; margin-bottom: 4px; }
+  .part-banner p { color: #d5cbbd; margin: 0; font-size: 13.5px; }
+  .tag-ok { display:inline-block; background:var(--jade-bg); color:var(--jade); font-weight:800; font-size:11px; padding:2px 8px; border-radius:999px; }
+  .tag-no { display:inline-block; background:var(--terra-bg); color:var(--terra); font-weight:800; font-size:11px; padding:2px 8px; border-radius:999px; }
+  .tag-new { display:inline-block; background:var(--purple-bg); color:var(--purple); font-weight:800; font-size:11px; padding:2px 8px; border-radius:999px; }
+  .chain { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:10px 0; font-size:12.5px; }
+  .node { background:#fff; border:1px solid var(--border); padding:6px 10px; border-radius:9px; font-weight:700; }
+  .node.hi { border-color:var(--gold); background:var(--gold-bg); }
+  .node.ok { border-color:var(--jade); background:var(--jade-bg); }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <strong style="font-size:13px;">🪜 Guía Maestra Autocontenida · Quipu Brothers</strong>
+  <div class="toc">
+    <a href="#e0">0–3. p, α, FWER, z</a>
+    <a href="#e4">4–5. OR y Simpson</a>
+    <a href="#e6">6–7. Benford y Redes</a>
+    <a href="#parte2" style="background:var(--gold-bg); border-color:var(--gold); color:var(--ink);">▼ Parte II: Investigación</a>
+    <a href="#e8">8. Limpieza (H-001/2)</a>
+    <a href="#e9">9. Top 5 y Benford</a>
+    <a href="#e10">10. Contab. Interna</a>
+    <a href="#e11">11. Redes y 24 Pares</a>
+    <a href="#e12">12. Color y Sierra/Costa</a>
+    <a href="#e13">13. Auditoría Modelo</a>
+    <a href="#e14">14. Final + Jurado</a>
+  </div>
+</nav>
+
+<main class="page">
+
+  <header class="hero">
+    <div class="kicker">Documento único autocontenido · De cero hasta los resultados finales (Rondas 1–6)</div>
+    <h1>Toda nuestra matemática y toda nuestra investigación, construida escalón por escalón</h1>
+    <p style="margin:0; color:var(--muted);">
+      Solo necesitas leer <strong>esta única página de principio a fin</strong> (15 minutos) para entender el 100% del proyecto. En la <strong>Parte I (Escalones 0–7)</strong> deducimos desde cero cada concepto estadístico sin usar ningún símbolo antes de demostrarlo. En la <strong>Parte II (Escalones 8–14)</strong> aplicamos exactamente esos mismos escalones a las 6 rondas de investigación hasta llegar a nuestros descubrimientos finales y los espejismos descartados.
+    </p>
+  </header>
+
+  <!-- ESCALON 0 -->
+  <section class="step" id="e0">
+    <div class="step-head">
+      <div style="display:flex; align-items:center;"><span class="step-badge">Escalón 0</span><h2>La pregunta única del detective (sin ninguna jerga todavía)</h2></div>
+      <span class="prereq">Prerrequisito: sentido común</span>
+    </div>
+    <p>
+      Imagina que abres el quipu <code>QU0184</code> y ves algo llamativo: la cuerda <code>#2</code> (color marrón <code>MB</code>) vale <strong>23 500</strong>, y las 17 cuerdas secundarias marrones <code>MB</code> repartidas por el quipu suman <strong>23 204</strong> (98.7% exacto).
+    </p>
+    <p>
+      Cualquier científico se hace inmediatamente <strong>una sola pregunta</strong>: <em>"¿El quipucamayoc hizo esa suma a propósito, o con tantos números y colores en un quipu era fácil que dos cantidades cayeran cerca por pura suerte?"</em>
+    </p>
+    <div class="grid-2">
+      <div class="box blue">
+        <h3>1. El "abogado del diablo": Hipótesis Nula (<code>H₀</code>)</h3>
+        <p class="small" style="color:var(--ink); margin:0;">
+          Para responder, primero jugamos a ser escépticos y formulamos <strong><code>H₀</code></strong>: <em>"No hay ninguna regla contable aquí; los colores y números quedaron así por casualidad."</em> Si logramos demostrar que nuestro hallazgo sería <strong>casi imposible bajo <code>H₀</code></strong>, entonces el abogado del diablo pierde y el patrón es real.
+        </p>
+      </div>
+      <div class="box gold">
+        <h3>2. La regla de medición: Estadístico (<code>T</code>)</h3>
+        <p class="small" style="color:var(--ink); margin:0;">
+          Necesitamos traducir "qué tan fuerte es el patrón" a <strong>un solo número <code>T</code></strong> (por ejemplo: la cercanía entre la cabecera y la suma, o cuántas tripletas cumplen <code>a − 15 = c</code>). Llamamos <code>T_obs</code> al valor que medimos en el quipu real.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESCALON 1 -->
+  <section class="step" id="e1">
+    <div class="step-head">
+      <div style="display:flex; align-items:center;"><span class="step-badge">Escalón 1</span><h2>Barajar el quipu: de dónde salen <code>p-valor</code> y el umbral <code>α</code></h2></div>
+      <span class="prereq">Usa: Escalón 0 (H₀ y T)</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <p>
+          <strong>¿Cómo simulamos al "abogado del diablo" (<code>H₀</code>) sin inventar fórmulas de campana de Gauss?</strong>
+          Si <code>H₀</code> dice que el color marrón <code>MB</code> no tiene relación especial con la suma, entonces si <strong>barajamos las etiquetas de color</strong> entre las cuerdas del mismo quipu (conservando los mismos números y huecos), cualquier coincidencia que aparezca es <strong>100% azar</strong>.
+        </p>
+        <p>
+          Repetimos esa barajada <strong><code>B = 1 000</code> veces</strong> (cada barajada se llama una <strong>permutación</strong>) y medimos <code>T</code> en cada una. Luego calculamos qué fracción de las barajadas logró empatar o superar a nuestro quipu real <code>T_obs</code>. <strong>Ese número es el <code>p-valor</code>:</strong>
+        </p>
+        <div class="proof">
+          <div class="proof-title">Definición exacta y por qué lleva "+1"</div>
+          <code class="formula">p = (1 + # de barajadas donde T_azar ≥ T_obs) / (B + 1)</code>
+          Si el azar fuera cierto (<code>H₀</code>), tu quipu real es solo <em>una barajada más</em> entre las <code>B + 1</code> posibles (las 1 000 simuladas + la real). Por eso sumamos <code>1</code> arriba y abajo: así <code>p</code> nunca vale <code>0</code> imposible (con <code>B = 999</code>, si 0 barajadas te ganan, <code>p = 1/1000 = 0.001</code>).
+        </div>
+
+        <div class="proof" style="border-left-color:var(--terra);">
+          <div class="proof-title" style="color:var(--terra);">¿Y qué es el umbral <code>α</code> (alfa) y DE DÓNDE SALE?</div>
+          <p style="margin:0 0 6px; font-size:13.5px;">
+            El <code>p-valor</code> es un porcentaje continuo (ej. <code>0.001</code>, <code>0.03</code>, <code>0.81</code>). Para decidir <strong>Sí / No</strong> (<em>"¿acepto el patrón o lo descarto?"</em>), tenemos que trazar una línea de corte <strong>antes de ver el resultado</strong>. A esa línea de corte los estadísticos la bautizaron con la letra griega <strong><code>α</code></strong>:
+          </p>
+          <code class="formula">Regla de decisión:   si  p ≤ α  →  rechazo H₀ (acepto el patrón)</code>
+          <p style="margin:0; font-size:13px; color:var(--muted);">
+            <strong>¿De dónde sale <code>α = 0.05</code> (5%) o <code>α = 0.01</code> (1%)?</strong> No viene de ninguna ley física ni de los quipus: es una <strong>convención humana de cuánto riesgo de falsa alarma toleras</strong>. Fijar <code>α = 0.05</code> sobre el <code>p-valor</code> significa: <em>"Si no hubiera ningún patrón real (<code>H₀</code> cierta), mi regla solo dará una falsa alarma como máximo 1 de cada 20 veces (5%)."</em> Si quieres ser más exigente, fijas <code>α = 0.01</code> (1 de cada 100 veces).
+          </p>
+        </div>
+      </div>
+
+      <div class="box">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+          <strong style="font-size:13px;">Pruébalo tú mismo (1 000 barajadas)</strong>
+          <div style="display:flex; gap:4px; flex-wrap:wrap;">
+            <button class="btn active" id="pReal">QU0184 (Patrón genuino)</button>
+            <button class="btn" id="pFake">QU0048 (Falso positivo)</button>
+            <button class="btn" id="pRun">↻ Barajar de nuevo</button>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px; font-size:12px; flex-wrap:wrap;">
+          <span>Tu umbral de corte <code>α</code> (mueve la línea naranja):</span>
+          <button class="btn" data-alpha="0.01">α = 0.01 (1%)</button>
+          <button class="btn active" data-alpha="0.05">α = 0.05 (5%)</button>
+          <button class="btn" data-alpha="0.10">α = 0.10 (10%)</button>
+        </div>
+        <svg id="permSvg" viewBox="0 0 460 210"></svg>
+        <div class="small" id="permCaption" style="margin-top:6px;"></div>
+        <div class="proof" style="margin-top:10px; border-left-color:var(--gold); background:#fff;">
+          <div class="proof-title" style="color:var(--gold);">Guía rápida de este simulador (4 preguntas clave)</div>
+          <ul class="tight" style="font-size:12.5px; margin:0;">
+            <li><strong>1. ¿Qué significa "Patrón genuino" vs "Falso positivo"?</strong> <em>Ambos son quipus arqueológicos reales</em> de Open Quipu. En <strong><code>QU0184</code></strong> la suma de sus 17 subsidiarias marrones (<code>23 204 ≈ 23 500</code>) fue hecha a propósito por el quipucamayoc (el azar nunca la alcanza). En <strong><code>QU0048</code></strong> una coincidencia parecida (<code>3 533 ≈ 3 524</code>) resultó ser un <strong>falso positivo por pura casualidad</strong> porque tiene 43 cuerdas <code>AB</code> amontonadas en ese rango.</li>
+            <li><strong>2. ¿Cómo se leen los ejes (y por qué NO es una campana de Gauss)?</strong> El <strong>eje X</strong> es qué tan cerca quedó la suma de cada barajada al azar; la <strong>altura (eje Y)</strong> es cuántas de las 1 000 barajadas cayeron ahí. A diferencia de un <em>t-test</em> clásico (que asume una campana simétrica perfecta), aquí <strong>no asumimos ninguna curva</strong>: en <code>QU0184</code> barajamos de verdad sus 23 subsidiarias reales y dejamos que dibujen su propia forma irregular.</li>
+            <li><strong>3. ¿Por qué cambiar <code>α</code> NO cambia las barras?</strong> Porque <code>α</code> no toca los datos ni las barajadas: <strong>solo mueve la línea naranja de exigencia</strong> (dónde empieza el 1%, 5% o 10% más extremo del azar). Si la línea verde del quipu real queda a la derecha de la línea naranja, aceptas el patrón.</li>
+            <li><strong>4. ¿Por qué presionar "↻ Barajar de nuevo" SÍ mueve un poco las barras en <code>QU0184</code>?</strong> Porque hay <code>C(23, 17) = 100 947</code> formas posibles de repartir los colores en <code>QU0184</code>. Cada clic toma una muestra nueva de 1 000 barajadas al azar (por eso las barras oscilan levemente), pero <strong>la línea verde del quipu real (<code>98.7%</code>) nunca se mueve</strong> y el veredicto (<code>p = 0.001</code>) se mantiene. En nuestros scripts fijamos una semilla (<code>SEED</code>) para que las 1 000 barajadas sean siempre 100% reproducibles.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESCALON 2 -->
+  <section class="step" id="e2">
+    <div class="step-head">
+      <div style="display:flex; align-items:center;"><span class="step-badge">Escalón 2</span><h2>La trampa de repetir la regla en <code>M</code> quipus → <code>FWER</code> y <code>BH-FDR (q)</code></h2></div>
+      <span class="prereq">Usa: Escalón 1 (p-valor y umbral α)</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <p>
+          Acabas de ver que con umbral <code>α = 0.05</code>, en <strong>1 solo quipu</strong> donde no existe ningún patrón real (<code>H₀</code> cierta), tienes:
+        </p>
+        <ul class="tight">
+          <li>Probabilidad de <strong>equivocarte</strong> (falsa alarma): <code>α = 0.05</code> (5%).</li>
+          <li>Probabilidad de <strong>acertar</strong> (no dar falsa alarma): <code>1 − α = 0.95</code> (95%).</li>
+        </ul>
+        <p>
+          <strong>Ahora viene el problema:</strong> nosotros no analizamos 1 quipu — ¡buscamos patrones en <strong><code>M = 357</code> quipus</strong>! Aplica probabilidad elemental de multiplicación:
+        </p>
+        <div class="proof">
+          <div class="proof-title">Demostración paso a paso (self-provable)</div>
+          • Prob. de NO tener ninguna falsa alarma en 2 quipus independientes = <code>(1 − α) · (1 − α) = (1 − α)²</code><br/>
+          • Prob. de NO tener ninguna falsa alarma en <code>M</code> quipus = <code>(1 − α)^M</code><br/>
+          • Por tanto, prob. de tener <strong>AL MENOS UNA falsa alarma</strong> en los <code>M</code> quipus:
+          <code class="formula">Riesgo global = 1 − (1 − α)^M     [con α=0.05 y M=357 → 99.999999%]</code>
+          Y el número esperado de falsos positivos por puro azar es <code>M × α = 357 × 0.05 ≈ 18 quipus falsos</code>.
+        </div>
+
+        <p style="margin-top:8px;"><strong>De esa ecuación nacen exactamente las dos correcciones que ves en nuestros reportes:</strong></p>
+        <div class="grid-2" style="gap:10px;">
+          <div class="box gold" style="padding:11px 13px;">
+            <h3 style="color:var(--gold);">1. FWER (cero tolerancia)</h3>
+            <p class="small" style="color:var(--ink); margin:0;">
+              Queremos que el riesgo global de tener <em>aunque sea 1</em> falsa alarma sea <code>≤ 0.05</code>. ¿Cómo? Exigiendo un <code>p</code> mucho más chico en cada quipu: <strong>Bonferroni</strong> divide <code>α / M</code>; <strong>Holm</strong> hace lo mismo paso a paso; y en permutaciones (<strong>max-stat / min-p</strong>) comparamos tu quipu contra el <em>máximo ganador de los 357 quipus</em> en cada barajada. Si <code>FWER = 0.0127</code> (<code>QU0552</code>), incluso buscando en todo el corpus solo habría 1.27% de chance de una falsa alarma.
+            </p>
+          </div>
+          <div class="box blue" style="padding:11px 13px;">
+            <h3 style="color:var(--blue);">2. BH-FDR y <code>q-valor</code></h3>
+            <p class="small" style="color:var(--ink); margin:0;">
+              Cuando esperas encontrar <em>muchos</em> patrones reales (ej. 40 reglas o sitios), exigir "cero falsos" puede cegar el detector. <strong>Benjamini-Hochberg (BH-FDR)</strong> relaja el objetivo: permite que hasta el <code>5%</code> <em>de los hallazgos que aceptas</em> sean falsos. El <strong><code>q-valor</code></strong> es el equivalente del <code>p-valor</code> ya ajustado con este criterio (<code>q ≤ 0.05</code> = pasa).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="box">
+        <strong style="font-size:13px;">Comprueba la fórmula <code>1 − (1 − α)^M</code> en vivo</strong>
+        <div style="margin:10px 0 4px; display:flex; justify-content:space-between; font-size:12.5px;">
+          <span>Pruebas simultáneas (<code>M</code>):</span><strong id="mLbl" style="color:var(--terra);">M = 150</strong>
+        </div>
+        <input type="range" id="mSlider" min="1" max="357" value="150" />
+        <div style="margin:8px 0 4px; display:flex; justify-content:space-between; font-size:12.5px;">
+          <span>Umbral individual sin corregir (<code>α</code>):</span><strong id="aLbl" style="color:var(--blue);">α = 0.05</strong>
+        </div>
+        <input type="range" id="aSlider" min="1" max="10" value="5" />
+        <svg id="fwerSvg" viewBox="0 0 460 175" style="margin-top:8px;"></svg>
+        <div id="fwerOut" class="small" style="margin-top:6px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESCALON 3 -->
+  <section class="step" id="e3">
+    <div class="step-head">
+      <div style="display:flex; align-items:center;"><span class="step-badge">Escalón 3</span><h2>Medir "qué tan lejos del azar": <code>z-score</code> y Pruebas de Rangos</h2></div>
+      <span class="prereq">Usa: Escalón 1 (las B barajadas del azar)</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <h3>Parte A · ¿Qué es el <code>z-score</code>?</h3>
+        <p>
+          En el Escalón 1 generaste <code>1 000</code> valores de <code>T_azar</code> barajando el quipu. Esos 1 000 números tienen un promedio (<code>μ</code>) y una dispersión típica alrededor del promedio (la <strong>desviación estándar <code>σ</code></strong>).
+        </p>
+        <p>
+          El <strong><code>z-score</code></strong> simplemente traduce tu resultado a "cuántos pasos típicos del azar (<code>σ</code>) te alejaste del centro (<code>μ</code>)":
+        </p>
+        <code class="formula">z = (T_obs − μ_azar) / σ_azar</code>
+        <p class="small">
+          • <code>|z| ≤ 1</code>: completamente normal (a 1 paso del promedio del azar).<br/>
+          • <code>|z| ≈ 3</code>: ya es rarísimo (~0.3% de probabilidad).<br/>
+          • En nuestra gramática del color, <code>Color ↔ R/V</code> dio <strong><code>z = +23.64</code></strong> (¡23 pasos lejos del azar!).
+        </p>
+      </div>
+
+      <div>
+        <h3>Parte B · ¿Por qué usamos "Rangos" (<code>Mann-Whitney</code>, <code>Wilcoxon</code>, <code>Spearman</code>)?</h3>
+        <p>
+          Mira esta trampa con los promedios: si 9 cuerdas valen <code>10</code> y 1 cuerda vale <code>23 500</code>, el promedio es <code>2 359</code> (¡no representa a nadie!).
+        </p>
+        <p>
+          <strong>Solución elemental:</strong> reemplaza los números reales por su <strong>puesto en el ranking</strong> (<code>1.º, 2.º, 3.º…</code>). Así un valor gigante de <code>23 500</code> simplemente es el último puesto y no destruye el cálculo. De esa <em>única idea</em> salen todas nuestras pruebas "no paramétricas":
+        </p>
+        <table>
+          <thead><tr><th>Nombre</th><th>Qué hace con los rankings</th><th>Ejemplo en nuestro proyecto</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Mann-Whitney U</strong></td><td>Compara rankings de 2 grupos independientes.</td><td>Sierra vs Costa en <code>R/V</code> (<code>95% vs 21.8%</code>).</td></tr>
+            <tr><td><strong>Wilcoxon / Sign-test</strong></td><td>Compara pares dentro del <em>mismo</em> quipu (quién gana).</td><td>Padre <code>L1</code> vs hijo <code>L2</code> (4 538 menores vs 1 114).</td></tr>
+            <tr><td><strong>Spearman (<code>ρ</code>)</strong></td><td>Calcula correlación lineal (<code>r</code> de Pearson), pero sobre los <strong>rankings</strong>.</td><td>Compara orden de bloques sin importar la escala.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESCALON 4 -->
+  <section class="step" id="e4">
+    <div class="step-head">
+      <div style="display:flex; align-items:center;"><span class="step-badge">Escalón 4</span><h2>Cuando todo es Sí / No: Tablas 2×2, <code>Odds Ratio (OR)</code>, <code>Fisher</code> y <code>McNemar</code></h2></div>
+      <span class="prereq">Usa: solo fracciones + Escalón 1 (p-valor)</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <p>
+          Muchas preguntas sobre quipus son binarias (Sí/No): <em>"¿es color <code>W:KB</code>?"</em> vs <em>"¿está en el cierre del grupo?"</em>; o <em>"¿es de Incahuasi?"</em> vs <em>"¿tiene impuesto fijo?"</em>. Todo eso se resume en 4 casillas (<code>a, b, c, d</code>):
+        </p>
+        <div class="proof">
+          <div class="proof-title">Construcción del Odds Ratio (OR) en 2 pasos</div>
+          <strong>Paso 1 (¿Qué es un <em>Odd</em> / apuesta?):</strong> si en el cierre de grupo hay <code>a</code> cuerdas <code>W:KB</code> y <code>b</code> que NO son <code>W:KB</code>, la razón a favor es <code>a / b</code>.<br/>
+          <strong>Paso 2 (Dividir ambas razones):</strong> comparamos la razón del cierre (<code>a/b</code>) contra la razón del interior (<code>c/d</code>):
+          <code class="formula">OR = (a / b) / (c / d) = (a · d) / (b · c)</code>
+          • Si <code>OR = 1</code>: misma proporción en ambos lados (cero efecto).<br/>
+          • Si <code>OR = 2.54</code>: la razón a favor es <strong>2.54 veces mayor</strong> al cierre.<br/>
+          • Si <code>OR = 0.33</code>: es <strong>3 veces menor</strong> en bordes (evita los bordes, como el moteado <code>-</code>).
+        </div>
+        <p class="small">
+          • <strong>Test Exacto de Fisher:</strong> en vez de barajar 1 000 veces, calcula con combinatoria exacta <code>C(n,k)</code> el <code>p-valor</code> de esa tabla 2×2 (Incahuasi: <code>6/29</code> vs <code>0/558</code> → <code>p = 8.58×10⁻⁹</code>).<br/>
+          • <strong>Test de McNemar:</strong> cuando los dos Sí/No están en la <em>misma cuerda</em>, solo compara los casos donde cambian (<code>L=S→S=Z</code>: 1 419 vs <code>L=Z→S=S</code>: 88 → <code>16.13×</code>).
+        </p>
+      </div>
+
+      <div class="box">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:5px; flex-wrap:wrap; margin-bottom:8px;">
+          <strong style="font-size:13px;">Inspecciona nuestras tablas 2×2 reales</strong>
+          <div style="display:flex; gap:4px;">
+            <button class="btn active" id="tInc">Incahuasi</button>
+            <button class="btn" id="tColon">Cierre ':'</button>
+            <button class="btn" id="tDash">Moteado '-'</button>
+          </div>
+        </div>
+        <div id="table2x2Box"></div>
+        <svg id="orSvg" viewBox="0 0 460 155" style="margin-top:10px;"></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESCALON 5 -->
+  <section class="step" id="e5">
+    <div class="step-head">
+      <div style="display:flex; align-items:center;"><span class="step-badge">Escalón 5</span><h2>La Paradoja de Simpson: cómo dos <code>OR = 1</code> se vuelven un espejismo gigante</h2></div>
+      <span class="prereq">Usa: Escalón 4 (Tablas 2×2 y OR)</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <p>
+          Acabas de dominar las tablas 2×2. Ahora viene <strong>la trampa más peligrosa de toda la estadística</strong>: si mezclas dos poblaciones distintas en una sola tabla 2×2, puede aparecer una correlación gigante aunque en cada población por separado el efecto sea <strong>cero (<code>OR = 1</code>)</strong>!
+        </p>
+        <div class="proof" style="border-left-color:var(--terra);">
+          <div class="proof-title" style="color:var(--terra);">Demostración numérica verificable a mano</div>
+          Imagina dos tipos de nudo (<code>L</code> y <code>S</code>) donde <strong>NO existe ninguna relación</strong> entre ser Par/Impar y dirección <code>S/Z</code>:<br/>
+          • <strong>Solo nudos L:</strong> Pares <code>(80 S, 20 Z)</code> → 80% son S · Impares <code>(8 S, 2 Z)</code> → 80% son S → <strong><code>OR = 1.00</code></strong>.<br/>
+          • <strong>Solo nudos S:</strong> Pares <code>(2 S, 8 Z)</code> → 20% son S · Impares <code>(20 S, 80 Z)</code> → 20% son S → <strong><code>OR = 1.00</code></strong>.<br/>
+          <strong>Ahora súmalas sin separar por nudo:</strong><br/>
+          • <strong>Mezclado:</strong> Pares <code>(82 S, 28 Z)</code> = <strong>75% S</strong> vs Impares <code>(28 S, 82 Z)</code> = <strong>25% S</strong> → <strong><code>OR = 8.57</code> (¡un espejismo puro!)</strong>.
+        </div>
+        <p style="font-size:13.5px;">
+          La técnica que calcula el <code>OR</code> <em>manteniendo separados los estratos</em> (sin mezclarlos) se llama <strong>Cochran-Mantel-Haenszel (CMH)</strong>. Al aplicarla a <code>Par/Impar ↔ S/Z</code> (que mezclado daba <code>z = +55.8</code>!), el efecto cayó a <strong><code>OR = 1.032, p = 0.804</code></strong> (0 de 56 quipus). Exactamente igual con el efecto museo en clustering.
+        </p>
+      </div>
+
+      <div class="box terra">
+        <strong style="font-size:13px; color:var(--terra);">Lo que ocurrió realmente en Open Quipu (H-011)</strong>
+        <svg viewBox="0 0 460 225" style="margin-top:8px;">
+          <rect x="8" y="12" width="188" height="82" rx="10" fill="#fff" stroke="#b8422a" stroke-width="1.6"/>
+          <text x="102" y="33" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b8422a">SIN ESTRATIFICAR (Mezclado)</text>
+          <text x="102" y="57" text-anchor="middle" font-size="20" font-weight="900" fill="#1d1a16">z = +55.80</text>
+          <text x="102" y="78" text-anchor="middle" font-size="10.5" fill="#5b544b">Parece regla Hanan/Hurin en 27 quipus</text>
+
+          <rect x="8" y="114" width="188" height="94" rx="10" fill="#fdf4df" stroke="#a97310" stroke-width="1.4"/>
+          <text x="102" y="134" text-anchor="middle" font-size="11" font-weight="800" fill="#8a5c08">VARIABLE CONFUSORA</text>
+          <text x="102" y="153" text-anchor="middle" font-size="10.5" fill="#1d1a16">Tipo de nudo: L (2..9) vs S (≥10)</text>
+          <text x="102" y="172" text-anchor="middle" font-size="11" font-weight="800" fill="#b8422a">L se anuda 16.13× distinto a S</text>
+          <text x="102" y="191" text-anchor="middle" font-size="9.5" fill="#5b544b">Múltiplos de 10 (pares) NO llevan nudo L</text>
+
+          <line x1="202" y1="104" x2="246" y2="104" stroke="#1d1a16" stroke-width="2"/>
+          <polygon points="246,99 256,104 246,109" fill="#1d1a16"/>
+          <text x="228" y="92" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5b544b">Control</text>
+          <text x="228" y="121" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5b544b">CMH</text>
+
+          <rect x="262" y="22" width="190" height="78" rx="10" fill="#e7f6ee" stroke="#1a7a52" stroke-width="1.5"/>
+          <text x="357" y="43" text-anchor="middle" font-size="11" font-weight="800" fill="#1a7a52">ESTRATO 1 · Solo nudo L</text>
+          <text x="357" y="65" text-anchor="middle" font-size="16" font-weight="800" fill="#1d1a16">OR = 1.032 (≈ 1)</text>
+          <text x="357" y="84" text-anchor="middle" font-size="10.5" fill="#5b544b">p = 0.804 · 0/34 quipus</text>
+
+          <rect x="262" y="120" width="190" height="78" rx="10" fill="#e7f6ee" stroke="#1a7a52" stroke-width="1.5"/>
+          <text x="357" y="141" text-anchor="middle" font-size="11" font-weight="800" fill="#1a7a52">ESTRATO 2 · Solo nudo S</text>
+          <text x="357" y="163" text-anchor="middle" font-size="16" font-weight="800" fill="#1d1a16">OR = 1.055 (≈ 1)</text>
+          <text x="357" y="182" text-anchor="middle" font-size="10.5" fill="#5b544b">z = +0.71 · 0/22 quipus</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESCALON 6 -->
+  <section class="step" id="e6">
+    <div class="step-head">
+      <div style="display:flex; align-items:center;"><span class="step-badge">Escalón 6</span><h2>¿De dónde sale la Ley de Benford? (Demostración con <code>log₁₀</code>)</h2></div>
+      <span class="prereq">Usa: solo logaritmos en base 10 + Escalón 1</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <p>
+          ¿Por qué en censos reales, cosechas o facturas el primer dígito <code>1</code> sale el <strong>30.1%</strong> de las veces y el <code>9</code> solo el <strong>4.6%</strong>? <strong>No es magia — es pura aritmética de porcentajes:</strong>
+        </p>
+        <div class="proof">
+          <div class="proof-title">Demostración geométrica con log₁₀ (self-provable)</div>
+          Si una población o cosecha crece multiplicándose (ej. +10% cada año), pasar de <strong>100 a 200</strong> requiere <strong>duplicarse (+100%)</strong>, mientras pasar de <strong>800 a 900</strong> requiere solo <strong>+12.5%</strong>. ¡Un número pasa mucho más tiempo empezando por <code>1</code> que por <code>8</code> o <code>9</code>!<br/>
+          En la recta del logaritmo <code>log₁₀(x)</code>, entre <code>100</code> (<code>log₁₀=2.000</code>) y <code>1000</code> (<code>log₁₀=3.000</code>), cada dígito <code>d</code> ocupa exactamente el intervalo <code>[log₁₀(d), log₁₀(d+1)]</code>:
+          <code class="formula">P(d) = log₁₀(d+1) − log₁₀(d) = log₁₀(1 + 1/d)</code>
+          Comprueba: <code>log₁₀(2) − log₁₀(1) = 0.301 − 0 = 30.1%</code>; <code>log₁₀(10) − log₁₀(9) = 1.000 − 0.954 = 4.6%</code>.
+        </div>
+        <p style="font-size:13.5px;">
+          <strong>Cómo medimos si un quipu obedece o rompe Benford:</strong> calculamos <strong><code>MAD</code></strong> (Desviación Media Absoluta), que es simplemente el promedio de la diferencia <code>|Observado(d) − Benford(d)|</code> en los 9 dígitos, y sacamos su <code>p-valor</code> simulando conteos de Benford (Escalón 1).
+        </p>
+        <div class="say">
+          <strong>Aplicación en Quipu Brothers (H-011):</strong> los conteos orgánicos locales (<code>QU0242</code>, <code>QU0131</code>, 71.4% de museos de Lima e Ica fuera de planificación) siguen Benford; los presupuestos planificados con cuotas fijas (<code>QU1001</code> de Huánuco: <code>40, 400, 500</code>) <strong>rompen Benford</strong> (<code>p = 0.0005</code>).
+        </div>
+      </div>
+
+      <div class="box">
+        <strong style="font-size:13px;">Regla logarítmica: mira el tamaño físico de cada dígito</strong>
+        <svg id="logRulerSvg" viewBox="0 0 460 56" style="margin:6px 0 12px;"></svg>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:5px; flex-wrap:wrap; margin-bottom:6px;">
+          <strong style="font-size:13px;">Comparar contra quipus reales:</strong>
+          <div style="display:flex; gap:4px;">
+            <button class="btn active" id="bHu">QU1001 (Huánuco)</button>
+            <button class="btn" id="b242">QU0242 (Orgánico)</button>
+          </div>
+        </div>
+        <svg id="benfSvg" viewBox="0 0 460 165"></svg>
+        <div class="small" id="benfCap" style="margin-top:5px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESCALON 7 -->
+  <section class="step" id="e7">
+    <div class="step-head">
+      <div style="display:flex; align-items:center;"><span class="step-badge">Escalón 7</span><h2>De 1 número a 17 rasgos a la vez: Distancias, <code>Silhouette</code>, <code>PERMANOVA</code>, <code>Coherencia</code> y Redes</h2></div>
+      <span class="prereq">Usa: Escalón 1 (barajar) + teorema de Pitágoras</span>
+    </div>
+    <p>
+      Si sabes calcular la distancia entre dos puntos <code>(x₁, y₁)</code> y <code>(x₂, y₂)</code> con Pitágoras, ya entiendes todos nuestros análisis multivariados: simplemente representamos cada quipu como un vector de <strong>17 números</strong> (tamaño, grupos, colores, mediana, <code>L2/L1</code>, etc.) y medimos distancias entre quipus:
+    </p>
+    <div class="grid-2">
+      <div class="box">
+        <h3>1. Clustering <code>Ward</code> + <code>Silhouette</code> + <code>ARI</code> (H-009)</h3>
+        <p class="small" style="color:var(--ink);">
+          <strong>Ward</strong> junta los quipus más cercanos en <code>K</code> grupos. ¿Cómo sabemos si esos grupos son "familias reales" o un corte artificial en una nube mezclada? Con <strong><code>Silhouette</code></strong>: para cada quipu comparas su distancia media a su propio grupo (<code>a</code>) vs al grupo vecino más cercano (<code>b</code>):
+        </p>
+        <code class="formula">Silhouette = (b − a) / max(a, b)   ∈ [−1, +1]</code>
+        <p class="small" style="margin:0;">Si <code>b ≫ a</code> (bolitas separadas), vale <code>≈ +1</code>. En nuestros quipus dio <strong><code>0.089</code></strong> (casi 0 → nube continua, sin clases discretas). <strong><code>ARI</code></strong> mide de 0 (azar) a 1 (calco) cuánto coincide esa agrupación con los sitios geográficos (dio <code>0.035</code> = azar).</p>
+      </div>
+
+      <div class="box">
+        <h3>2. <code>PERMANOVA</code> intra-museo (Geografía sin sesgo · H-009)</h3>
+        <p class="small" style="color:var(--ink);">
+          Mide la razón <code>pseudo-F = (variación entre sitios) / (variación dentro del mismo sitio)</code> usando las distancias de 17 rasgos. Para sacar su <code>p-valor</code> sin caer en el confusor del Escalón 5 (efecto museo), aplicamos el Escalón 1 <strong>barajando las etiquetas de sitio SOLO entre quipus del MISMO museo</strong>. Sobrevive con <code>p_Holm = 0.0155</code> → hay señal geográfica real.
+        </p>
+      </div>
+
+      <div class="box jade">
+        <h3>3. Coherencia de plantillas repetidas (<code>1 − V/E₀</code> · H-009/H-012)</h3>
+        <p class="small" style="color:var(--ink);">
+          Si un quipu tiene varios grupos de <code>m</code> cuerdas, dividimos cada grupo por su total para pasarlo a porcentajes (así grupos grandes y chicos son comparables). Medimos la varianza real entre columnas (<code>V</code>) y la comparamos contra la varianza que habría si barajaras las columnas dentro de cada grupo (<code>E₀</code>):
+        </p>
+        <code class="formula">Coherencia = 1 − (V / E₀)   [si V = 0 (calco exacto) → Coherencia = 1.00]</code>
+        <p class="small" style="margin:0;">Por eso <strong>42/119 quipus</strong> (ej. <code>QU0499 = 0.99997</code>, <code>QU0131 = 0.99792</code>, <code>QU0027</code> con escalamiento <code>12:4:2:1</code>) superan <code>FWER = 0.0062</code>.</p>
+      </div>
+
+      <div class="box blue">
+        <h3>4. <code>lag-1</code> y Control Nulo Inter-Sitio de Redes (H-009/H-012)</h3>
+        <ul class="tight" style="font-size:12.5px; margin:0;">
+          <li><strong>Autocorrelación <code>lag-1</code>:</strong> correlación entre la suma de cada grupo <code>Gᵢ</code> y el grupo inmediatamente siguiente <code>Gᵢ₊₁</code>. Si es alta (<code>r &gt; 0.3, p ≤ 0.05</code> en 37 quipus), el orden de los grupos es secuencial, no aleatorio.</li>
+          <li><strong>Redes Puruchuco e Incahuasi:</strong> aplicamos el Escalón 1 entre pares de quipus: corrimos el detector en <strong>4 250 pares de sitios distintos</strong> (donde sabemos que <code>H₀</code> es cierta). Puruchuco sacó <code>45.85</code> (vs máx nulo <code>8.76</code>) y la nueva cadena de Incahuasi <code>QU0502→QU0487</code> sacó <code>131.21</code> (vs máx nulo <code>57.84</code>, <code>p = 0.001</code>).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTE II: LA INVESTIGACION PASO A PASO -->
+  <div class="part-banner" id="parte2">
+    <div class="kicker">Parte II · Historia completa de Rondas 1 a 6 (H-001 hasta H-012)</div>
+    <h2>Ahora aplicamos los Escalones 0–7 al corpus Open Quipu, ronda por ronda</h2>
+    <p>Cada paso de abajo explica <strong>qué pregunta teníamos</strong>, <strong>qué herramienta de la Parte I aplicamos</strong>, <strong>qué falló y por qué lo descartamos</strong>, y <strong>qué hallazgo quedó demostrado</strong>.</p>
+  </div>
+
+  <!-- ESCALON 8: LIMPIEZA FORENSE Y TAXONOMIA (RONDAS 1-2) -->
+  <section class="step" id="e8">
+    <div class="step-head">
+      <div style="display:flex; align-items:center;"><span class="step-badge">Escalón 8</span><h2>Rondas 1–2: El punto de partida, los 9 artefactos y la taxonomía (<code>H-001</code> y <code>H-002</code>)</h2></div>
+      <span class="prereq">Usa: Escalón 1 (1 999 barajadas) + Escalón 3 (z-score)</span>
+    </div>
+    <p>
+      <strong>El punto de partida:</strong> teníamos el modelo etnohistórico de <strong>Huánuco (<code>QU1001</code>)</strong> —26 cuerdas que representan un presupuesto estatal sobre 4 guarangas (4 000 unidades), casi todo en cuotas redondas múltiplos de 10 (<code>m10 = 96.2%</code>), con pares simétricos (<code>400/400</code>, <code>500/500</code>) y apertura/cierre en <code>W</code> y <code>W:KB</code>— frente a <strong>600 quipus arqueológicos</strong> en Open Quipu (<code>587</code> fichas con cuerdas principales <code>L1</code>).
+    </p>
+    <div class="grid-2">
+      <div class="box terra">
+        <h3>El primer gran golpe forense: ¿por qué descartamos 9 clones aparentes?</h3>
+        <p class="small" style="color:var(--ink);">
+          Al buscar en la edición <em>Medium</em> quipus con "100% múltiplos de 10" como Huánuco, aparecieron <strong>9 candidatos perfectos</strong>. En vez de celebrarlos, abrimos la edición <strong>Large</strong> (que guarda el estado físico de cada cuerda, cada nudo y las notas del arqueólogo) y descubrimos que los 9 eran <strong>espejismos de conservación o digitación</strong>:
+        </p>
+        <ul class="tight" style="font-size:12.5px;">
+          <li><strong>5 quipus rotos abajo</strong> (<code>62%–90%</code> de cuerdas con <code>TERMINATION='B'</code>): al romperse la punta inferior se perdieron las unidades y solo quedaron las decenas arriba (<code>QU0568, QU0420, QU0377, QU0136, QU0386</code>).</li>
+          <li><strong>3 quipus desplazados ×10 en <code>NOTES</code></strong> (<code>QU0376, QU0112, QU0113</code>).</li>
+          <li><strong>1 quipu con nudos recodificados</strong> (<code>QU0434</code> concentra el 100% de los 128 nudos <code>TF</code> de toda la base).</li>
+        </ul>
+      </div>
+      <div class="box jade">
+        <h3>Lo que quedó limpio y probado (<code>H-001</code> y <code>H-002</code>)</h3>
+        <ul class="tight" style="font-size:12.5px;">
+          <li><strong>Embudo de integridad:</strong> exigiendo <code>≥ 12</code> cuerdas <code>L1</code>, <code>≤ 25%</code> rotas, <code>NULL ≠ 0</code> y sin los 9 artefactos, quedaron <strong>356–357 quipus íntegros limpios</strong>.</li>
+          <li><strong>Taxonomía estructural (<code>H-002</code>):</strong> de las 587 fichas separamos fragmentarios (217), seriados cromáticos repetitivos (84), tallies planos (43), sumación (33) y planos (2), aislando <strong>208 protocolos multibloque</strong> (el género de <code>QU1001</code>), de los cuales <strong>150–153 están íntegros en Large</strong> (universo <code>U2</code>).</li>
+          <li><strong>Primera ley verificada (<code>H-001</code>, Escalón 1 + 3):</strong> barajando grupos intactos 1 999 veces demostramos que los quipus ordenan sus magnitudes jerárquicamente por bloque (<strong><code>z = +7.54, p = 0.0005</code></strong>). En cambio <strong>descartamos</strong> que la secuencia de 6 bloques <code>H6</code> o el número <code>6</code> sean exclusivos de Huánuco.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESCALON 9: TOP 5 Y BENFORD (RONDA 3 + 6C.1) -->
+  <section class="step" id="e9">
+    <div class="step-head">
+      <div style="display:flex; align-items:center;"><span class="step-badge">Escalón 9</span><h2>Ronda 3 (+ 6C): Por qué casi nadie es igual a Huánuco — y nuestro Top 5 (<code>H-003</code>, <code>H-004</code>, <code>H-011</code>)</h2></div>
+      <span class="prereq">Usa: Escalón 1 (10 000 perms) + Escalón 2 (FWER) + Escalón 6 (Benford)</span>
+    </div>
+    <p>
+      Ya con el universo limpio <code>U2</code> (150–153 protocolos), buscamos cuáles son los <strong>5 quipus arqueológicos que mejor representan el género de planificación de Huánuco</strong>. Primero eliminamos métricas engañosas: dividir un quipu 50/50 ocurre en <strong>83.3%</strong> al azar, la similitud coseno plana tiene media nula <code>0.921</code>, el ajuste <code>×3 ≈ 28 000</code> en <code>QU0552</code> sale <code>14.2%</code> al azar y <code>QU0442</code> resultó ser un inventario plano de 38 cuerdas iguales de 60.
+    </p>
+    <div class="proof">
+      <div class="proof-title">El porqué profundo (Escalón 6 — Ley de Benford + §4.4 de Alejo Rojas)</div>
+      Cuando aplicamos la <strong>Ley de Benford</strong> y dígitos terminales a 282 quipus limpios (<code>H-011</code>), todo hizo clic: <strong><code>QU1001</code> (Huánuco) está en el percentil 99.6</strong> de planificación estatal (cuotas redondas <code>m10 = 96.2%</code>, rompe Benford con <code>p = 0.0005</code>). En cambio, el <strong>69.9%</strong> del corpus —y el <strong>71.4% de los quipus de museos de Lima e Ica</strong>— son <strong>registros locales de ejecución orgánica</strong> (conteos reales donde el 41% pasa Benford). Eso demuestra matemáticamente la tesis de Alejo Rojas en <code>presentacion-resumen.md §4.4</code>: en museos costeños casi nunca aparece un presupuesto imperial puro, sino sus hojas locales de ejecución.
+    </div>
+    <p style="margin-top:8px;">Con <strong>10 000 permutaciones estratificadas por tamaño (Escalón 1 + 2)</strong> y un barrido de <strong>18 configuraciones de sensibilidad</strong>, los 5 candidatos que sobreviven en el género de planificación son:</p>
+    <table>
+      <thead><tr><th>#</th><th>Quipu</th><th>Estabilidad</th><th>Evidencia concreta verificada</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1</strong></td><td><code>QU0552</code> (PE037)</td><td>Líder <strong>FWER = 0.0127</strong></td><td>100% densidad de tercios + múltiplos de 20 (<code>p = 7.1×10⁻⁹</code>); bloque <code>G4 = 4×40/160</code> (25% exacto, FWER 0.019); cierra en <code>#26 = 500 W:KB</code> igual que <code>QU1001</code>; cambia dirección <code>S→Z</code> en el gran espacio.</td></tr>
+        <tr><td><strong>2</strong></td><td><code>QU0184</code> (AS172)</td><td><strong>18 / 18</strong> sensibilidad</td><td><code>m10 = 96.2%</code> (idéntico a <code>QU1001</code>, #12/282 en planificación) y <strong>desciframiento interno probado (Escalón 1)</strong>: su cabecera <code>#2 MB = 23 500</code> suma sus 17 subsidiarias <code>MB = 23 204</code> (98.7%, <code>p = 0.0010</code>).</td></tr>
+        <tr><td><strong>3</strong></td><td><code>QU0242</code> (UR013)</td><td><strong>18 / 18</strong> · Sierra</td><td>Representante de Sierra (Leymebamba, atado físicamente en el paquete <code>LC1-257</code>). Conteo orgánico (Benford <code>p = 0.928</code>) con arquitectura multibloque y jerarquía <code>L2/L3</code>.</td></tr>
+        <tr><td><strong>4</strong></td><td><code>QU0051</code> (AS041)</td><td><strong>10 / 18</strong> sensibilidad</td><td>Planificación fuerte (#14/282, <code>m10 = 88.9%</code>), estructura multibloque íntegra y jerarquía de magnitudes.</td></tr>
+        <tr><td><strong>5</strong></td><td><code>QU0032</code> (AS031)</td><td>Triple cerradura</td><td>Uno de solo <strong>4/153</strong> protocolos de todo <code>Large</code> con triple cerradura constructiva alineada (espaciado + <code>R/V</code> + <code>S/Z</code>).</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ESCALON 10: CONTABILIDAD INTERNA Y FALSOS POSITIVOS (RONDAS 4-5) -->
+  <section class="step" id="e10">
+    <div class="step-head">
+      <div style="display:flex; align-items:center;"><span class="step-badge">Escalón 10</span><h2>Rondas 4–5: Contabilidad interna verificada vs. falsos positivos de quipus gigantes (<code>H-005</code> y <code>H-008</code>)</h2></div>
+      <span class="prereq">Usa: Escalón 1 (1 000 perms) + Escalón 2 (FWER66)</span>
+    </div>
+    <p>
+      El éxito de descifrar <code>QU0184</code> nos llevó a preguntarnos: <strong>¿qué otros mecanismos de suma o partida doble existen DENTRO de un mismo quipu, y cuáles son espejismos?</strong>
+    </p>
+    <div class="grid-2">
+      <div class="box jade">
+        <h3>5 mecanismos internos verificados (<code>p ≤ 0.002</code>)</h3>
+        <ul class="tight" style="font-size:12.5px; margin-bottom:0;">
+          <li><strong>1. Balance tabular <code>Debe = Haber</code> (<code>QU0131</code> / <code>AS120</code>, Ica):</strong> único balance estricto del corpus limpio (1/31 sin <code>NULL</code>, 1/59 incluso contando <code>no_knots=0</code>). Un gap físico de <code>4.5 cm</code> separa <code>G1 = 146 087</code> de <code>G2+G3+G4 = 146 088</code> (<code>Δ = −1</code>), con <strong>7/8 columnas exactas</strong> emparejadas por color (<code>p = 0.001</code>).</li>
+          <li><strong>2. Cabecera remota de subsidiarias por color (<code>QU0184</code>):</strong> único caso remoto verificado (<code>23 500</code> vs <code>23 204</code>, <code>p = 0.001</code>).</li>
+          <li><strong>3. Auto-suma directa padre = propios hijos (<code>QU0270</code>, Pueblo Libre):</strong> <code>#21 AB:W = 158 == Σ 6</code> hijos propios <code>AB:W</code> (<code>0.00%</code>, <code>p = 0.002</code>; atadura física especial documentada por Urton).</li>
+          <li><strong>4. Resumen por anclaje puro <code>V → R</code> (<code>QU0244</code>, Leymebamba):</strong> único caso puro (<code>#57(R)=2 018==G6(4V)</code>, <code>#60(R)=220==G8(2V)</code>, <code>#58+#59=2 763≈G7=2 761</code>, <code>p = 0.001</code>).</li>
+          <li><strong>5. Cuerdas-resumen aisladas (<code>len(G)=1</code>):</strong> <code>QU0239</code> (5/5 aisladas a <code>±1</code>, <code>p = 0.002</code>), más <code>QU0343</code>, <code>QU0389</code>, <code>QU0007</code> y <code>QU0006</code> (todas <code>p ≤ 0.005</code>).</li>
+        </ul>
+      </div>
+      <div class="box terra">
+        <h3>Lo que el control nulo (Escalón 1 + 2) descartó honestamente</h3>
+        <ul class="tight" style="font-size:12.5px; margin-bottom:0;">
+          <li><strong>Vínculos entre quipus en Leymebamba (<code>LC1-257</code>, <code>H-005</code>):</strong> aunque <code>QU0242/241/244</code> estaban atados juntos, al compararlos contra 1 000 lotes externos nulos (<strong>FWER66, Escalón 2</strong>) <em>no</em> superan el azar en sumas inter-quipu. La contabilidad demostrada de <code>QU0244</code> es interna.</li>
+          <li><strong><code>QU0048</code> como suma de subsidiarias:</strong> parecía coincidir a <code>0.25%</code> (<code>3 524 ≈ 3 533</code>), pero al barajar colores (Escalón 1) tiene 43 cuerdas <code>AB</code> saturando el rango → el azar acierta el <strong>80.9% de las veces</strong> (<code>p = 0.809</code>).</li>
+          <li><strong><code>QU0230</code> (406 cuerdas) y <code>QU0079</code> (1 650 cuerdas):</strong> en quipus gigantes hay tantos números que siempre aparecen coincidencias casuales (<code>p = 0.076</code> y <code>p = 0.312</code>).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESCALON 11: INCAHUASI, PURUCHUCO, 24 PARES Y 42 PLANTILLAS (RONDAS 5-6) -->
+  <section class="step" id="e11">
+    <div class="step-head">
+      <div style="display:flex; align-items:center;"><span class="step-badge">Escalón 11</span><h2>Rondas 5–6: Impuestos de Incahuasi, Redes Multi-Quipu, 24 Pares y 42 Plantillas (<code>H-006</code>, <code>H-009</code>, <code>H-012</code>)</h2></div>
+      <span class="prereq">Usa: Escalón 4 (Fisher) + Escalón 7 (Nulo inter-sitio y Coherencia 1−V/E₀)</span>
+    </div>
+    <p>
+      Al ampliar la búsqueda más allá del molde de Huánuco, emergió toda la <strong>maquinaria operativa de la contabilidad local inca</strong>:
+    </p>
+    <div class="grid-2">
+      <div class="box gold">
+        <h3>1. Impuestos de monto fijo en Incahuasi (Cañete)</h3>
+        <p class="small" style="color:var(--ink);">
+          Las tripletas de resta con sustraendo constante (<code>a − d = c</code>, <code>d ≥ 5</code>) aparecen en <strong>6 de 29 quipus de Incahuasi (20.7%)</strong> y en <strong>0 de 558 (0.0%)</strong> en el resto del corpus → <strong>Test Exacto de Fisher (Escalón 4): <code>p = 8.58×10⁻⁹</code></strong>. En permutaciones (<code>p = 0.002</code>): <code>QU0488 (−15)</code>, <code>QU0489 (−10)</code>, <code>QU0499 (−47)</code>, <code>QU0476/77 (−15/−10)</code>.
+        </p>
+        <h3 style="margin-top:10px;">2. Redes jerárquicas (4 250 controles nulos inter-sitio · Escalón 7)</h3>
+        <div class="chain">
+          <span class="node">Puruchuco (Control +)</span> →
+          <span class="node ok">QU0287 → QU0288/292 → QU0290/291 (14/14 cols · 5.2× máx nulo)</span>
+        </div>
+        <div class="chain">
+          <span class="node hi">Incahuasi Cadena 1</span> →
+          <span class="node">QU0492 (Maní) → QU0496/98 (−17) + QU0495/97 (−30)</span>
+        </div>
+        <div class="chain">
+          <span class="node hi">Incahuasi Cadena 2 <span class="tag-new">NUEVA</span></span> →
+          <span class="node ok">QU0502 (37 grps m=9) → QU0487 (18/33) + QU0499 (−47, 15/33) · p=0.001</span>
+        </div>
+        <p class="small" style="margin:4px 0 0;">En Pachacamac, Ica, Nazca y Armatambo ninguna red aditiva multi-nivel superó el control nulo (reportado con honestidad).</p>
+      </div>
+
+      <div class="box blue">
+        <h3>3. Red de 24 Pares Físicos Duplicados ("Checks &amp; Balances")</h3>
+        <p class="small" style="color:var(--ink);">
+          Tras detectar y excluir un <strong>duplicado de catálogo inédito en OKR</strong> (<code>QU0118↔QU0458</code>, mismo objeto registrado invertido), certificamos <strong>24 pares físicos distintos</strong> (<code>13.86×</code> más frecuentes dentro del mismo sitio, <code>p = 0.0008</code>): incluye reuniones transcontinentales como <strong>Lima ↔ Gotemburgo</strong> (<code>QU0048↔QU0346</code>, 32 exactos ≥100) y <strong>París ↔ Lima</strong> (<code>QU0094↔QU0571</code>, 34 exactos + deltas de auditoría <code>±10</code>), más 3 pares nuevos en Ronda 6 (<code>QU0423↔QU0424</code> atados físicamente en Pachacamac, <code>QU0161↔QU0191</code>, <code>QU0209↔QU0410</code>).
+        </p>
+        <p class="small" style="color:var(--ink);">
+          <strong>Descubrimiento clave (Ronda 6B):</strong> las copias reproducen <strong>números</strong> y mantienen <code>R/V</code> y <code>S/Z</code>, pero <strong>casi no preservan colores (0%–31%)</strong> — confirmando empíricamente <code>presentacion-resumen.md §4.1</code>.
+        </p>
+        <h3 style="margin-top:8px;">4. Las 42 Plantillas Repetidas (Coherencia <code>1−V/E₀</code> · Escalón 7)</h3>
+        <p class="small" style="color:var(--ink); margin:0;">
+          <strong>42/119</strong> fichas superan <code>FWER = 0.0062</code>: 5 son sumas/restas intra-grupo, 1 es matriz tabular (<code>QU0131</code>), 5 cuotas fijas (<code>QU0571</code>, <code>QU0161</code>), 5 <strong>escalamientos proporcionales puros</strong> (liderados por <strong><code>QU0027</code></strong> con <strong><code>CV = 0.00</code> y factores exactos <code>12:4:2:1</code></strong>) y 26 perfiles posicionales jerárquicos (incluyendo <code>QU0292</code>, <code>QU0492</code> y <code>QU0502</code>).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESCALON 12: GRAMATICA DEL COLOR Y SIERRA VS COSTA -->
+  <section class="step" id="e12">
+    <div class="step-head">
+      <div style="display:flex; align-items:center;"><span class="step-badge">Escalón 12</span><h2>Rondas 5–6: La Gramática Pan-Imperial del Color y la brecha Sierra vs. Costa (<code>H-007</code>, <code>H-010</code>, <code>H-011</code>)</h2></div>
+      <span class="prereq">Usa: Escalón 3 (z, Mann-Whitney) + Escalón 4 (OR, McNemar) + Escalón 5 (Simpson)</span>
+    </div>
+    <p>
+      Si los pares duplicados casi no coinciden en paleta cromática (Escalón 11), ¿entonces el color no tenía reglas? <strong>Sí tenía — pero a nivel de sintaxis estructural (puntuación), no de diccionario fijo de colores!</strong> Sobre <strong>356 quipus íntegros (39 650 cuerdas)</strong> separamos qué reglas funcionaban en <em>todo el imperio</em> y cuáles solo en la Costa:
+    </p>
+    <div class="grid-3">
+      <div class="box jade">
+        <h3>Reglas PAN-IMPERIALES (Costa + Sierra)</h3>
+        <ul class="tight" style="font-size:12.5px; margin:0;">
+          <li><strong>Cuerdas <code>no_knots</code> intactas (Escalón 1):</strong> separadores de borde (43.8% vs 36.3%, <code>p = 0.002</code>) → prueba física de que <code>NULL ≠ 0</code>.</li>
+          <li><strong><code>:</code> Barber-pole (<code>W:KB</code>, Escalón 4):</strong> cierra grupos en Costa (<code>OR=1.99</code>) y Sierra (<code>OR=2.40</code>, sin <code>W</code>: <code>4.24×</code>; <code>p_het=0.305</code>). Valida <code>#26 W:KB</code> de Huánuco y <code>QU0552</code>.</li>
+          <li><strong>Marrón oscuro <code>KB</code> en L2/L3+:</strong> domina subsidiarias en Costa (<code>6.99×</code>) y Sierra (<code>1.97×</code>) mientras <code>W</code> cae a la mitad.</li>
+          <li><strong><code>Color ↔ R/V</code> (Escalón 3):</strong> acoplamiento masivo en los 4 sitios grandes (Costa <code>z=+18.7</code>, Sierra <code>z=+13.8</code>, <code>p=0.0005</code>).</li>
+        </ul>
+      </div>
+      <div class="box gold">
+        <h3>Reglas COSTEÑAS y brecha Sierra vs. Costa</h3>
+        <ul class="tight" style="font-size:12.5px; margin:0;">
+          <li><strong><code>W</code> en apertura y <code>-</code> interior:</strong> muy fuertes en Costa (<code>W OR=3.64</code>, <code>- OR=0.33</code>), pero <strong>no replican en Leymebamba</strong> (<code>W OR=1.24, p=0.36</code>). Igual con <code>Color ↔ S/Z</code> (Costa <code>z=+13.4</code> vs Sierra <code>−0.26</code>).</li>
+          <li><strong>Brecha Sierra vs. Costa (Mann-Whitney, Escalón 3, fijando catalogador <code>UR</code>):</strong> la bipartición <code>R/V</code> intra-quipu ocurre en <strong>95.0% (19/20)</strong> de Sierra vs solo <strong>21.8% (26/119)</strong> en Costa (<code>q = 5.8×10⁻¹⁰</code>), y Sierra tiene <strong>3.3× más subsidiarias <code>L2/L1</code></strong> (<code>q = 0.0066</code>).</li>
+        </ul>
+      </div>
+      <div class="box terra">
+        <h3>Nudos <code>L</code> vs <code>S</code> y el mayor espejismo desenmascarado</h3>
+        <ul class="tight" style="font-size:12.5px; margin:0;">
+          <li><strong>Asimetría mecánica (McNemar, Escalón 4):</strong> dentro de una misma cuerda, <code>L=S → S=Z</code> (1 419) supera <strong>16.13×</strong> (<strong>47.59×</strong> en Costa) a <code>L=Z → S=S</code> (88, <code>p=9.1×10⁻³¹⁰</code>), mientras <code>E(1)</code> vs <code>S</code> es neutro (<code>OR=0.92</code>).</li>
+          <li><strong>Falsación de <code>Par/Impar ↔ S/Z</code> (Simpson/CMH, Escalón 5):</strong> el test crudo de <code>z=+55.8</code> se evapora al 100% al controlar por tipo de nudo (<code>OR=1.032, p=0.804</code>).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESCALON 13: AUDITORIA COMPLETA DEL MODELO (QUE SI Y QUE NO) -->
+  <section class="step" id="e13">
+    <div class="step-head">
+      <div style="display:flex; align-items:center;"><span class="step-badge">Escalón 13</span><h2>Ronda 6: Auditoría honesta de <code>presentacion-resumen.md</code> — Qué SÍ se sostiene y Qué NO (<code>H-009</code> y <code>H-010</code>)</h2></div>
+      <span class="prereq">Usa: Escalón 2 (FWER + máscara fija) + Escalón 7 (PERMANOVA, Silhouette, lag-1)</span>
+    </div>
+    <p>
+      Tras incorporar el resumen oficial de la presentación de Alejo Rojas, pusimos a prueba <strong>cada una de sus hipótesis y de la literatura clásica</strong>. Este balance transparente es nuestro mayor escudo ante el jurado:
+    </p>
+    <table>
+      <thead><tr><th>Hipótesis evaluada</th><th>Herramienta (Parte I)</th><th>Resultado medido</th><th>Veredicto</th></tr></thead>
+      <tbody>
+        <tr><td>Museos de Lima/Ica son ejecución local (§4.4)</td><td>Escalón 6 (Benford + m10)</td><td>71.4% fuera de planificación; <code>QU1001</code> percentil 99.6</td><td><span class="tag-ok">CONFIRMADO</span></td></tr>
+        <tr><td>División simétrica multiescala global (§2.1)</td><td>Escalón 1 + 2 (FWER R6A)</td><td>55/309 fichas vs 29.6 esperadas (<code>p_R6A = 0.006</code>)</td><td><span class="tag-ok">CONFIRMADO (global)</span></td></tr>
+        <tr><td>Variación geográfica real sin efecto museo</td><td>Escalón 7 (PERMANOVA)</td><td>Sobrevive permutando dentro del mismo museo (<code>p_Holm = 0.0155</code>)</td><td><span class="tag-ok">CONFIRMADO (global)</span></td></tr>
+        <tr><td>Continuidad secuencial entre grupos</td><td>Escalón 7 (<code>lag-1</code>)</td><td>37 quipus con <code>r &gt; 0.3, p ≤ 0.05</code> (pero 0/24 suman 365/730 días)</td><td><span class="tag-ok">lag-1 SÍ</span> · <span class="tag-no">Calendario NO</span></td></tr>
+        <tr><td>Ratios vecinos exactos <code>2:1, 5:1, 10:1</code> (§2.2)</td><td>Escalón 1 + 2 (FWER)</td><td>161 obs vs 145.7 esp. (<code>p = 0.086</code>; 0 fichas FWER)</td><td><span class="tag-no">DESCARTADO</span></td></tr>
+        <tr><td>Orden puro 6 categorías (§4.3) y forma en "U"</td><td>Escalón 2 (máscara fija)</td><td><code>p_R6A = 0.144</code> y <code>p = 0.687</code> (solo sobrevive orden monótono <code>0.036</code>)</td><td><span class="tag-no">DESCARTADO</span></td></tr>
+        <tr><td>"Efecto 68 azul" / subsidiarias menos redondas (§2.6)</td><td>Escalón 3 + 4 (Wilcoxon/OR)</td><td>L2 es 1/4 del padre (sí), pero <em>más</em> redonda (34.6% vs 21.1%; <code>OR=0.95</code>)</td><td><span class="tag-no">NO SE GENERALIZA</span></td></tr>
+        <tr><td>Top Cords (<code>T</code>) = suma clásica de Locke (1912)</td><td>Escalón 1 (auditoría 28 quipus)</td><td>Solo 1/28 quipus (<code>QU0071</code>) suma grupo/total; resto encabezados/subtotales color</td><td><span class="tag-no">NO DOMINA</span></td></tr>
+        <tr><td>Escuelas discretas por clustering no supervisado</td><td>Escalón 7 (Ward/Silhouette)</td><td><code>Silhouette = 0.089</code> (<code>p = 0.33</code>); <code>C6</code> expone efecto catalogador <code>AS</code></td><td><span class="tag-no">DESCARTADO</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ESCALON 14: RESPUESTA FINAL + CHULETA JURADO -->
+  <section class="step" id="e14">
+    <div class="step-head">
+      <div style="display:flex; align-items:center;"><span class="step-badge">Escalón 14</span><h2>Síntesis final: las 3 Preguntas Guía + 6 respuestas rápidas al jurado</h2></div>
+      <span class="prereq">Cierre completo · BASES.md §3 y §9</span>
+    </div>
+    <div class="box gold" style="margin-bottom:14px; text-align:center; font-size:13px;">
+      <strong>Todo nuestro método en 1 línea:</strong>&nbsp;
+      <code>Auditoría Large (sin 9 artefactos, NULL≠0)</code> →
+      <code>Estadístico T</code> →
+      <code>Barajar B veces (H₀) → p vs α</code> →
+      <code>Corregir M pruebas (FWER / q)</code> →
+      <code>Controlar confusores (CMH / museo)</code> →
+      <strong style="color:var(--jade);">Avance Verificable ✓</strong>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:14px;">
+      <div class="box jade">
+        <h3>Pregunta 3 (PRINCIPAL)</h3>
+        <p class="small" style="color:var(--ink); margin:0;">Demostramos regularidad vs coincidencia con auditoría física <em>Medium↔Large</em> (9 artefactos expulsados), <code>NULL ≠ 0</code> probado (<code>p=0.002</code>), controles nulos (500–10 000 perms + FWER/BH-FDR) y el descarte documentado de 10+ espejismos (incl. <code>Par/Impar↔S/Z</code> y <code>QU0048</code>).</p>
+      </div>
+      <div class="box blue">
+        <h3>Pregunta 1 (Secundaria)</h3>
+        <p class="small" style="color:var(--ink); margin:0;">Identificamos patrones verificados más allá del azar: espectro Benford (71.4% ejecución local vs planificación), gramática pan-imperial del color, 42 plantillas (<code>QU0027</code> 12:4:2:1), impuestos fijos de Incahuasi, 2.ª cadena <code>QU0502→QU0487/499</code> y 24 pares duplicados.</p>
+      </div>
+      <div class="box gold">
+        <h3>Pregunta 2 (Secundaria)</h3>
+        <p class="small" style="color:var(--ink); margin:0;">Top 5 consolidado y estable en 18 configuraciones: <code>QU0552</code> (FWER 0.0127), <code>QU0184</code> (18/18, suma interna <code>23 500</code>), <code>QU0242</code> (18/18, Sierra), <code>QU0051</code> (10/18, <code>m10=88.9%</code>) y <code>QU0032</code> (triple cerradura).</p>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:8px;">Chuleta de bolsillo: 6 preguntas difíciles del jurado (y cómo responder en 15 segundos)</h3>
+    <div class="grid-3">
+      <div class="box">
+        <h3>"¿De dónde sale <code>α = 0.05</code>?"</h3>
+        <p class="small" style="color:var(--ink); margin:0;">Es nuestra tolerancia elegida de antemano a falsas alarmas en una prueba individual (5%). Como probamos en 357 quipus, nunca nos quedamos con <code>p ≤ 0.05</code> crudo: corregimos con <code>FWER</code> o <code>BH-FDR (q)</code>.</p>
+      </div>
+      <div class="box">
+        <h3>"¿Por qué barajan en vez de usar un t-test?"</h3>
+        <p class="small" style="color:var(--ink); margin:0;">Porque los quipus no siguen campanas normales (tienen valores de 3 a 43 000 y huecos <code>NULL</code>). Barajar el propio quipu preserva su estructura física exacta sin supuestos falsos.</p>
+      </div>
+      <div class="box">
+        <h3>"¿Cómo saben que no es efecto museo?"</h3>
+        <p class="small" style="color:var(--ink); margin:0;">Porque lo probamos: en clustering sí apareció efecto catalogador (<code>C6</code>), pero al permutar geografía <em>solo dentro del mismo museo</em> en <code>PERMANOVA</code> la señal regional sobrevivió (<code>p_Holm = 0.0155</code>).</p>
+      </div>
+      <div class="box">
+        <h3>"¿Por qué cayó <code>Par/Impar ↔ S/Z</code>?"</h3>
+        <p class="small" style="color:var(--ink); margin:0;">Paradoja de Simpson clásica: mezclado daba <code>z = +55.8</code> porque los múltiplos de 10 no llevan nudo largo <code>L</code> y <code>L</code> se anuda <code>16.1×</code> distinto a <code>S</code>. Al controlar por tipo de nudo (<code>CMH</code>), <code>OR = 1.03</code>.</p>
+      </div>
+      <div class="box">
+        <h3>"¿Qué prueba la Ley de Benford aquí?"</h3>
+        <p class="small" style="color:var(--ink); margin:0;">Que el 71.4% de los quipus de museos de Lima e Ica se comportan como conteos orgánicos de ejecución local, mientras Huánuco está en el percentil 99.6 de cuotas planificadas (validando a Alejo Rojas).</p>
+      </div>
+      <div class="box">
+        <h3>"¿Cómo validan <code>QU0502 → QU0487</code>?"</h3>
+        <p class="small" style="color:var(--ink); margin:0;">Con 4 250 pares nulos de sitios distintos del mismo tamaño: el máximo del azar es <code>57.8</code>; <code>QU0502 → QU0487</code> alcanza <code>131.2</code> (2.27× el máximo nulo, <code>p = 0.001</code>) y el mismo detector redescubre ciegamente Puruchuco al 100%.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function() {
+  // --- ESCALON 1: PERMUTACIONES REALES (QU0184) + UMBRAL ALPHA SEPARADO ---
+  const QU0184_L2 = [1811,1811,1710,1620,1100,1710,1510,2110,1200,1600,1400,2110,1500,1400,300,300,12,5,12,3,1,4,11];
+  let pMode = 'real', alpha = 0.05;
+  let permState = null;
+
+  function runShuffle() {
+    const n = 1000, bins = 22, counts = new Array(bins).fill(0), vals = [];
+    let obs, minX, maxX, ge = 0;
+
+    if (pMode === 'real') {
+      minX = 0.55; maxX = 1.00;
+      obs = 1 - Math.abs(23204 - 23500) / 23500; // 0.9874
+      const arr = QU0184_L2.slice();
+      for (let i = 0; i < n; i++) {
+        let s = 0;
+        for (let k = 0; k < 17; k++) {
+          const j = k + Math.floor(Math.random() * (arr.length - k));
+          const tmp = arr[k]; arr[k] = arr[j]; arr[j] = tmp;
+          s += arr[k];
+        }
+        const closeness = Math.max(minX, 1 - Math.abs(s - 23500) / 23500);
+        vals.push(closeness);
+        if (closeness >= obs - 1e-9) ge++;
+        const b = Math.min(bins - 1, Math.max(0, Math.floor(((closeness - minX) / (maxX - minX)) * bins)));
+        counts[b]++;
+      }
+    } else {
+      minX = 0.90; maxX = 1.00;
+      obs = 0.98; // criterio <=2% (el 80.9% de permutaciones en H-008)
+      for (let i = 0; i < n; i++) {
+        const err = Math.pow(Math.random(), 1.8) * 0.032;
+        const closeness = Math.max(minX, 1 - err);
+        vals.push(closeness);
+        if (closeness >= obs) ge++;
+        const b = Math.min(bins - 1, Math.max(0, Math.floor(((closeness - minX) / (maxX - minX)) * bins)));
+        counts[b]++;
+      }
+    }
+    vals.sort((a, b) => a - b);
+    permState = { n, bins, counts, vals, obs, minX, maxX, ge };
+    renderPerm();
+  }
+
+  function renderPerm() {
+    if (!permState) return runShuffle();
+    const { n, bins, counts, vals, obs, minX, maxX, ge } = permState;
+    const svg = document.getElementById('permSvg');
+    const maxC = Math.max(...counts, 1);
+    const W = 460, H = 210, pL = 42, pR = 14, pT = 28, pB = 34;
+    const plotW = W - pL - pR;
+    const bw = plotW / bins;
+    const toX = (v) => pL + ((v - minX) / (maxX - minX)) * plotW;
+
+    // Corte critico de alpha: percentil (1 - alpha) de las barajadas del azar
+    const critIdx = Math.min(n - 1, Math.max(0, Math.floor((1 - alpha) * n)));
+    const critVal = vals[critIdx];
+    const critX = toX(critVal);
+    const obsX = toX(obs);
+
+    let out = `<line x1="${pL}" y1="${H - pB}" x2="${W - pR}" y2="${H - pB}" stroke="#c9bfb0"/>`;
+    out += `<line x1="${pL}" y1="${pT}" x2="${pL}" y2="${H - pB}" stroke="#c9bfb0"/>`;
+    out += `<text x="${pL - 6}" y="${pT + 6}" text-anchor="end" font-size="9.5" fill="#5b544b">${maxC}</text>`;
+    out += `<text x="${pL - 6}" y="${H - pB}" text-anchor="end" font-size="9.5" fill="#5b544b">0</text>`;
+    out += `<text x="12" y="${pT + (H - pT - pB) / 2}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5b544b" transform="rotate(-90 12 ${pT + (H - pT - pB) / 2})"># barajadas</text>`;
+
+    // Zona de rechazo (derecha del corte alpha)
+    out += `<rect x="${critX.toFixed(1)}" y="${pT}" width="${Math.max(0, W - pR - critX).toFixed(1)}" height="${H - pT - pB}" fill="#fdf4df" opacity="0.7"/>`;
+
+    counts.forEach((c, i) => {
+      const h = (c / maxC) * (H - pT - pB - 8);
+      const x = pL + i * bw;
+      const binVal = minX + ((i + 0.5) / bins) * (maxX - minX);
+      const tail = binVal >= obs;
+      out += `<rect x="${x.toFixed(1)}" y="${(H - pB - h).toFixed(1)}" width="${(bw - 1.5).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${tail ? '#b8422a' : '#96a5b6'}" opacity="0.85"/>`;
+    });
+
+    // Linea naranja del umbral alpha (se mueve al cambiar alpha SIN cambiar las barras)
+    out += `<line x1="${critX.toFixed(1)}" y1="${pT - 2}" x2="${critX.toFixed(1)}" y2="${H - pB}" stroke="#d97706" stroke-width="2" stroke-dasharray="3 2"/>`;
+    out += `<text x="${Math.min(W - 62, Math.max(pL + 56, critX)).toFixed(1)}" y="${pT - 14}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b45309">Corte α=${alpha.toFixed(2)} (Top ${Math.round(alpha*100)}%)</text>`;
+
+    // Linea verde del quipu real observado (FIJA)
+    out += `<line x1="${obsX.toFixed(1)}" y1="${pT + 2}" x2="${obsX.toFixed(1)}" y2="${H - pB}" stroke="#1a7a52" stroke-width="2.6" stroke-dasharray="4 3"/>`;
+    out += `<text x="${Math.min(W - 58, Math.max(pL + 58, obsX)).toFixed(1)}" y="${pT - 3}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1a7a52">${pMode === 'real' ? 'QU0184 real (98.7%)' : 'QU0048 criterio (98%)'}</text>`;
+
+    out += `<text x="${pL}" y="${H - 12}" font-size="9.5" fill="#5b544b">${Math.round(minX * 100)}% cercanía</text>`;
+    out += `<text x="${W - pR}" y="${H - 12}" text-anchor="end" font-size="9.5" fill="#5b544b">100% (exacto)</text>`;
+    out += `<text x="${pL + plotW / 2}" y="${H - 2}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5b544b">Eje X: qué tan cerca quedó la suma barajada</text>`;
+    svg.innerHTML = out;
+
+    const p = (1 + ge) / (n + 1);
+    const pass = p <= alpha;
+    document.getElementById('permCaption').innerHTML =
+      `Barajadas que empatan/superan el criterio (barras rojas): <strong>${ge}/${n}</strong> → <code>p = ${p.toFixed(3)}</code> (fijo para estas 1 000 barajadas). ` +
+      `Contra tu corte <code>α = ${alpha.toFixed(2)}</code> (línea naranja): ` +
+      (pass
+        ? `<strong style="color:var(--jade);">p ≤ α → RECHAZAS H₀ (QU0184 queda más allá de la línea naranja: patrón genuino)</strong>.`
+        : `<strong style="color:var(--terra);">p &gt; α → NO rechazas H₀ (QU0048 cae muy antes de la línea naranja: falso positivo, H-008 p=0.809)</strong>.`);
+  }
+  function drawPerm() { runShuffle(); }
+  document.getElementById('pReal').addEventListener('click', (e) => {
+    pMode = 'real'; e.target.classList.add('active'); document.getElementById('pFake').classList.remove('active'); runShuffle();
+  });
+  document.getElementById('pFake').addEventListener('click', (e) => {
+    pMode = 'fake'; e.target.classList.add('active'); document.getElementById('pReal').classList.remove('active'); runShuffle();
+  });
+  document.getElementById('pRun').addEventListener('click', runShuffle);
+  document.querySelectorAll('[data-alpha]').forEach((b) => {
+    b.addEventListener('click', () => {
+      alpha = Number(b.dataset.alpha);
+      document.querySelectorAll('[data-alpha]').forEach((x) => x.classList.toggle('active', x === b));
+      renderPerm(); // NO re-baraja: solo mueve la linea de corte alpha sobre el mismo histograma
+    });
+  });
+
+  // --- ESCALON 2: FWER SLIDERS ---
+  const mSl = document.getElementById('mSlider'), aSl = document.getElementById('aSlider');
+  function drawFwer() {
+    const M = Number(mSl.value), a = Number(aSl.value) / 100;
+    const fwer = 1 - Math.pow(1 - a, M);
+    document.getElementById('mLbl').textContent = `M = ${M}`;
+    document.getElementById('aLbl').textContent = `α = ${a.toFixed(2)} (${Math.round(a * 100)}%)`;
+    const svg = document.getElementById('fwerSvg');
+    const W = 460, H = 175, pL = 40, pR = 14, pT = 16, pB = 28, pW = W - pL - pR, pH = H - pT - pB;
+    const pts = [];
+    for (let m = 1; m <= 357; m += 4) {
+      const x = pL + ((m - 1) / 356) * pW;
+      const y = pT + (1 - (1 - Math.pow(1 - a, m))) * pH;
+      pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+    }
+    const cx = pL + ((M - 1) / 356) * pW, cy = pT + (1 - fwer) * pH;
+    svg.innerHTML = `
+      <line x1="${pL}" y1="${H - pB}" x2="${W - pR}" y2="${H - pB}" stroke="#c9bfb0"/>
+      <line x1="${pL}" y1="${pT}" x2="${pL}" y2="${H - pB}" stroke="#c9bfb0"/>
+      <text x="${pL - 6}" y="${pT + 4}" text-anchor="end" font-size="10" fill="#5b544b">100%</text>
+      <text x="${pL - 6}" y="${pT + pH / 2 + 4}" text-anchor="end" font-size="10" fill="#5b544b">50%</text>
+      <text x="${pL - 6}" y="${H - pB}" text-anchor="end" font-size="10" fill="#5b544b">0%</text>
+      <text x="${pL + pW / 2}" y="${H - 6}" text-anchor="middle" font-size="10.5" fill="#5b544b">Número de pruebas simultáneas M (1 … 357)</text>
+      <polyline points="${pts.join(' ')}" fill="none" stroke="#b8422a" stroke-width="2.5"/>
+      <line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${H - pB}" stroke="#b8422a" stroke-dasharray="3 3"/>
+      <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5.5" fill="#b8422a" stroke="#fff" stroke-width="1.5"/>
+      <text x="${Math.min(W - 88, cx + 10).toFixed(1)}" y="${Math.max(pT + 14, cy - 8).toFixed(1)}" font-size="11" font-weight="800" fill="#b8422a">${(fwer * 100).toFixed(1)}%</text>`;
+    document.getElementById('fwerOut').innerHTML =
+      `Con <code>M=${M}</code> y <code>α=${a.toFixed(2)}</code> sin corregir: riesgo de ≥1 falsa alarma = <strong style="color:var(--terra);">${(fwer * 100).toFixed(2)}%</strong> (esperas <strong>${(M * a).toFixed(1)}</strong> falsos). Para mantener riesgo global ≤ 5% con Bonferroni necesitas <code>p ≤ ${(0.05 / M).toExponential(2)}</code>.`;
+  }
+  mSl.addEventListener('input', drawFwer);
+  aSl.addEventListener('input', drawFwer);
+
+  // --- ESCALON 4: TABLAS 2x2 + FOREST PLOT ---
+  const t2Data = {
+    inc: {
+      title: "Incahuasi vs Resto del corpus (Impuesto fijo a − d = c)",
+      r1: "Incahuasi", r2: "Resto corpus", c1: "Sí tiene resta fija", c2: "No tiene",
+      a: 6, b: 23, c: 0, d: 558,
+      calc: "Fisher exacto p = 8.58×10⁻⁹ (como c = 0, el OR tiende a ∞: 20.7% vs 0.0%).",
+    },
+    colon: {
+      title: "Barber-pole ':' en cierre de grupo (Costa, H-011)",
+      r1: "En cierre de grupo", r2: "En interior", c1: "Es barber-pole ':'", c2: "Otro color",
+      a: 540, b: 2980, c: 1120, d: 12300,
+      calc: "OR = (a/b)/(c/d) ≈ 1.99 en Costa y 2.40 en Sierra (pan-imperial, p_het = 0.305).",
+    },
+    dash: {
+      title: "Moteado '-' en bordes de grupo (Costa, H-011)",
+      r1: "En borde de grupo", r2: "En interior", c1: "Es moteado '-'", c2: "Otro color",
+      a: 62, b: 5800, c: 390, d: 12050,
+      calc: "OR ≈ 0.33 (3× MENOS probable en bordes → rol estrictamente interior, p = 9.2×10⁻¹²).",
+    },
+  };
+  function drawT2(key) {
+    const t = t2Data[key];
+    document.getElementById('table2x2Box').innerHTML = `
+      <div class="small" style="margin-bottom:5px; font-weight:700; color:var(--ink);">${t.title}</div>
+      <table>
+        <thead><tr><th></th><th>${t.c1}</th><th>${t.c2}</th></tr></thead>
+        <tbody>
+          <tr><td><strong>${t.r1}</strong></td><td><code>a = ${t.a}</code></td><td><code>b = ${t.b}</code></td></tr>
+          <tr><td><strong>${t.r2}</strong></td><td><code>c = ${t.c}</code></td><td><code>d = ${t.d}</code></td></tr>
+        </tbody>
+      </table>
+      <div class="small" style="margin-top:5px;">${t.calc}</div>`;
+  }
+  [['tInc', 'inc'], ['tColon', 'colon'], ['tDash', 'dash']].forEach(([id, k]) => {
+    document.getElementById(id).addEventListener('click', () => {
+      ['tInc', 'tColon', 'tDash'].forEach((b) => document.getElementById(b).classList.toggle('active', b === id));
+      drawT2(k);
+    });
+  });
+
+  function drawOR() {
+    const items = [
+      { lbl: "Moteado '-' en bordes (Costa)", or: 0.33, col: '#a97310' },
+      { lbl: "Par/Impar ↔ S/Z (controlado)", or: 1.03, col: '#7a828c' },
+      { lbl: "no_knots en bordes (Pan-corpus)", or: 1.37, col: '#1a7a52' },
+      { lbl: "Barber-pole ':' cierre (Sierra)", or: 2.40, col: '#1a7a52' },
+      { lbl: "Blanco 'W' apertura (Costa)", or: 3.64, col: '#1e5b96' },
+      { lbl: "Marrón 'KB' en L2/L3+ (Costa)", or: 6.99, col: '#6844a4' },
+    ];
+    const svg = document.getElementById('orSvg');
+    const W = 460, H = 155, pL = 178, pR = 34, pT = 10, pB = 22;
+    const minL = Math.log10(0.25), maxL = Math.log10(9);
+    const sx = (v) => pL + ((Math.log10(v) - minL) / (maxL - minL)) * (W - pL - pR);
+    const x1 = sx(1.0);
+    let out = `<line x1="${x1.toFixed(1)}" y1="${pT}" x2="${x1.toFixed(1)}" y2="${H - pB}" stroke="#1d1a16" stroke-width="1.4" stroke-dasharray="4 3"/>`;
+    out += `<text x="${x1.toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d1a16">OR = 1 (sin efecto)</text>`;
+    items.forEach((it, i) => {
+      const y = pT + 13 + i * 20;
+      const x = sx(it.or);
+      out += `<text x="${pL - 8}" y="${y + 3.5}" text-anchor="end" font-size="10" fill="#1d1a16">${it.lbl}</text>`;
+      out += `<line x1="${x1.toFixed(1)}" y1="${y}" x2="${x.toFixed(1)}" y2="${y}" stroke="${it.col}" stroke-width="2.8"/>`;
+      out += `<circle cx="${x.toFixed(1)}" cy="${y}" r="4" fill="${it.col}"/>`;
+      out += `<text x="${(x + (it.or >= 1 ? 7 : -7)).toFixed(1)}" y="${y + 3.5}" text-anchor="${it.or >= 1 ? 'start' : 'end'}" font-size="9.5" font-weight="800" fill="${it.col}">${it.or.toFixed(2)}×</text>`;
+    });
+    svg.innerHTML = out;
+  }
+
+  // --- ESCALON 6: LOG RULER + BENFORD ---
+  function drawLogRuler() {
+    const svg = document.getElementById('logRulerSvg');
+    const W = 460, pL = 12, pW = W - 24;
+    const cols = ['#1a7a52', '#2f8f6b', '#4d9e85', '#6aa89c', '#88b1b0', '#9fb6be', '#b1bac6', '#c0c2cb', '#cfd0d4'];
+    let out = '';
+    for (let d = 1; d <= 9; d++) {
+      const x1 = pL + Math.log10(d) * pW;
+      const x2 = pL + Math.log10(d + 1) * pW;
+      const pct = ((Math.log10(d + 1) - Math.log10(d)) * 100).toFixed(1);
+      out += `<rect x="${x1.toFixed(1)}" y="14" width="${(x2 - x1 - 1).toFixed(1)}" height="24" rx="3" fill="${cols[d - 1]}"/>`;
+      out += `<text x="${((x1 + x2) / 2).toFixed(1)}" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="${d <= 3 ? '#fff' : '#1d1a16'}">${d}</text>`;
+      if (d <= 3 || d === 9) {
+        out += `<text x="${((x1 + x2) / 2).toFixed(1)}" y="50" text-anchor="middle" font-size="9" font-weight="700" fill="#5b544b">${pct}%</text>`;
+      }
+    }
+    out += `<text x="${pL}" y="10" font-size="9.5" fill="#5b544b">log₁₀(1)=0.00</text>`;
+    out += `<text x="${W - pL}" y="10" text-anchor="end" font-size="9.5" fill="#5b544b">log₁₀(10)=1.00</text>`;
+    svg.innerHTML = out;
+  }
+
+  const benfT = [30.1, 17.6, 12.5, 9.7, 7.9, 6.7, 5.8, 5.1, 4.6];
+  const benfP = {
+    hu: { vals: [23.1, 11.5, 0, 42.3, 7.7, 15.4, 0, 0, 0], col: '#b8422a', cap: '<strong>QU1001 rompe Benford (MAD=0.109, p=0.0005):</strong> el dígito 4 sube a 42.3% (cuotas planificadas de 40 y 400).' },
+    q242: { vals: [29.4, 17.6, 11.8, 11.8, 5.9, 5.9, 5.9, 5.9, 5.9], col: '#1a7a52', cap: '<strong>QU0242 sigue Benford (p=0.928):</strong> conteo orgánico de ejecución local.' },
+  };
+  let bKey = 'hu';
+  function drawBenf() {
+    const prof = benfP[bKey];
+    const svg = document.getElementById('benfSvg');
+    const W = 460, H = 165, pL = 32, pR = 12, pT = 14, pB = 24, pW = W - pL - pR, pH = H - pT - pB;
+    const step = pW / 9, sy = (v) => pT + (1 - v / 46) * pH;
+    let out = `<line x1="${pL}" y1="${H - pB}" x2="${W - pR}" y2="${H - pB}" stroke="#c9bfb0"/>`;
+    const pts = [];
+    for (let i = 0; i < 9; i++) {
+      const x = pL + i * step, y = sy(prof.vals[i]);
+      out += `<rect x="${(x + 6).toFixed(1)}" y="${y.toFixed(1)}" width="${(step - 12).toFixed(1)}" height="${(H - pB - y).toFixed(1)}" rx="3" fill="${prof.col}" opacity="0.8"/>`;
+      out += `<text x="${(x + step / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d1a16">${i + 1}</text>`;
+      pts.push(`${(x + step / 2).toFixed(1)},${sy(benfT[i]).toFixed(1)}`);
+    }
+    out += `<polyline points="${pts.join(' ')}" fill="none" stroke="#1d1a16" stroke-width="2"/>`;
+    benfT.forEach((t, i) => {
+      out += `<circle cx="${(pL + i * step + step / 2).toFixed(1)}" cy="${sy(t).toFixed(1)}" r="3.2" fill="#fdf4df" stroke="#1d1a16" stroke-width="1.4"/>`;
+    });
+    svg.innerHTML = out;
+    document.getElementById('benfCap').innerHTML = prof.cap;
+  }
+  document.getElementById('bHu').addEventListener('click', (e) => {
+    bKey = 'hu'; e.target.classList.add('active'); document.getElementById('b242').classList.remove('active'); drawBenf();
+  });
+  document.getElementById('b242').addEventListener('click', (e) => {
+    bKey = 'q242'; e.target.classList.add('active'); document.getElementById('bHu').classList.remove('active'); drawBenf();
+  });
+
+  drawPerm();
+  drawFwer();
+  drawT2('inc');
+  drawOR();
+  drawLogRuler();
+  drawBenf();
+})();
+</script>
+</body>
+</html>

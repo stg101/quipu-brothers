@@ -38,6 +38,7 @@ bash recursos/oficiales/descargar-corpus.sh
 | [`16_planificacion_benford_sierra_costa_nudos.py`](./16_planificacion_benford_sierra_costa_nudos.py) | Espectro Planificación vs. Ejecución Local (Benford + dígitos terminales, validando §4.4: `71.4%` museos Lima/Ica orgánicos), contraste binario Sierra vs. Costa (`R/V` `95%` vs `21.8%`), pan-imperialidad de `H-007`, asimetría `L` vs `S` (`16.13×`) y falsación del espejismo `Par/Impar ↔ S/Z`. | Large + Modelo Huánuco | [`H-011`](../recursos/equipo/hallazgos/H-011-planificacion-benford-sierra-costa-y-nudos/README.md) |
 | [`17_redes_interquipu_y_plantillas.py`](./17_redes_interquipu_y_plantillas.py) | Detector ciego de redes inter-quipu con `4 250` controles nulos inter-sitio (redescubre Puruchuco 3 niveles `14/14`, descubre 2.ª cadena Incahuasi `QU0502→QU0487/499` y 3 pares nuevos) + anatomía operativa de las 42 plantillas de `H-009` (`QU0027` `12:4:2:1`). | Medium + Large | [`H-012`](../recursos/equipo/hallazgos/H-012-redes-puruchuco-incahuasi-y-42-plantillas/README.md) |
 | [`14_ronda6_categorias_locales_arboles_y_constructivo.py`](./14_ronda6_categorias_locales_arboles_y_constructivo.py) | Ronda 6: enriquecimiento de `Top Cords` sumadoras sobre grupos `M = 6` (`53/79`, `p = 6.4e-30`), árboles multicolores `Padre L1 = ∑ Hijas L2` (`QU0333`, `QU0246`, `QU0427`, `QU0142`), acoplamiento intra-grupo color–cuota (`p = 0.0005`), pre-instalación física de cuerdas cero (`−4.07 cm`, `p = 9.0e-24`), grilla métrica en clúster único (`AUC > 0.90`) y canutos (`QU0368`). | Medium + Large | [`H-010`](../recursos/equipo/hallazgos/H-010-arquitectura-6-categorias-y-top-cords/README.md) · [`H-011`](../recursos/equipo/hallazgos/H-011-arboles-multicolores-l2-y-microestructura-cuotas/README.md) · [`H-012`](../recursos/equipo/hallazgos/H-012-algoritmo-constructivo-longitud-grilla-y-canutos/README.md) |
+| [`18_exportar_datos_demo.py`](./18_exportar_datos_demo.py) | Exporta el paquete derivado `demo/data/quipu_demo_bundle.{json,js}` para la Demo Interactiva (métricas agregadas y 10 especímenes de caso de estudio, sin redistribuir tablas crudas del corpus). | Medium + Large + Modelo Huánuco | [`demo/`](../demo/README.md) |
 
 ## Ejecución
 
@@ -71,6 +72,9 @@ python3 analisis/15_subsidiarias_topcords_noknots_pares.py
 python3 analisis/16_planificacion_benford_sierra_costa_nudos.py
 python3 analisis/17_redes_interquipu_y_plantillas.py
 python3 analisis/14_ronda6_categorias_locales_arboles_y_constructivo.py
+
+# Exportar datos derivados para la Demo Interactiva (demo/)
+python3 analisis/18_exportar_datos_demo.py
 ```
 
 Las salidas completas de ejecución se escriben por defecto en `/tmp/quipu-analisis/` (o en la ruta indicada por `QUIPU_OUT_DIR`) para no contaminar el repositorio. Las tablas resumidas derivadas viven en `recursos/equipo/hallazgos/H-00X-.../datos/`.
