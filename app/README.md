@@ -29,7 +29,7 @@ La preparación de Cloud Run está en [`../infra/README.md`](../infra/README.md)
 
 ### Recorrido explicativo y presentación
 
-El punto de entrada es `Algoritmo Detalle.md`, referencia principal del equipo. La narrativa sigue la lógica de las preguntas; **no reconstruye el orden real de ejecución**. El botón «Presentación breve» limita la navegación a cuatro capítulos; «Recorrido completo» conserva once, incluidos los ejemplos y operaciones de H-001–H-015.
+El punto de entrada es `Algoritmo Detalle.md`, referencia principal del equipo. La narrativa sigue la lógica de las preguntas; **no reconstruye el orden real de ejecución**. El recorrido completo reserva «Resultados y conclusiones» para el capítulo11, después de las búsquedas, los candidatos, las cuentas y las redes. El capítulo10 reúne el balance sobre el modelo. La vista breve tiene transiciones propias y termina en su cuarto paso; no coloca ese cierre en medio del menú completo. El botón «Presentación breve» limita la navegación a cuatro capítulos; «Recorrido completo» conserva once, incluidos los ejemplos y operaciones de H-001–H-015.
 
 - Vista breve: `http://127.0.0.1:5173/?vista=presentacion#modelo`.
 - Recorrido completo: `http://127.0.0.1:5173/#modelo`.
@@ -38,15 +38,15 @@ El punto de entrada es `Algoritmo Detalle.md`, referencia principal del equipo. 
 | --- | --- | --- |
 | Leer el modelo completo | Bootcamp + H-016 | Servicios estatales, seis categorías locales y síntesis terminal; relaciones a escala libre; discrepancia 4000/3880/4028 y espaciado ilustrativo. |
 | Revisar los datos | H-002, H-003, H-016 | Alertas de rotura/codificación, ancho vs. hueco y universo Bootcamp 331/149 con denominadores por prueba. |
-| Contrastar las relaciones | H-010, H-016 | Cada categoría local y motivos estatales por separado; tolerancias, cohortes y nulos; corrección del vector H6; color, geografía y geometría no confirmados. |
-| Resultados y conclusiones | H-003, H-015, H-016 | 21/154 contrastes de cuatro familias correlacionadas; Top 5 descriptivo sin nuevo ranking; convergencia parcial y cierre explícito con cuatro relaciones numéricas, orden local corregido y límites semánticos. |
 | Explorar los parecidos | H-001 | Barrido global de 52 coincidencias, controles por orden y explicación monótona; universo distinto de Bootcamp. |
+| Contrastar las relaciones | H-010, H-016 | Cada categoría local y motivos estatales por separado; tolerancias, cohortes y nulos; corrección del vector H6; color, geografía y geometría no confirmados. |
 | Reunir las señales | H-003–H-004 | Top 5 histórico y sensibilidad a la dirección de nudos. |
 | Seguir las cuentas | H-004–H-005 | Cabeceras de QU0184, resumen interno de QU0244 y vínculo interquipu no confirmado. |
 | Ampliar la búsqueda | H-006–H-009 | Deducciones, contabilidad, gramática posicional de color y plantillas. |
 | Volver a contrastar | H-010–H-011 | Pares y bordes, descarte antiguo del orden explícitamente corregido, control por tipo de nudo. |
 | Conectar los registros | H-012 | Redes y pares entre colecciones, distinguiendo redescubrimientos de resultados nuevos. |
-| Lo que pudimos comprobar | H-012, H-014, H-016; H-013/H-015 como ampliación | Historia visual en tres escalas: una cuerda resume hijas, relaciones entre quipus y cuatro formas del modelo frente al corpus. Cierre breve con alcance y límites. |
+| Evaluar el conjunto | H-003, H-015, H-016 | 21/154 contrastes de cuatro familias correlacionadas; Top 5 descriptivo sin nuevo ranking; convergencia parcial y cierre explícito con cuatro relaciones numéricas, orden local corregido y límites semánticos. |
+| Resultados y conclusiones | H-012, H-014, H-016; H-013/H-015 como ampliación | Historia visual en tres escalas: una cuerda resume hijas, relaciones entre quipus y cuatro formas del modelo frente al corpus. Cierre breve con alcance y límites. |
 
 Los controles de «Contrastar las relaciones» leen `H-016/datos/resumen_multiplicidad_154.csv`, sin calcular p en el navegador ni elegir solo tolerancias positivas. Incluyen las condiciones que no pasan (por ejemplo, pareja extrema al 5 % en todas las fichas: Holm-154=0,127). La composición y el orden intragrupo son preguntas diferentes; un nulo que conserva la propiedad puede ser invariante. El error de tolerancia tampoco es idéntico en los módulos20 y21. Esquemas normalizados están rotulados como ilustraciones; no representan mediciones ni nuevos ejemplos arqueológicos.
 
@@ -76,6 +76,15 @@ Las explicaciones existentes se conservan. Los desplegables añaden comparacione
 - Capítulo final, paso1: seleccionar una hija resalta su aporte dentro de la suma. Paso2: desplegable con una igualdad y una aproximación para cada destino de Incahuasi.
 
 `/api/network-examples` devuelve exclusivamente cuatro conexiones seleccionadas: grupos6 y9 de QU0502 frente a cuerdas28/45 de QU0487 y7/21 de QU0499. Se cotejaron con el recorrido de `score_m2_pair` del módulo17, reproduciendo los conteos18/33 y15/33 y sus puntuaciones. La API lee las nueve cantidades de cada grupo directamente de Medium en modo de solo lectura y valida completitud y tolerancia. No exporta archivos ni agrega esas cuerdas a los assets compilados. El servidor privado aplica a esta ruta la misma sesión obligatoria que al resto de `/api/*`. Los resultados científicos y el texto de conclusiones no cambian. La idea de juego queda fuera de esta implementación.
+
+### Fragmentos animados
+
+Dos prototipos SVG complementan los ejemplos existentes y se abren a demanda:
+
+- Modelo, paso2, dentro de «Explorar qué cambia y qué se conserva en un control»: «Ver cómo se mueven las cantidades sobre las cuerdas» recorre original → mezcla intragrupo → mezcla entre grupos. Las identidades persisten, se conservan los siete valores y el hueco ausente queda fijo. El dibujo se apila en pantallas estrechas y actualiza las mismas cifras explicativas de arriba.
+- Capítulo final, paso1: «Recorrer la suma sobre un fragmento de cuerdas» ilumina cada hija y acumula su aporte hasta comparar el detalle con el padre. Usa los tres ejemplos documentados de QU0333 y comparte la selección de hija con la cuenta existente. Cambiar de ejemplo reinicia el prototipo.
+
+`CordStroke` comparte el tratamiento visual de las cuerdas entre el renderizador original y estos fragmentos. No se generan marcas de nudo ni se atribuyen medidas o posiciones al objeto. Las animaciones solo empiezan con un botón, ofrecen pausa/avance/reinicio y se detienen al cerrar el desplegable o abandonar el capítulo. Con `prefers-reduced-motion` se ofrece avance manual sin movimiento. No se añaden dependencias, cálculos científicos ni datos del corpus.
 
 ### Un cierre que muestra la evidencia
 

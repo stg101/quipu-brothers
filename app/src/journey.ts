@@ -1,15 +1,15 @@
-/** Orden explicativo: modelo → auditoría → patrones → alcance → evidencia complementaria.
+/** Orden explicativo: modelo → auditoría → búsquedas → piezas y cuentas → balance → cierre.
  * No representa la cronología real de los experimentos.
  */
 const complementaryChapters = [
   { id: 'huanuco', title: 'Explorar los parecidos', period: 'El parecido global', sources: ['H-001'],
     heading: 'Un parecido global también necesita controles.', intro: 'Encontramos 52 tramos de quipus con una distribución de cantidades parecida a Huánuco. Podemos mirar sus cuerdas una a una. Pero antes de interpretar ese parecido, había que preguntar si el orden importaba y si otra distribución más sencilla encontraba lo mismo.',
     sections: ['El punto de partida', 'Los parecidos', 'La prueba del orden', 'Otra explicación', 'Lo que cambió'],
-    bridge: 'Un parecido abre una pista. ¿Qué piezas merecerían más atención si además coincidieran otras características?' },
+    bridge: 'El parecido global aportaba una pista, pero no era exclusivo de Huánuco. ¿Qué pasaba al comprobar por separado las relaciones de cada parte del modelo?' },
   { id: 'auditoria', title: 'Revisar los datos', period: 'Integridad y cobertura', sources: ['H-002'],
     heading: '¿Y si la pista era una rotura?', intro: 'Algunos quipus parecían estar llenos de cantidades redondas. Fuimos a las fichas más detalladas y encontramos cuerdas rotas, lecturas dudosas y distancias mal interpretadas. La búsqueda tenía que empezar por una auditoría.',
     sections: ['Comparar lo comparable', 'La pista engañosa', 'Distancias reales', 'Qué registros pudimos usar'],
-    bridge: 'Con los datos y sus límites definidos, podemos contrastar cada relación del modelo por separado.' },
+    bridge: 'Con los datos y sus límites definidos, empezamos por una búsqueda global: ¿qué tramos repartían sus cantidades de una manera parecida al modelo?' },
   { id: 'candidatos', title: 'Reunir las señales', period: 'Cinco piezas para estudiar', sources: ['H-003', 'H-004'],
     heading: 'Una señal llama la atención. Varias merecen una visita.', intro: 'Una pieza podía tener cantidades parecidas y una estructura distinta. Para decidir cuáles mirar más de cerca, reunimos pistas de sus cantidades, separaciones, cuerdas hijas y dirección de los nudos. Así llegamos a cinco candidatos, cada uno con razones y dudas propias.',
     sections: ['La selección', 'Una decisión cambia la evidencia', 'Mirar la construcción'],
@@ -29,8 +29,8 @@ const complementaryChapters = [
   { id: 'redes', title: 'Conectar los registros', period: 'Relaciones entre piezas', sources: ['H-012', 'H-006', 'H-009'],
     heading: 'Un quipu puede continuar en otro.', intro: 'Construimos un detector de consolidación entre piezas y lo contrastamos con pares y tríos de otros sitios. Redescubrió la red conocida de Puruchuco y señaló una segunda cadena de cuentas en Incahuasi.',
     sections: ['De los detalles al resumen', 'Copias entre colecciones', 'Qué hacían las plantillas'],
-    bridge: 'La evidencia material y los controles de sensibilidad completan la revisión de estas relaciones.' },
-  { id: 'revalidacion', title: 'Lo que pudimos comprobar', period: 'De una cuerda al conjunto', sources: ['H-008', 'H-010', 'H-012', 'H-013', 'H-014', 'H-015', 'H-016'],
+    bridge: 'Ya vimos relaciones dentro de una pieza y entre piezas. Antes de cerrar, toca reunir la evidencia: ¿las pistas del modelo también aparecen juntas y hasta dónde permiten interpretar?' },
+  { id: 'revalidacion', title: 'Resultados y conclusiones', period: 'De una cuerda al conjunto', sources: ['H-008', 'H-010', 'H-012', 'H-013', 'H-014', 'H-015', 'H-016'],
     heading: 'De un número a una forma de llevar cuentas.', intro: 'Terminamos con tres escalas de evidencia: una cuerda que reúne a sus hijas, cuentas que se relacionan entre piezas y formas de Huánuco que reaparecen en el conjunto. Cada paso permite una conclusión distinta.',
     sections: ['Una cuerda reúne el detalle', 'La cuenta continúa en otra pieza', 'El modelo frente al conjunto', 'Nuestra conclusión'],
     bridge: 'El aporte es comprobar operaciones y priorizar piezas con evidencia. Relacionarlas con una misma función histórica requiere una nueva comprobación arqueológica.' },
@@ -44,14 +44,27 @@ const patternChapter = { id: 'patrones', title: 'Contrastar las relaciones', per
   heading: '¿Las relaciones de Huánuco reaparecían en otras piezas?',
   intro: 'Ya sabíamos qué buscar y qué registros podíamos comparar. La siguiente pregunta era más exigente: ¿esas formas aparecían más de lo que encontraríamos al mezclar las mismas cantidades? Algunas sí; otras no. Y una revisión de nuestro propio punto de partida cambió una conclusión.',
   sections: ['Las repeticiones locales', 'La pista de las parejas', 'Un error que cambió la búsqueda', 'Las pistas que faltaban'],
-  bridge: 'Habíamos encontrado relaciones que resistían sus controles. ¿Aparecían juntas en las mismas piezas y qué nos permitían decir sobre ellas?' } as const;
-const scopeChapter = { id: 'alcance', title: 'Resultados y conclusiones', period: 'Qué encontramos y qué falta', sources: ['H-003', 'H-015', 'H-016'],
+  bridge: 'Algunas relaciones merecían atención, pero ninguna traducía por sí sola un quipu. ¿Qué piezas priorizar si miramos también su construcción, sus separaciones y sus cuerdas hijas?' } as const;
+const scopeChapter = { id: 'alcance', title: 'Evaluar el conjunto', period: 'Qué sostienen las pistas juntas', sources: ['H-003', 'H-015', 'H-016'],
   heading: 'Relaciones verificables. Una traducción todavía abierta.',
   intro: 'Las pruebas nos permitieron distinguir algunos parecidos de las coincidencias fáciles. Al volver a las piezas, surgió la pregunta decisiva: ¿reunían varias de esas relaciones y podíamos explicar qué significaban? Aquí se ve lo que logramos comprobar y dónde sigue abierta la investigación.',
-  sections: ['Qué aprendimos', 'Volver a las cinco piezas', '¿Las pistas aparecían juntas?', 'Conclusiones sobre el modelo'],
-  bridge: 'El recorrido principal termina aquí. Los capítulos siguientes permiten inspeccionar los parecidos globales, las piezas y las operaciones que completan la evidencia.' } as const;
-export const chapters = [modelChapter, complementaryChapters[1], patternChapter, scopeChapter,
-  complementaryChapters[0], ...complementaryChapters.slice(2)] as const;
+  sections: ['Qué aprendimos', 'Volver a las cinco piezas', '¿Las pistas aparecían juntas?', 'Balance sobre el modelo'],
+  bridge: 'Distinguimos relaciones comprobables, parecidos parciales y significados todavía abiertos. Cerremos el recorrido viendo qué podemos demostrar en una cuerda, entre piezas y frente al modelo.' } as const;
+export const chapters = [modelChapter, complementaryChapters[1], complementaryChapters[0], patternChapter,
+  complementaryChapters[2], complementaryChapters[3], complementaryChapters[4], complementaryChapters[5],
+  complementaryChapters[6], scopeChapter, complementaryChapters[7]] as const;
 export const presentationRoute = ['modelo', 'auditoria', 'patrones', 'alcance'] as const;
 export type Chapter = (typeof chapters)[number];
+
+/** El recorrido breve conserva sus cuatro pasos y su propio cierre. */
+export function chapterForView(chapter: Chapter, brief: boolean) {
+  if (!brief) return chapter;
+  if (chapter.id === 'auditoria') return { ...chapter,
+    bridge: 'Con los datos y sus límites definidos, podemos contrastar cada relación del modelo por separado.' };
+  if (chapter.id === 'patrones') return { ...chapter,
+    bridge: 'Habíamos encontrado relaciones que resistían sus controles. ¿Aparecían juntas en las mismas piezas y qué nos permitían decir sobre ellas?' };
+  if (chapter.id === 'alcance') return { ...chapter, title: 'Resultados y conclusiones', period: 'Qué encontramos y qué falta',
+    bridge: 'El recorrido breve termina con relaciones verificables y límites explícitos. Puedes abrir el recorrido completo para inspeccionar las piezas, las operaciones y las redes que respaldan este balance.' };
+  return chapter;
+}
 export type JourneyData = { taxonomy: Record<string, string>[]; artifacts: Record<string, string>[]; candidates: Record<string, string>[]; physics: Record<string, string>[]; bootcamp: Record<string, string>[]; physics_audit: Record<string, string>[] };

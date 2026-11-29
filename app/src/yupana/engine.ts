@@ -397,7 +397,9 @@ export function nextProgram(prev: OpKind | null): { kind: OpKind; snaps: Snapsho
   const kind = CYCLE[idx];
   switch (kind) {
     case 'suma':
-      return { kind, snaps: addition(rnd(23, 880), rnd(23, 880)) };
+      // Sumandos en miles, aleatorios. Se acota para que la suma quepa en 5 filas
+      // (máx. 99 999): 48 000 + 48 000 = 96 000.
+      return { kind, snaps: addition(rnd(1000, 48000), rnd(1000, 48000)) };
     case 'resta': {
       const a = rnd(320, 1800);
       return { kind, snaps: subtraction(a, rnd(40, a - 20)) };

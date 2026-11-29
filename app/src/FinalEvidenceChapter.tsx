@@ -5,6 +5,7 @@ import { Bars, Choices, StorySection, Takeaway, Unavailable } from './Story';
 import Conclusions from './Conclusions';
 import type { JourneyData } from './journey';
 import { NetworkInspection } from './EvidenceExplorations';
+import { ParentSumAnimation } from './MiniQuipu';
 
 const treeExamples = [
   { cord: 71, total: 8, children: [2,1,1,4] },
@@ -48,6 +49,7 @@ export default function FinalEvidenceChapter({ data, error }: { data: JourneyDat
           <p className="closing-equation">{branch.children.map((value,i) => <span className={`equation-term ${child === i ? 'inspected' : ''}`} key={i}>{i > 0 ? ' + ' : ''}{value}</span>)} = <strong>{childSum}</strong><span>La suma coincide con la cuerda principal.</span></p>
         </div>
         <p className="child-inspection" aria-live="polite">{child === null ? 'Toca una cuerda hija para localizar su aporte en la suma.' : `Hija ${child+1}: aporta ${branch.children[child]} de las ${childSum} unidades del detalle. «Hija» indica que está atada a la cuerda principal.`}</p>
+        <ParentSumAnimation key={branch.cord} cord={branch.cord} total={branch.total} values={branch.children} selected={child} onSelect={setChild}/>
         <p className="closing-evidence-line"><strong>16 de 70</strong> cuerdas con varias hijas cumplen esta igualdad exacta.</p>
         <details className="method-note"><summary>Cómo comprobamos que merecía atención</summary>
           <CountTiles total={70} exact={16} unit="cuerdas padre evaluadas"/>

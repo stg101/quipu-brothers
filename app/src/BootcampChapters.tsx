@@ -200,7 +200,7 @@ function Scope({ data, error }: { data: JourneyData | null; error: string }) {
       <Takeaway title="La siguiente pregunta vuelve al objeto.">¿Qué podríamos observar en la construcción, la procedencia o la historia de estas piezas para relacionar su forma de contar con una misma actividad? Dejamos candidatos y relaciones comprobables para buscar esa respuesta.</Takeaway>
       <Sources ids={['BOOTCAMP','H-003','H-016']}/>
     </StorySection>
-    <StorySection chapter="alcance" index={3} title="Estas son nuestras conclusiones sobre el modelo." question="Podemos responder con relaciones concretas y controles reproducibles. Aquí reunimos los resultados que se sostienen, lo que corregimos y las interpretaciones que siguen abiertas." source={['H-003','H-010','H-016']}>
+    <StorySection chapter="alcance" index={3} title="Qué sostiene este conjunto de pruebas sobre el modelo." question="Podemos responder con relaciones concretas y controles reproducibles. Aquí reunimos los resultados que se sostienen, lo que corregimos y las interpretaciones que siguen abiertas." source={['H-003','H-010','H-016']}>
       <Conclusions data={data} error={error}/>
     </StorySection>
   </>;

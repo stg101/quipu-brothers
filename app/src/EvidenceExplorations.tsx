@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { fmt } from './components';
 import { Choices, Sources } from './Story';
+import { ShuffleAnimation } from './MiniQuipu';
 
 export function ModelComparison() {
   const [pair, setPair] = useState(0);
@@ -32,6 +33,7 @@ export function ShuffleIllustration() {
     <Choices items={['Original ilustrativo','Mezclar dentro de cada grupo','Mezclar entre grupos']} value={mode} onChange={setMode} label="Ilustrar dos tipos de control"/>
     <div className="shuffle-groups" aria-live="polite">{arrangements[mode].map((group,i) => <div key={i}><span>Grupo {i+1}</span><div className="order-values">{group.map((v,j) => <span className={v === null ? 'unknown-value' : ''} key={j}>{v === null ? '?' : v}</span>)}</div><span>Total conocido: {group.reduce<number>((s,v) => s+(v ?? 0),0)}{group.includes(null) ? ' · falta una cantidad' : ''}</span></div>)}</div>
     <p aria-live="polite">{notes[mode]}</p><p className="caption">Ejemplo inventado para explicar los controles. «?» es un dato ausente, no cero; el total conocido es parcial. Estas tres disposiciones no son réplicas de las pruebas estadísticas.</p>
+    <ShuffleAnimation mode={mode} onChange={setMode}/>
   </details>;
 }
 

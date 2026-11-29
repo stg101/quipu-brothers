@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, GitBranch } from 'lucide-react';
 import { KnotLogo, Modal, type Research } from './components';
-import { chapters, presentationRoute, type JourneyData } from './journey';
+import { chapters, chapterForView, presentationRoute, type JourneyData } from './journey';
 import { SourceContext, Sources } from './Story';
 import HuanucoChapter from './HuanucoChapter';
 import ResearchChapters from './ResearchChapters';
@@ -27,7 +27,7 @@ export default function App() {
   const [document, setDocument] = useState<Document | null>(null);
   const [sourceError, setSourceError] = useState('');
   const cache = useRef<Record<string, Document>>({});
-  const chapter = chapters[index];
+  const chapter = chapterForView(chapters[index], presentation);
   const inPresentation = (id: string) => presentationRoute.some(item => item === id);
   const visibleChapters = presentation ? chapters.filter(item => inPresentation(item.id)) : [...chapters];
   const visibleIndex = visibleChapters.findIndex(item => item.id === chapter.id);
@@ -68,13 +68,15 @@ export default function App() {
       if (target >= 0) { setIndex(target); if (!inPresentation(chapters[target].id)) setPresentation(false); }
       if (inPresentation(id)) setPresentation(new URLSearchParams(location.search).get('vista') === 'presentacion');
     };
+    // Conserva el capítulo de la URL si cambia el orden durante una recarga de Vite.
+    handleHistory();
     window.addEventListener('hashchange', handleHistory);
     window.addEventListener('popstate', handleHistory);
     return () => {
       window.removeEventListener('hashchange', handleHistory);
       window.removeEventListener('popstate', handleHistory);
     };
-  }, []);
+  }, [chapters]);
   useEffect(() => {
     window.document.title = `${chapter.title} · Quipu Brothers`;
     setReading(0);
@@ -85,7 +87,7 @@ export default function App() {
     }, { rootMargin: '-8% 0px -65% 0px', threshold: 0 });
     window.document.querySelectorAll('.story-section').forEach(element => observer.observe(element));
     return () => observer.disconnect();
-  }, [chapter.id]);
+  }, [chapter.id, chapter.title]);
 
   useEffect(() => {
     if (!source) return;
@@ -119,7 +121,7 @@ export default function App() {
       <div className="side-label mono">EL HILO DE NUESTRA<br/>INVESTIGACIÓN</div>
       <div className="view-switch" role="group" aria-label="Extensión del recorrido"><button aria-pressed={presentation} onClick={()=>switchView(true)}>Presentación breve</button><button aria-pressed={!presentation} onClick={()=>switchView(false)}>Recorrido completo</button></div>
       <nav className="timeline" aria-label="Orden explicativo de la investigación">
-        {visibleChapters.map((item, i) => <button key={item.id} className={`step ${item.id===chapter.id?'active':''}`} onClick={()=>navigate(chapters.indexOf(item))} aria-current={item.id===chapter.id?'page':undefined}><span className="step-dot mono">{String(i+1).padStart(2,'0')}</span><span>{item.title}<small>{item.period}</small></span></button>)}
+        {visibleChapters.map((item, i) => <button key={item.id} className={`step ${item.id===chapter.id?'active':''}`} onClick={()=>navigate(chapters.indexOf(item))} aria-current={item.id===chapter.id?'page':undefined}><span className="step-dot mono">{String(i+1).padStart(2,'0')}</span><span>{chapterForView(item,presentation).title}<small>{chapterForView(item,presentation).period}</small></span></button>)}
       </nav>
       <div className="side-bottom"><GitBranch size={23} strokeWidth={1.4}/><p>Orden explicativo.<br/>No cronología de trabajo.</p><span className="mono">QUIPU BROTHERS · 2026</span></div>
     </aside>
@@ -129,7 +131,7 @@ export default function App() {
         <div className="chapter-intro"><div className="eyebrow mono"><span className="accent-dot"/>CAPÍTULO {String(visibleIndex+1).padStart(2,'0')} · {chapter.period.toUpperCase()}</div><h1 id="chapter-title">{chapter.heading}</h1><p className="chapter-lead">{chapter.intro}</p><a className="start-reading" href={`#${chapter.id}--0`}><ArrowDown size={18}/>Seguir el razonamiento</a></div>
         <nav className="chapter-contents" aria-label="Partes de este capítulo">{chapter.sections.map((section,i)=><a href={`#${chapter.id}--${i}`} key={section} className={reading===i?'current':''} aria-current={reading===i?'location':undefined}><span>{String(i+1).padStart(2,'0')}</span>{section}</a>)}</nav>
         {chapter.id==='huanuco'?<HuanucoChapter data={data} error={error}/>:['modelo','patrones','alcance'].includes(chapter.id)?<BootcampChapters chapter={chapter.id} data={journey} error={journeyError}/>:<ResearchChapters chapter={chapter.id} data={journey} error={journeyError}/>}
-        <section className="chapter-transition"><span className="eyebrow mono">LA SIGUIENTE PREGUNTA</span><p>{chapter.bridge}</p>{next?<button className="primary next-chapter" onClick={()=>navigate(chapters.indexOf(next))}>Continuar: {next.title}<ArrowRight size={19}/></button>:presentation&&<button className="primary" onClick={()=>{ switchView(false); navigate(chapters.findIndex(c=>c.id==='huanuco')); }}>Explorar toda la evidencia</button>}</section>
+        <section className="chapter-transition"><span className="eyebrow mono">{next ? 'LA SIGUIENTE PREGUNTA' : 'LO QUE SIGUE ABIERTO'}</span><p>{chapter.bridge}</p>{next?<button className="primary next-chapter" onClick={()=>navigate(chapters.indexOf(next))}>Continuar: {chapterForView(next,presentation).title}<ArrowRight size={19}/></button>:presentation&&<button className="primary" onClick={()=>{ switchView(false); navigate(chapters.findIndex(c=>c.id==='huanuco')); }}>Explorar toda la evidencia</button>}</section>
         <section id={`${chapter.id}--sources`} className="chapter-sources"><h2>De dónde viene este capítulo</h2><p>Aquí puedes abrir la explicación histórica y los informes que respaldan este capítulo. Incluyen qué comparamos, cómo repetimos las pruebas y qué dudas siguen abiertas.</p><Sources ids={chapter.sources}/><p className="caption">Cada documento conserva método, tamaño de muestra, incertidumbre y pasos de reproducción. El corpus oficial se lee localmente.</p></section>
         <footer><span>QUIPU BROTHERS</span><div>{previous&&<button onClick={()=>navigate(chapters.indexOf(previous))}><ArrowLeft size={16}/>Capítulo anterior</button>}<span className="mono">{String(visibleIndex+1).padStart(2,'0')} / {String(visibleChapters.length).padStart(2,'0')}</span></div></footer>
       </article>

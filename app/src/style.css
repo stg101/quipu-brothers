@@ -231,6 +231,23 @@ footer button { display: inline-flex; align-items: center; gap: 8px; font-size: 
 .network-addition { font-family: 'IBM Plex Mono', monospace; font-size: 15px; margin-top: 12px; }
 .network-equality { font-size: 32px; color: var(--accent); }
 .child-inspection { margin-top: 12px; font-size: 14px; color: var(--muted); }
+.mini-quipu { width: 100%; max-width: 620px; margin: 18px auto; }
+.mini-quipu svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mini-quipu svg text { fill: var(--ink); font: 28px 'DM Sans Variable', sans-serif; }
+.mini-quipu svg .mini-cord-label { fill: var(--muted); font-size: 18px; }
+.mini-quipu svg .mini-parent-label { fill: var(--muted); font-size: 19px; }
+.mini-quipu svg .mini-parent-value { font-size: 30px; font-weight: 600; }
+.mini-quipu svg .mini-group-label { fill: var(--muted); font-size: 20px; }
+.mini-quipu svg .mini-active-text { fill: var(--accent); font-weight: 650; }
+.mini-quipu svg .mini-unknown { fill: var(--muted); }
+.mini-sum svg text { font-size: 34px; }
+.mini-sum svg .mini-cord-label, .mini-sum svg .mini-parent-label { font-size: 22px; }
+.mini-sum svg .mini-parent-value { font-size: 36px; }
+.mini-controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.mini-controls button { display: inline-flex; align-items: center; gap: 7px; padding: 9px 12px; min-height: 44px; border: 1px solid #aeb99f; border-radius: 3px; font-size: 14px; color: #3e5233; }
+.mini-controls button:hover { background: #edf1e4; }
+.mini-running-total { padding: 12px 15px; border-left: 3px solid #93a280; background: #f0f2e7; font-size: 16px; font-variant-numeric: tabular-nums; }
+.mini-running-total strong { color: var(--accent); }
 .condition-exhibit { margin-top: 22px; }
 .condition-exhibit > .choices { margin-top: 0; margin-bottom: 12px; }
 .cord-condition { display: grid; grid-template-columns: 90px minmax(0, 1fr); align-items: center; gap: 20px; }

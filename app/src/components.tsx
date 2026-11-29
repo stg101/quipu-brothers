@@ -19,6 +19,14 @@ export function KnotLogo() {
   return <svg viewBox="0 0 42 46" fill="none" aria-hidden="true"><path d="M5 8C15 4 27 13 37 8M10 8v26m11-25v32M32 9v25" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/><path d="m7 23 6 2m-6 2 6 2m5-9 6 2m-6 2 6 2m-6 2 6 2m5-7 6 2m-6 2 6 2" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round"/></svg>;
 }
 
+export function CordStroke({ d, stroke, missing = false }: { d: string; stroke: string; missing?: boolean }) {
+  return <g>
+    <path d={d} stroke="#564c3c" strokeOpacity=".1" strokeWidth="5" fill="none" transform="translate(1 1)"/>
+    <path d={d} stroke={stroke} strokeWidth="3.7" strokeLinecap="round" fill="none" strokeDasharray={missing ? '3 5' : undefined}/>
+    <path d={d} stroke="#fff" strokeOpacity=".28" strokeWidth="1" fill="none" strokeDasharray="2 4"/>
+  </g>;
+}
+
 function CordBundle({ group, selected, prefix }: { group: Group; selected: boolean; prefix: string }) {
   const count = group.cords.length;
   const span = Math.min(80, Math.max(14, count * 12));
@@ -32,9 +40,7 @@ function CordBundle({ group, selected, prefix }: { group: Group; selected: boole
       const end = 101 + (i*13 + cord.order*7) % 29;
       const d = `M${x} 15 C${x-2} 35 ${x+3} 58 ${x} 76 S${x-3} ${end-13} ${x+1} ${end}`;
       return <g key={cord.id} opacity={cord.value === null ? .5 : 1}>
-        <path d={d} stroke="#564c3c" strokeOpacity=".1" strokeWidth="5" fill="none" transform="translate(1 1)"/>
-        <path d={d} stroke={`url(#${prefix}-${i})`} strokeWidth="3.7" strokeLinecap="round" fill="none" strokeDasharray={cord.value === null ? '3 5' : undefined}/>
-        <path d={d} stroke="#fff" strokeOpacity=".28" strokeWidth="1" fill="none" strokeDasharray="2 4"/>
+        <CordStroke d={d} stroke={`url(#${prefix}-${i})`} missing={cord.value === null}/>
         <ellipse cx={x} cy="17" rx="3.4" ry="5" stroke={cordColors(cord.color)[0]} strokeWidth="2" fill="none"/>
         {selected && <circle cx={x+1} cy={end+7} r="2" fill="var(--accent)"/>}
       </g>;

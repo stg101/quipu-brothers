@@ -143,9 +143,26 @@ function reconcile(prev: Seed[], targets: Slot[]): Seed[] {
       }
     }
   }
-  // semillas previas no reutilizadas -> se desvanecen (p. ej. anulación Chinkay)
+  // Semillas previas no reutilizadas: se desvanecen, pero deslizándose hacia el
+  // punto de fusión (la semilla superviviente más cercana de su color). Así un
+  // acarreo como Pisqa (2 en [5] -> 1 en el nivel superior) o una anulación se ven
+  // como una fusión suave y no como un salto brusco.
+  const survivors = result.slice();
   for (const s of alive) {
-    if (!used.has(s.id)) result.push({ ...s, dying: true });
+    if (used.has(s.id)) continue;
+    let tx = s.x;
+    let ty = s.y;
+    let bestD = Infinity;
+    for (const w of survivors) {
+      if (w.pol !== s.pol) continue;
+      const d = (w.x - s.x) ** 2 + (w.y - s.y) ** 2;
+      if (d < bestD) {
+        bestD = d;
+        tx = w.x;
+        ty = w.y;
+      }
+    }
+    result.push({ ...s, x: tx, y: ty, dying: true });
   }
   return result;
 }
