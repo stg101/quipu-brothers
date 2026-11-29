@@ -3,9 +3,9 @@ import { motion, useReducedMotion } from 'motion/react';
 import { X } from 'lucide-react';
 
 export type Cord = { id: string; order: number; value: number | null; color: string | null; status: string };
-export type Group = { key: string; cords: Cord[]; total: number; known: number; missing: number };
+export type Group = { key: string; cord_count?: number; cords: Cord[]; total: number; known: number; missing: number };
 export type Candidate = { quipu_id: string; alias: string | null; provenance: string | null; museum: string | null; record: number; groups: Group[]; reversed: boolean; coverage: number; score: number };
-export type Research = { reference: Group[]; matches: Candidate[]; count: number; reference_cords: number };
+export type Research = { summary_only?: boolean; reference: Group[]; matches: Candidate[]; count: number; reference_cords: number };
 export type View = 'cords' | 'values';
 const nf = new Intl.NumberFormat('es-PE');
 export const fmt = (n: number) => nf.format(n);
@@ -52,16 +52,17 @@ export function GroupDrawing({ groups, view, selected, onSelect, id, scale }: {
   groups: Group[]; view: View; selected: number | null; onSelect: (index: number) => void; id: string; scale: number;
 }) {
   const reduceMotion = useReducedMotion();
+  if (groups.some(g => g.cord_count !== undefined)) view = 'values';
   const total = groups.reduce((sum, g) => sum+g.total, 0);
   return <div className={`group-drawing ${view === 'cords' ? 'with-rope' : 'with-bars'}`}>
     {view === 'cords' && <div className="primary-cord" aria-hidden="true"/>}
-    {groups.map((group, i) => <motion.button layout key={`${id}-${group.key}`} className={`group ${selected === i ? 'selected' : ''}`} onClick={() => onSelect(i)} aria-pressed={selected === i} aria-label={`Posición ${i+1}: ${fmt(group.total)} en ${group.cords.length} cuerdas; ${group.missing} valores sin registrar`} transition={{ type: 'spring', stiffness: 130, damping: 22 }}>
+    {groups.map((group, i) => <motion.button layout key={`${id}-${group.key}`} className={`group ${selected === i ? 'selected' : ''}`} onClick={() => onSelect(i)} aria-pressed={selected === i} aria-label={`Posición ${i+1}: ${fmt(group.total)} en ${group.cord_count ?? group.cords.length} cuerdas; ${group.missing} valores sin registrar`} transition={{ type: 'spring', stiffness: 130, damping: 22 }}>
       <span className="group-number mono">{i+1}</span>
       <div className="group-shape">
         {view === 'cords' ? <CordBundle group={group} selected={selected === i} prefix={`${id}-${group.key}`}/> : <div className="bar-area"><motion.div className="quantity-bar" initial={reduceMotion ? false : { height: 0 }} animate={{ height: `${group.total / total / scale * 85}%` }} transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 120, damping: 22 }}/><span className="bar-percent">{(group.total / total * 100).toFixed(1)} %</span></div>}
       </div>
       <span className="group-total">{fmt(group.total)}{group.missing > 0 && <sup>*</sup>}</span>
-      <span className="group-count">{group.cords.length} {group.cords.length === 1 ? 'cuerda' : 'cuerdas'}</span>
+      <span className="group-count">{group.cord_count ?? group.cords.length} {(group.cord_count ?? group.cords.length) === 1 ? 'cuerda' : 'cuerdas'}</span>
     </motion.button>)}
   </div>;
 }

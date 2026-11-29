@@ -93,11 +93,14 @@ resource "google_cloud_run_v2_service" "demo" {
       min_instance_count = 0
       max_instance_count = 2
     }
-    volumes {
-      name = "private-corpus"
-      gcs {
-        bucket    = google_storage_bucket.corpus.name
-        read_only = true
+    dynamic "volumes" {
+      for_each = var.public_presentation ? [] : [1]
+      content {
+        name = "private-corpus"
+        gcs {
+          bucket    = google_storage_bucket.corpus.name
+          read_only = true
+        }
       }
     }
     containers {
@@ -108,9 +111,16 @@ resource "google_cloud_run_v2_service" "demo" {
       resources {
         limits = { cpu = "1", memory = "512Mi" }
       }
-      volume_mounts {
-        name       = "private-corpus"
-        mount_path = "/mnt/corpus"
+      dynamic "volume_mounts" {
+        for_each = var.public_presentation ? [] : [1]
+        content {
+          name       = "private-corpus"
+          mount_path = "/mnt/corpus"
+        }
+      }
+      env {
+        name  = "QUIPU_PUBLIC_PRESENTATION"
+        value = var.public_presentation ? "1" : "0"
       }
       env {
         name  = "QUIPU_CORPUS_SOURCE"
@@ -124,12 +134,15 @@ resource "google_cloud_run_v2_service" "demo" {
         name  = "QUIPU_ACCESS_EXPIRES_AT"
         value = var.access_expires_at
       }
-      env {
-        name = "QUIPU_ACCESS_TOKEN"
-        value_source {
-          secret_key_ref {
-            secret  = google_secret_manager_secret.access.secret_id
-            version = var.access_secret_version
+      dynamic "env" {
+        for_each = var.public_presentation ? [] : [1]
+        content {
+          name = "QUIPU_ACCESS_TOKEN"
+          value_source {
+            secret_key_ref {
+              secret  = google_secret_manager_secret.access.secret_id
+              version = var.access_secret_version
+            }
           }
         }
       }
@@ -148,7 +161,7 @@ resource "google_cloud_run_v2_service" "demo" {
   depends_on = [google_storage_bucket_iam_member.reader, google_secret_manager_secret_iam_member.reader]
 }
 
-# Cloud Run acepta tráfico web, pero la aplicación exige sesión en página y API.
+# Presentación pública con resultados derivados; sesión opcional en modo privado.
 # /healthz y el bootstrap de acceso no contienen datos del corpus ni la demo.
 resource "google_cloud_run_v2_service_iam_member" "web" {
   count    = var.image == "" ? 0 : 1

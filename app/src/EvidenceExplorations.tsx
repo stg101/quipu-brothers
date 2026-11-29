@@ -61,7 +61,7 @@ export function CandidateStability({ rows, selected, onSelect }: { rows: Record<
   </details>;
 }
 
-type NetworkExample = { target: string; group: number; cord: number; values: number[]; total: number; value: number };
+type NetworkExample = { summary_only?: boolean; cord_count?: number; target: string; group: number; cord: number; values: number[]; total: number; value: number };
 export function NetworkInspection({ target }: { target: string }) {
   const [rows, setRows] = useState<NetworkExample[]>([]);
   const [index, setIndex] = useState(0);
@@ -79,8 +79,8 @@ export function NetworkInspection({ target }: { target: string }) {
   return <details className="evidence-exploration"><summary>Abrir los números de una conexión</summary>
     {!row ? <p role="status">{error || 'Leyendo ejemplos documentados…'}</p> : <>
       <Choices items={examples.map(r => `Grupo ${r.group} · ${r.total === r.value ? 'igualdad exacta' : 'aproximación'}`)} value={index} onChange={setIndex} label="Inspeccionar una conexión numérica"/>
-      <div className="network-numbers" aria-live="polite"><div><span>QU0502 · grupo {row.group}</span><p className="network-addition">{row.values.map(fmt).join(' + ')}</p><strong>Suma: {fmt(row.total)}</strong></div><span className="network-equality">{row.total === row.value ? '=' : '≈'}</span><div><span>{target} · cuerda #{row.cord}</span><strong>{fmt(row.value)}</strong><p>{row.total === row.value ? 'Coincidencia exacta' : `Diferencia de ${fmt(Math.abs(row.total-row.value))}`}</p></div></div>
-      <p className="caption">Ejemplos completos del recorrido detectado, leídos del corpus local sin copiar sus cuerdas al código web. La aproximación admite como máximo el mayor de 2 unidades o el 0,5 % de la suma, redondeado hacia arriba. Una correspondencia no demuestra por sí sola una transferencia histórica.</p>
+      <div className="network-numbers" aria-live="polite"><div><span>QU0502 · grupo {row.group}</span><p className="network-addition">{row.summary_only ? `Total de ${row.cord_count} cantidades` : row.values.map(fmt).join(' + ')}</p><strong>Suma: {fmt(row.total)}</strong></div><span className="network-equality">{row.total === row.value ? '=' : '≈'}</span><div><span>{target} · cuerda #{row.cord}</span><strong>{fmt(row.value)}</strong><p>{row.total === row.value ? 'Coincidencia exacta' : `Diferencia de ${fmt(Math.abs(row.total-row.value))}`}</p></div></div>
+      <p className="caption">Correspondencias seleccionadas del recorrido detectado. En la presentación pública mostramos totales derivados, sin inventarios de cuerdas. La aproximación admite como máximo el mayor de 2 unidades o el 0,5 % de la suma, redondeado hacia arriba. Una correspondencia no demuestra por sí sola una transferencia histórica.</p>
     </>}
   </details>;
 }

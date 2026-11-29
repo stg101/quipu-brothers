@@ -1,3 +1,4 @@
+import { stateServiceLabels, stateServiceDetails } from './modelServices';
 import { useState } from 'react';
 import { Bars, Choices, Sources, Stat, StorySection, Takeaway, Unavailable } from './Story';
 import type { JourneyData } from './journey';
@@ -16,18 +17,19 @@ const local = [
 ];
 const tolerances = ['0', '0.05', '0.1', '0.2'];
 
-function Motif({ values, scale = 1, labels, factor, showTotal = false }: {
-  values: number[]; scale?: number; labels?: string[]; factor?: number; showTotal?: boolean;
+function Motif({ values, scale = 1, labels, factor, details, showTotal = false }: {
+  values: number[]; scale?: number; labels?: string[]; details?: string[]; factor?: number; showTotal?: boolean;
 }) {
   const max = Math.max(...values);
   const amounts = values.map(v => v * scale);
   const number = (value: number) => Number(value.toFixed(2)).toLocaleString('es');
   return <div className="motif-example">
-    <div className="motif-scroll"><div className="motif-diagram" style={{ gridTemplateColumns: `repeat(${values.length}, minmax(90px, 1fr))`, minWidth: `${values.length * 106}px` }} role="group" aria-label="Cantidades y relaciones del ejemplo">
+    <div className="motif-scroll"><div className="motif-diagram" style={{ gridTemplateColumns: `repeat(${values.length}, minmax(90px, 1fr))`, minWidth: `${values.length * (details ? 150 : 106)}px` }} role="group" aria-label="Cantidades y relaciones del ejemplo">
       {values.map((value, i) => <div className="motif-cord" key={i}>
         <div className="motif-line" style={{ height: `${42 + value / max * 80}px` }} aria-hidden="true"><span/></div>
         <strong>{number(amounts[i])}</strong>
         {labels && <span className="motif-label">{labels[i]}</span>}
+        {details && <span className="motif-detail">{details[i]}</span>}
         {factor !== undefined && <span className="motif-factor">{number(value / factor)} × {number(factor * scale)}</span>}
       </div>)}
     </div></div>
@@ -57,7 +59,7 @@ function Model() {
   const [category, setCategory] = useState(0);
   const [scale, setScale] = useState(0);
   const blocks = [
-    { name: 'Servicios estatales', total: '1 500', description: 'El modelo vincula a 400 constructores con 400 personas que los abastecen; después aparecen dos grupos de 150 y dos de 200. Son tres parejas iguales, en cantidades distintas. ¿Se repite esa manera de agrupar los servicios?', values: [400,400,150,150,200,200], factor: 50, labels: ['Construcción','Sustento en Cusco','Servicio a Huayna Cápac','Custodia de Túpac Inca','Guardas en Chachapoyas','Guardas en Quito'] },
+    { name: 'Servicios estatales', total: '1 500', description: 'El modelo vincula a 400 constructores con 400 personas que los abastecen; después aparecen dos grupos de 150 y dos de 200. Son tres parejas iguales, en cantidades distintas. ¿Se repite esa manera de agrupar los servicios?', values: [400,400,150,150,200,200], factor: 50, labels: stateServiceLabels },
     { name: 'Seis categorías locales', total: '1 380', description: 'Dentro de Huánuco, los servicios se reúnen en seis categorías: extraer, tejer, pastorear, producir alimentos, cazar y fabricar objetos. Cada una deja una forma numérica distinta. Esa diferencia nos permite hacer preguntas más precisas.', values: [360,440,240,180,40,120], factor: 20, labels: ['Extractores','Tejedores','Pastores','Productores','Cazadores','Artesanos'] },
     { name: 'Pareja de síntesis', total: '1 000', description: 'Al final aparecen 500 para el servicio militar y 500 para el sustento local. La pareja vuelve a relacionar dos funciones complementarias. ¿Habrá parejas iguales en los extremos de otros quipus? Encontrarlas todavía no nos diría para qué servían.', values: [500,500], factor: 500, labels: ['Servicio militar','Sustento local'] },
   ];
@@ -66,7 +68,7 @@ function Model() {
     <StorySection chapter="modelo" index={0} title="Una lectura histórica nos dio una pista." question="En 1549, autoridades chupaychas de Huánuco leyeron ante visitadores españoles los servicios registrados en un quipu. A partir de esa lectura, el modelo presentado por Alejo en la hackatón reconstruye cómo podían organizarse esas cuentas. ¿Qué podríamos reconocer de esa organización en otros quipus?" source={['BOOTCAMP','H-016']}>
       <div className="exhibit"><Choices items={blocks.map(b => b.name)} value={part} onChange={setPart} label="Partes del modelo etnohistórico"/>
         <div className="result-panel"><Stat value={chosen.total} label="total de servicios en esta parte del modelo"/><p aria-live="polite">{chosen.description}</p></div>
-        <h3>Así se forma el total</h3><Motif values={chosen.values} labels={chosen.labels} factor={chosen.factor} showTotal/><p className="caption">Actividades según la interpretación histórica de Huánuco. En otros quipus buscamos la relación numérica, sin asignarles automáticamente estos oficios.</p>
+        <h3>Así se forma el total</h3><Motif values={chosen.values} labels={chosen.labels} factor={chosen.factor} details={part===0 ? stateServiceDetails : undefined} showTotal/><p className="caption">Actividades según la interpretación histórica de Huánuco. En otros quipus buscamos la relación numérica, sin asignarles automáticamente estos oficios.</p>
       </div>
       <Takeaway title="Cada relación abre una pregunta.">Si estas cuentas seguían una manera compartida de organizar servicios, quizá algunas relaciones reaparezcan en otras piezas. Empezamos por buscarlas por separado; después preguntamos si también aparecen juntas.</Takeaway>
     </StorySection>
@@ -200,7 +202,7 @@ function Scope({ data, error }: { data: JourneyData | null; error: string }) {
       <Takeaway title="La siguiente pregunta vuelve al objeto.">¿Qué podríamos observar en la construcción, la procedencia o la historia de estas piezas para relacionar su forma de contar con una misma actividad? Dejamos candidatos y relaciones comprobables para buscar esa respuesta.</Takeaway>
       <Sources ids={['BOOTCAMP','H-003','H-016']}/>
     </StorySection>
-    <StorySection chapter="alcance" index={3} title="Qué sostiene este conjunto de pruebas sobre el modelo." question="Podemos responder con relaciones concretas y controles reproducibles. Aquí reunimos los resultados que se sostienen, lo que corregimos y las interpretaciones que siguen abiertas." source={['H-003','H-010','H-016']}>
+    <StorySection chapter="alcance" index={3} title="Qué sostiene este conjunto de pruebas sobre el modelo." question="Podemos responder con relaciones concretas y controles reproducibles. Aquí reunimos los resultados que se sostienen, lo que corregimos y las interpretaciones que siguen abiertas." source={['H-003','H-010','H-016','REPARTOS','SIMILARES']}>
       <Conclusions data={data} error={error}/>
     </StorySection>
   </>;

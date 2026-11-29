@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { ArrowRight, Check, Equal, Minus, Search } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { CordStroke } from './components';
@@ -6,37 +6,42 @@ import { Bars, Choices, StorySection, Takeaway, Unavailable } from './Story';
 import type { JourneyData } from './journey';
 import './question-one.css';
 import VectorStructure from './VectorStructure';
-import { AuditedRelations, CandidateLedger, CategoryOverview, ClusterDiagnostics, ClusterMap, CoverageChart, RepartitionAudit, type AtlasEvidence } from './ResearchAtlas';
+import { stateServiceLabels, stateServiceDetails } from './modelServices';
+import { CategoryErrorHelp, CategoryValidationHelp } from './CategoryExplanations';
+import { AuditedRelations, CandidateLedger, CategoryOverview, ClusterDiagnostics, ClusterMap, CoverageChart, RepartitionAudit } from './ResearchAtlas';
 
-type Row = Record<string, string>;
-type Evidence = AtlasEvidence & {
-  execution: { n_vectors: number; n_representatives: number; n_cluster: number; summaries: { view: string; p_holm2: number; ARI_mean: number }[] };
-  categories: Row[]; examples: Row[]; profiles: Row[]; members: Row[]; neighbors: Row[]; blocks: Row[]; sensitivity: Row[]; separators: Row[];
-};
+import { useSimilarityEvidence, type SimilarityEvidence as Evidence } from './similarityEvidence';
 const n = (v: number | string) => Number(v).toLocaleString('es', { maximumFractionDigits: 2 });
 const pct = (v: number | string) => `${n(Number(v) * 100)} %`;
 const chapter = 'pregunta-1';
 
-function Cords({ values, factor, labels }: { values: number[]; factor: number; labels: string[] }) {
+export function Cords({ values, factor, labels, details }: { values: number[]; factor: number; labels: string[]; details?: string[] }) {
   const reduced = useReducedMotion();
   return <figure className="q1-cords">
-    <svg viewBox={`0 0 ${values.length * 110} 155`} role="img" aria-label={values.map((v,i) => `${labels[i]}: ${n(v)}, ${n(v/factor)} por ${n(factor)}`).join('; ')}>
-      <CordStroke d={`M10 18H${values.length * 110 - 10}`} stroke="#9c876b"/>
-      {values.map((value,i) => <motion.g key={i} initial={false} animate={{ x: 55+i*110 }} transition={{ duration: reduced ? 0 : .35 }}>
-        <CordStroke d="M0 18C-3 42 4 61 0 79" stroke={i%2 ? '#9b4930' : '#718263'}/>
-        <text y="105" textAnchor="middle" className="q1-cord-value">{n(value)}</text>
-        <text y="131" textAnchor="middle" className="q1-cord-factor">{n(value/factor)} × {n(factor)}</text>
-      </motion.g>)}
-    </svg>
-    <div className="q1-cord-labels" style={{gridTemplateColumns:`repeat(${values.length},1fr)`}}>{labels.map((label,i)=><span key={i}>{label}</span>)}</div>
-    <figcaption>Esquema de cantidades y relaciones. Colores, longitudes y trazos ilustrativos; no reconstruyen las cuerdas ni los nudos del objeto.</figcaption>
+    <div className="q1-cord-scroll" tabIndex={0} role="region" aria-label="Cantidades y categorías; desplázate horizontalmente si no caben todas">
+      <div className="q1-cord-grid" style={{ gridTemplateColumns: `repeat(${values.length}, minmax(135px, 1fr))`, minWidth: `${values.length * 150}px` }}>
+        <div className="q1-primary-rope" aria-hidden="true"/>
+        {values.map((value,i) => <div className="q1-cord-column" key={i}>
+          <svg viewBox="0 0 110 155" role="img" aria-label={`${labels[i]}: ${n(value)}, ${n(value/factor)} por ${n(factor)}`}>
+            <motion.g initial={false} animate={{ x:55 }} transition={{ duration:reduced ? 0 : .35 }}>
+              <CordStroke d="M0 18C-3 42 4 61 0 79" stroke={i%2 ? '#9b4930' : '#718263'}/>
+              <text y="105" textAnchor="middle" className="q1-cord-value">{n(value)}</text>
+              <text y="131" textAnchor="middle" className="q1-cord-factor">{n(value/factor)} × {n(factor)}</text>
+            </motion.g>
+          </svg>
+          <strong className="q1-category-name">{labels[i]}</strong>
+          {details && <p className="q1-category-detail">{details[i]}</p>}
+        </div>)}
+      </div>
+    </div>
+    <figcaption>Funciones según la lectura histórica del modelo. Colores, longitudes y trazos ilustrativos; no reconstruyen las cuerdas ni los nudos del objeto.</figcaption>
   </figure>;
 }
 
 function ModelClues() {
   const [part,setPart] = useState(0), [scale,setScale] = useState(0);
   const parts = [
-    { label:'Parejas estatales', values:[400,400,150,150,200,200], factor:50, labels:['Construcción','Sustento','Servicio','Custodia','Guardas','Guardas'], text:'Tres parejas iguales, cada una con una magnitud distinta. La pista es cómo se relacionan las cantidades, no que todos los quipus tengan 400 o 150.' },
+    { label:'Parejas estatales', values:[400,400,150,150,200,200], factor:50, labels:stateServiceLabels, text:'Tres parejas iguales, cada una con una magnitud distinta. La pista es cómo se relacionan las cantidades, no que todos los quipus tengan 400 o 150.' },
     { label:'Relaciones locales', values:[40,40,40,60], factor:20, labels:['Maíz','Ají','Sal','Coca'], text:'En los productores del modelo, tres servicios tienen la misma cantidad y otro una mayor. Probamos tanto la razón exacta 1 : 1 : 1 : 1,5 como la propiedad más general de «tres iguales y uno mayor».' },
     { label:'Pareja de cierre', values:[500,500], factor:500, labels:['Servicio militar','Sustento local'], text:'Al final, 500 y 500 forman otra pareja. Buscamos extremos con cantidades semejantes, sin exigir 500 ni atribuirles automáticamente esas funciones.' },
   ];
@@ -44,7 +49,7 @@ function ModelClues() {
   return <div className="exhibit q1-model">
     <Choices items={parts.map(p=>p.label)} value={part} onChange={setPart} label="Elegir una pista de Huánuco"/>
     <p aria-live="polite">{p.text}</p>
-    <Cords values={p.values.map(v=>v*multiplier)} factor={p.factor*multiplier} labels={p.labels}/>
+    <Cords values={p.values.map(v=>v*multiplier)} factor={p.factor*multiplier} labels={p.labels} details={part===0 ? stateServiceDetails : undefined}/>
     <div className="q1-scale"><span>¿Y si otra población usaba otra escala?</span><Choices items={['Modelo','Ejemplo: mitad','Ejemplo: doble']} value={scale} onChange={setScale} label="Cambiar la escala de la ilustración"/></div>
     <p className="q1-equation">{p.values.map(v=>n(v*multiplier)).join(' + ')} = <strong>{n(p.values.reduce((a,b)=>a+b,0)*multiplier)}</strong></p>
     {scale > 0 && <p className="caption">Ejemplo inventado al cambiar la escala. El modelo documentado se ve en «Modelo»; este control no ejecuta un análisis.</p>}
@@ -56,34 +61,31 @@ const categories = [
   { name:'Tejedores', pattern:'tejedores_10_1', values:[400,40], factor:40, labels:['Tejedores','Tintoreros'], clue:'Una cantidad es diez veces la otra. Buscamos 10 : 1 a cualquier escala.' },
   { name:'Productores', pattern:'productores_tres_iguales_uno_mayor', values:[40,40,40,60], factor:20, labels:['Maíz','Ají','Sal','Coca'], clue:'Tres iguales y una mayor: una característica compartida, aunque la cuarta no sea exactamente una vez y media.' },
   { name:'Artesanos', pattern:'artesanos_tres_iguales', values:[40,40,40], factor:40, labels:['Calzado','Carpintería','Alfarería'], clue:'Tres cantidades iguales consecutivas. Reconocer la forma no identifica sus oficios.' },
-  { name:'Tres parejas', pattern:'estatal_tres_pares', values:[400,400,150,150,200,200], factor:50, labels:['Construcción','Sustento','Servicio','Custodia','Guardas','Guardas'], clue:'La parte estatal del modelo sugiere tres parejas consecutivas, iguales dentro de cada pareja y de magnitudes distintas entre parejas. En otras piezas buscamos esa forma sin asignarles estas funciones.' },
+  { name:'Tres parejas', pattern:'estatal_tres_pares', values:[400,400,150,150,200,200], factor:50, labels:stateServiceLabels, clue:'La parte estatal del modelo sugiere tres parejas consecutivas, iguales dentro de cada pareja y de magnitudes distintas entre parejas. En otras piezas buscamos esa forma sin asignarles estas funciones.' },
   { name:'Pareja extrema', pattern:'pareja_extremo', values:[500,500], factor:500, labels:['Servicio militar','Sustento local'], clue:'El cierre del modelo sugiere una pareja semejante en un extremo. La búsqueda admite ambos sentidos, sin exigir 500. Una pareja interior no sustituye un extremo desconocido.' },
 ];
-function CategorySearch({ data, journey }: { data: Evidence; journey: JourneyData | null }) {
+export function CategorySearch({ data, journey }: { data: Evidence; journey: JourneyData | null }) {
   const [category,setCategory]=useState(1),[tolerance,setTolerance]=useState(0);
   const c=categories[category], row=data.categories.find(r=>r.pattern===c.pattern)!;
   const count=Number(row[['exact','within10','within20'][tolerance]]);
   const examples=data.examples.filter(r=>r.pattern===c.pattern && Number(r.error)<=[1e-12,.10+1e-12,.20+1e-12][tolerance]);
-  const audited=journey?.bootcamp.find(r=>r.family==='artesanos_tres_iguales'&&r.cohort==='integras_conservadoras'&&r.null==='agrupacion'&&Number(r.metric)===0);
   return <>
     <div className="exhibit">
       <Choices items={categories.map(c=>c.name)} value={category} onChange={setCategory} label="Explorar categorías de la referencia"/>
-      <p>{c.clue}</p><Cords values={c.values} factor={c.factor} labels={c.labels}/>
+      <p>{c.clue}</p><Cords values={c.values} factor={c.factor} labels={c.labels} details={c.pattern==='estatal_tres_pares' ? stateServiceDetails : undefined}/>
       <Choices items={['Relación exacta','Hasta 10 % de error','Hasta 20 % de error']} value={tolerance} onChange={setTolerance} label="Elegir tolerancia descriptiva"/>
+      <CategoryErrorHelp pattern={c.pattern} tolerance={tolerance}/>
       <div className="q1-count" aria-live="polite"><strong>{count}</strong><div><span>piezas con al menos una coincidencia</span><small>Entre {n(row.evaluable_q)} piezas con una ventana evaluable para esta relación.</small></div></div>
       <div className="q1-count-track" role="img" aria-label={`${count} de ${row.evaluable_q} piezas evaluables`}><span style={{width:`${count/Number(row.evaluable_q)*100}%`}}/></div>
       <p className="caption">Búsqueda ampliada sobre partes conocidas de 576 fichas, resumida por pieza distinta. Las tolerancias conservan la métrica de cada motivo; no son probabilidades de acierto ni nuevos resultados de significación.</p>
       {examples.length>0 && <details><summary>Ver ejemplos y dónde aparece la relación</summary><div className="q1-example-list">{examples.map(r=><p key={r.q}><strong>{r.q}</strong> · cuerdas {r.first}–{r.last} · error {pct(r.error)}{Number(r.n_tied)>1?` · ${r.n_tied} casos empatan en ese error`:''}</p>)}</div><p className="caption">Se muestran hasta tres ejemplos del catálogo. Pueden ser fragmentos de un grupo; no se etiquetan como una categoría histórica completa.</p></details>}
     </div>
-    <details className="method-note"><summary>Encontrar una forma y comprobar que se repite más de lo esperado son preguntas distintas</summary>
-      <p>El catálogo de arriba conserva coincidencias. Una prueba anterior, con su propia cohorte y controles, volvió a buscar las relaciones tras mezclar las cantidades. Algunas formas conservan señal: 21 de 154 contrastes, reunidos en cuatro familias correlacionadas. No son 21 descubrimientos independientes.</p>
-      {audited && <><Bars unit={`Ejemplo auditado: tres iguales exactos · ${audited.n_eligible} fichas evaluables`} rows={[{label:'En los registros originales',value:Number(audited.observed),accent:true},{label:'Promedio al mezclar',value:Number(audited.expected_refined)}]}/><p>Corrección conjunta de este contraste: {n(audited.p_holm_joint154_refined)}. Esta prueba no se transfiere a las 576 fichas de la búsqueda ampliada ni valida cada coincidencia individual.</p></>}
-    </details>
+    <CategoryValidationHelp rows={journey?.bootcamp}/>
     <Takeaway title="Conservar una pista también significa decir cuándo no alcanza.">Un valor aislado no permite reconocer a los cazadores. La relación pastoral se explora solo como vínculo padre–hija, porque la hija de ajuste no está registrada en esa categoría del CSV del modelo. No fabricamos una lista de oficios a partir de números sueltos.</Takeaway>
   </>;
 }
 
-function BlockSearch({ data }: { data: Evidence }) {
+export function BlockSearch({ data }: { data: Evidence }) {
   const [selected,setSelected]=useState(0),[control,setControl]=useState(0);
   const q=['QU0168','QU0120','QU0184'][selected];
   const row=selected===2?data.sensitivity[0]:data.blocks.find(r=>r.q===q);
@@ -110,7 +112,7 @@ function BlockSearch({ data }: { data: Evidence }) {
   </div>;
 }
 
-function Neighbors({data}: {data:Evidence}) {
+export function Neighbors({data}: {data:Evidence}) {
   const [view,setView]=useState(0),[reference,setReference]=useState(0);
   const views=['combinada','numerica','color','jerarquia'];
   const rows=data.neighbors.filter(r=>r.query===(reference?'MODELO_csv26':'MODELO_base23')&&r.view===views[view]);
@@ -136,8 +138,7 @@ function Verdicts() {
 }
 
 export default function QuestionOne({journey}: {journey:JourneyData|null}) {
-  const [data,setData]=useState<Evidence|null>(null),[error,setError]=useState('');
-  useEffect(()=>{const controller=new AbortController();fetch('/api/similarity-story',{signal:controller.signal}).then(async r=>{if(!r.ok)throw Error('No se pudo leer el catálogo de semejanzas.');return r.json();}).then(setData).catch(e=>{if(e.name!=='AbortError')setError(e.message);});return()=>controller.abort();},[]);
+  const { data, error } = useSimilarityEvidence();
   const waiting=<Unavailable error={error}/>;
   return <div className="question-one">
     <div className="q1-official-question"><span className="mono">PREGUNTA 1 · BASES DE LA HACKATÓN</span><p>¿Qué quipus del corpus presentan patrones estructurales, numéricos y cromáticos compatibles con el modelo etnohistórico?</p><div><span>Reconocer relaciones</span><ArrowRight size={14}/><span>Buscar semejanzas</span><ArrowRight size={14}/><span>Delimitar lo encontrado</span></div></div>

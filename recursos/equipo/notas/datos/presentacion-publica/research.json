@@ -1,0 +1,3178 @@
+{
+  "count": 52,
+  "reference_cords": 26,
+  "summary_only": true,
+  "source": "Resumen derivado de H-001; sin inventarios de cuerdas",
+  "reference": [
+    {
+      "key": "1",
+      "total": 360,
+      "known": 4,
+      "missing": 0,
+      "cord_count": 4,
+      "cords": []
+    },
+    {
+      "key": "2",
+      "total": 440,
+      "known": 2,
+      "missing": 0,
+      "cord_count": 2,
+      "cords": []
+    },
+    {
+      "key": "3",
+      "total": 240,
+      "known": 1,
+      "missing": 0,
+      "cord_count": 1,
+      "cords": []
+    },
+    {
+      "key": "4",
+      "total": 180,
+      "known": 4,
+      "missing": 0,
+      "cord_count": 4,
+      "cords": []
+    },
+    {
+      "key": "5",
+      "total": 40,
+      "known": 1,
+      "missing": 0,
+      "cord_count": 1,
+      "cords": []
+    },
+    {
+      "key": "6",
+      "total": 120,
+      "known": 3,
+      "missing": 0,
+      "cord_count": 3,
+      "cords": []
+    }
+  ],
+  "matches": [
+    {
+      "quipu_id": "QU0465",
+      "alias": "UR244",
+      "provenance": "Pachacamac",
+      "museum": "Ethnologisches Museum, Berlin, Germany",
+      "record": 1,
+      "reversed": false,
+      "coverage": 1.0,
+      "score": 0.9916861097634653,
+      "groups": [
+        {
+          "key": "1018398",
+          "total": 55,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1018399",
+          "total": 69,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1018400",
+          "total": 30,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1018401",
+          "total": 28,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1018402",
+          "total": 15,
+          "known": 8,
+          "missing": 0,
+          "cord_count": 8,
+          "cords": []
+        },
+        {
+          "key": "1018403",
+          "total": 25,
+          "known": 8,
+          "missing": 0,
+          "cord_count": 8,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0007",
+      "alias": "AS007",
+      "provenance": null,
+      "museum": "National Museum of the American Indian, New York, NY; Washington D.C., USA",
+      "record": 1,
+      "reversed": true,
+      "coverage": 0.8333333333333334,
+      "score": 0.9855870551298327,
+      "groups": [
+        {
+          "key": "1019981",
+          "total": 170,
+          "known": 1,
+          "missing": 0,
+          "cord_count": 1,
+          "cords": []
+        },
+        {
+          "key": "1019980",
+          "total": 149,
+          "known": 5,
+          "missing": 2,
+          "cord_count": 7,
+          "cords": []
+        },
+        {
+          "key": "1019979",
+          "total": 80,
+          "known": 1,
+          "missing": 0,
+          "cord_count": 1,
+          "cords": []
+        },
+        {
+          "key": "1019978",
+          "total": 82,
+          "known": 6,
+          "missing": 0,
+          "cord_count": 6,
+          "cords": []
+        },
+        {
+          "key": "1019977",
+          "total": 30,
+          "known": 3,
+          "missing": 1,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1019976",
+          "total": 45,
+          "known": 4,
+          "missing": 1,
+          "cord_count": 5,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0462",
+      "alias": "UR241",
+      "provenance": null,
+      "museum": "Ethnologisches Museum, Berlin, Germany",
+      "record": 1,
+      "reversed": true,
+      "coverage": 0.8928571428571429,
+      "score": 0.9850025930512858,
+      "groups": [
+        {
+          "key": "1018284",
+          "total": 31,
+          "known": 8,
+          "missing": 2,
+          "cord_count": 10,
+          "cords": []
+        },
+        {
+          "key": "1018283",
+          "total": 42,
+          "known": 1,
+          "missing": 0,
+          "cord_count": 1,
+          "cords": []
+        },
+        {
+          "key": "1018282",
+          "total": 17,
+          "known": 8,
+          "missing": 0,
+          "cord_count": 8,
+          "cords": []
+        },
+        {
+          "key": "1018281",
+          "total": 18,
+          "known": 1,
+          "missing": 0,
+          "cord_count": 1,
+          "cords": []
+        },
+        {
+          "key": "1018278",
+          "total": 9,
+          "known": 1,
+          "missing": 0,
+          "cord_count": 1,
+          "cords": []
+        },
+        {
+          "key": "1018277",
+          "total": 18,
+          "known": 6,
+          "missing": 1,
+          "cord_count": 7,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0190",
+      "alias": "AS178",
+      "provenance": "near Lima",
+      "museum": "Ethnologisches Museum, Berlin, Germany",
+      "record": 1,
+      "reversed": false,
+      "coverage": 0.9166666666666666,
+      "score": 0.9833190789208094,
+      "groups": [
+        {
+          "key": "1005035",
+          "total": 110,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1005036",
+          "total": 130,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1005037",
+          "total": 80,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1005038",
+          "total": 24,
+          "known": 3,
+          "missing": 1,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1005039",
+          "total": 27,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1005040",
+          "total": 27,
+          "known": 3,
+          "missing": 1,
+          "cord_count": 4,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0085",
+      "alias": "AS075",
+      "provenance": "Pachacamac",
+      "museum": "Musée du quai Branly - Jacques Chirac, Paris, France",
+      "record": 1,
+      "reversed": false,
+      "coverage": 0.8,
+      "score": 0.9804263952808451,
+      "groups": [
+        {
+          "key": "1012896",
+          "total": 36,
+          "known": 5,
+          "missing": 0,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1012897",
+          "total": 31,
+          "known": 5,
+          "missing": 0,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1012898",
+          "total": 16,
+          "known": 4,
+          "missing": 1,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1012899",
+          "total": 12,
+          "known": 4,
+          "missing": 1,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1012900",
+          "total": 8,
+          "known": 3,
+          "missing": 2,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1012901",
+          "total": 9,
+          "known": 3,
+          "missing": 2,
+          "cord_count": 5,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0098",
+      "alias": "UR1088;AS088;N006",
+      "provenance": "Huacho",
+      "museum": "Museum Fünf Kontinente, Munich, Germany",
+      "record": 1,
+      "reversed": false,
+      "coverage": 0.9473684210526315,
+      "score": 0.9795663030797725,
+      "groups": [
+        {
+          "key": "1008591",
+          "total": 14,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1008592",
+          "total": 13,
+          "known": 3,
+          "missing": 0,
+          "cord_count": 3,
+          "cords": []
+        },
+        {
+          "key": "1008593",
+          "total": 8,
+          "known": 3,
+          "missing": 0,
+          "cord_count": 3,
+          "cords": []
+        },
+        {
+          "key": "1008594",
+          "total": 7,
+          "known": 3,
+          "missing": 0,
+          "cord_count": 3,
+          "cords": []
+        },
+        {
+          "key": "1008595",
+          "total": 5,
+          "known": 3,
+          "missing": 0,
+          "cord_count": 3,
+          "cords": []
+        },
+        {
+          "key": "1008596",
+          "total": 4,
+          "known": 2,
+          "missing": 1,
+          "cord_count": 3,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0191",
+      "alias": "UR1179;AS179",
+      "provenance": "Ica",
+      "museum": "Ethnologisches Museum, Berlin, Germany",
+      "record": 1,
+      "reversed": false,
+      "coverage": 0.9333333333333333,
+      "score": 0.979515379941786,
+      "groups": [
+        {
+          "key": "1005043",
+          "total": 6344,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1005044",
+          "total": 8360,
+          "known": 3,
+          "missing": 0,
+          "cord_count": 3,
+          "cords": []
+        },
+        {
+          "key": "1005045",
+          "total": 4750,
+          "known": 2,
+          "missing": 0,
+          "cord_count": 2,
+          "cords": []
+        },
+        {
+          "key": "1005046",
+          "total": 2642,
+          "known": 2,
+          "missing": 0,
+          "cord_count": 2,
+          "cords": []
+        },
+        {
+          "key": "1005047",
+          "total": 50,
+          "known": 2,
+          "missing": 0,
+          "cord_count": 2,
+          "cords": []
+        },
+        {
+          "key": "1005048",
+          "total": 37,
+          "known": 1,
+          "missing": 1,
+          "cord_count": 2,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0152",
+      "alias": "UR1140;AS140;N009",
+      "provenance": "Nazca",
+      "museum": "Ethnologisches Museum, Berlin, Germany",
+      "record": 1,
+      "reversed": false,
+      "coverage": 1.0,
+      "score": 0.9788892502831134,
+      "groups": [
+        {
+          "key": "1004238",
+          "total": 299,
+          "known": 9,
+          "missing": 0,
+          "cord_count": 9,
+          "cords": []
+        },
+        {
+          "key": "1004239",
+          "total": 356,
+          "known": 9,
+          "missing": 0,
+          "cord_count": 9,
+          "cords": []
+        },
+        {
+          "key": "1004240",
+          "total": 237,
+          "known": 9,
+          "missing": 0,
+          "cord_count": 9,
+          "cords": []
+        },
+        {
+          "key": "1004241",
+          "total": 186,
+          "known": 9,
+          "missing": 0,
+          "cord_count": 9,
+          "cords": []
+        },
+        {
+          "key": "1004242",
+          "total": 101,
+          "known": 9,
+          "missing": 0,
+          "cord_count": 9,
+          "cords": []
+        },
+        {
+          "key": "1004243",
+          "total": 194,
+          "known": 9,
+          "missing": 0,
+          "cord_count": 9,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0428",
+      "alias": "UR205",
+      "provenance": null,
+      "museum": "Ethnologisches Museum, Berlin, Germany",
+      "record": 1,
+      "reversed": true,
+      "coverage": 1.0,
+      "score": 0.9772420476770314,
+      "groups": [
+        {
+          "key": "1017149",
+          "total": 22,
+          "known": 2,
+          "missing": 0,
+          "cord_count": 2,
+          "cords": []
+        },
+        {
+          "key": "1017148",
+          "total": 31,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1017147",
+          "total": 23,
+          "known": 3,
+          "missing": 0,
+          "cord_count": 3,
+          "cords": []
+        },
+        {
+          "key": "1017146",
+          "total": 8,
+          "known": 3,
+          "missing": 0,
+          "cord_count": 3,
+          "cords": []
+        },
+        {
+          "key": "1017145",
+          "total": 7,
+          "known": 1,
+          "missing": 0,
+          "cord_count": 1,
+          "cords": []
+        },
+        {
+          "key": "1017144",
+          "total": 12,
+          "known": 1,
+          "missing": 0,
+          "cord_count": 1,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0413",
+      "alias": "UR190",
+      "provenance": "Huaca Perez, Lima (a.k.a Hda. Infantas and Tambo Inca)",
+      "museum": "Musée du quai Branly - Jacques Chirac, Paris, France",
+      "record": 1,
+      "reversed": true,
+      "coverage": 0.8013698630136986,
+      "score": 0.9727465458408276,
+      "groups": [
+        {
+          "key": "1016414",
+          "total": 356,
+          "known": 33,
+          "missing": 2,
+          "cord_count": 35,
+          "cords": []
+        },
+        {
+          "key": "1016413",
+          "total": 533,
+          "known": 31,
+          "missing": 3,
+          "cord_count": 34,
+          "cords": []
+        },
+        {
+          "key": "1016412",
+          "total": 386,
+          "known": 22,
+          "missing": 10,
+          "cord_count": 32,
+          "cords": []
+        },
+        {
+          "key": "1016411",
+          "total": 111,
+          "known": 13,
+          "missing": 4,
+          "cord_count": 17,
+          "cords": []
+        },
+        {
+          "key": "1016410",
+          "total": 80,
+          "known": 6,
+          "missing": 4,
+          "cord_count": 10,
+          "cords": []
+        },
+        {
+          "key": "1016409",
+          "total": 68,
+          "known": 12,
+          "missing": 6,
+          "cord_count": 18,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0389",
+      "alias": "UR166",
+      "provenance": "Huando, Chancay, Peru (Gaffron Collection)",
+      "museum": "American Museum of Natural History, New York, NY, USA",
+      "record": 1,
+      "reversed": true,
+      "coverage": 0.9333333333333333,
+      "score": 0.9725226469307151,
+      "groups": [
+        {
+          "key": "1016102",
+          "total": 805,
+          "known": 1,
+          "missing": 0,
+          "cord_count": 1,
+          "cords": []
+        },
+        {
+          "key": "1016101",
+          "total": 805,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1016100",
+          "total": 612,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1016099",
+          "total": 612,
+          "known": 1,
+          "missing": 0,
+          "cord_count": 1,
+          "cords": []
+        },
+        {
+          "key": "1016098",
+          "total": 135,
+          "known": 1,
+          "missing": 0,
+          "cord_count": 1,
+          "cords": []
+        },
+        {
+          "key": "1016097",
+          "total": 87,
+          "known": 3,
+          "missing": 1,
+          "cord_count": 4,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0187",
+      "alias": "UR1175;AS175",
+      "provenance": "Pachacamac",
+      "museum": "Ethnologisches Museum, Berlin, Germany",
+      "record": 1,
+      "reversed": true,
+      "coverage": 0.8,
+      "score": 0.9719569032475771,
+      "groups": [
+        {
+          "key": "1004834",
+          "total": 149,
+          "known": 5,
+          "missing": 0,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1004833",
+          "total": 129,
+          "known": 5,
+          "missing": 0,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1004832",
+          "total": 117,
+          "known": 4,
+          "missing": 1,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1004831",
+          "total": 49,
+          "known": 4,
+          "missing": 1,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1004830",
+          "total": 16,
+          "known": 3,
+          "missing": 2,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1004829",
+          "total": 17,
+          "known": 3,
+          "missing": 2,
+          "cord_count": 5,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0451",
+      "alias": "UR229",
+      "provenance": "Ica",
+      "museum": "Ethnologisches Museum, Berlin, Germany",
+      "record": 1,
+      "reversed": false,
+      "coverage": 1.0,
+      "score": 0.9711439074304412,
+      "groups": [
+        {
+          "key": "1017774",
+          "total": 571,
+          "known": 11,
+          "missing": 0,
+          "cord_count": 11,
+          "cords": []
+        },
+        {
+          "key": "1017775",
+          "total": 565,
+          "known": 11,
+          "missing": 0,
+          "cord_count": 11,
+          "cords": []
+        },
+        {
+          "key": "1017776",
+          "total": 477,
+          "known": 11,
+          "missing": 0,
+          "cord_count": 11,
+          "cords": []
+        },
+        {
+          "key": "1017777",
+          "total": 264,
+          "known": 11,
+          "missing": 0,
+          "cord_count": 11,
+          "cords": []
+        },
+        {
+          "key": "1017778",
+          "total": 235,
+          "known": 11,
+          "missing": 0,
+          "cord_count": 11,
+          "cords": []
+        },
+        {
+          "key": "1017779",
+          "total": 262,
+          "known": 11,
+          "missing": 0,
+          "cord_count": 11,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0101",
+      "alias": "UR1091;AS091",
+      "provenance": null,
+      "museum": "Museum Fünf Kontinente, Munich, Germany",
+      "record": 1,
+      "reversed": false,
+      "coverage": 0.9032258064516129,
+      "score": 0.9700941949062236,
+      "groups": [
+        {
+          "key": "1008568",
+          "total": 63,
+          "known": 6,
+          "missing": 1,
+          "cord_count": 7,
+          "cords": []
+        },
+        {
+          "key": "1008569",
+          "total": 62,
+          "known": 1,
+          "missing": 0,
+          "cord_count": 1,
+          "cords": []
+        },
+        {
+          "key": "1008570",
+          "total": 18,
+          "known": 6,
+          "missing": 0,
+          "cord_count": 6,
+          "cords": []
+        },
+        {
+          "key": "1008571",
+          "total": 21,
+          "known": 6,
+          "missing": 0,
+          "cord_count": 6,
+          "cords": []
+        },
+        {
+          "key": "1008572",
+          "total": 14,
+          "known": 6,
+          "missing": 0,
+          "cord_count": 6,
+          "cords": []
+        },
+        {
+          "key": "1008573",
+          "total": 11,
+          "known": 3,
+          "missing": 2,
+          "cord_count": 5,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0461",
+      "alias": "UR240",
+      "provenance": null,
+      "museum": "Ethnologisches Museum, Berlin, Germany",
+      "record": 1,
+      "reversed": false,
+      "coverage": 0.8727272727272727,
+      "score": 0.969805470052296,
+      "groups": [
+        {
+          "key": "1018381",
+          "total": 945,
+          "known": 5,
+          "missing": 0,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1018382",
+          "total": 1287,
+          "known": 17,
+          "missing": 1,
+          "cord_count": 18,
+          "cords": []
+        },
+        {
+          "key": "1018383",
+          "total": 867,
+          "known": 12,
+          "missing": 4,
+          "cord_count": 16,
+          "cords": []
+        },
+        {
+          "key": "1018384",
+          "total": 107,
+          "known": 6,
+          "missing": 1,
+          "cord_count": 7,
+          "cords": []
+        },
+        {
+          "key": "1018385",
+          "total": 61,
+          "known": 5,
+          "missing": 1,
+          "cord_count": 6,
+          "cords": []
+        },
+        {
+          "key": "1018386",
+          "total": 371,
+          "known": 3,
+          "missing": 0,
+          "cord_count": 3,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0373",
+      "alias": "UR149",
+      "provenance": "Hacienda Ullujalla y Callengo",
+      "museum": "Museo Regional de Ica Adolfo Bermúdez Jenkins, Ica, Peru",
+      "record": 1,
+      "reversed": false,
+      "coverage": 0.9629629629629629,
+      "score": 0.969076581616815,
+      "groups": [
+        {
+          "key": "1014240",
+          "total": 600,
+          "known": 8,
+          "missing": 0,
+          "cord_count": 8,
+          "cords": []
+        },
+        {
+          "key": "1014241",
+          "total": 601,
+          "known": 1,
+          "missing": 0,
+          "cord_count": 1,
+          "cords": []
+        },
+        {
+          "key": "1014242",
+          "total": 203,
+          "known": 7,
+          "missing": 1,
+          "cord_count": 8,
+          "cords": []
+        },
+        {
+          "key": "1014243",
+          "total": 324,
+          "known": 1,
+          "missing": 0,
+          "cord_count": 1,
+          "cords": []
+        },
+        {
+          "key": "1014244",
+          "total": 187,
+          "known": 8,
+          "missing": 0,
+          "cord_count": 8,
+          "cords": []
+        },
+        {
+          "key": "1014245",
+          "total": 277,
+          "known": 1,
+          "missing": 0,
+          "cord_count": 1,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0186",
+      "alias": "AS174",
+      "provenance": "Between Ica and Pisco",
+      "museum": "Ethnologisches Museum, Berlin, Germany",
+      "record": 1,
+      "reversed": false,
+      "coverage": 1.0,
+      "score": 0.9689635230378064,
+      "groups": [
+        {
+          "key": "1002239",
+          "total": 28,
+          "known": 2,
+          "missing": 0,
+          "cord_count": 2,
+          "cords": []
+        },
+        {
+          "key": "1002240",
+          "total": 27,
+          "known": 2,
+          "missing": 0,
+          "cord_count": 2,
+          "cords": []
+        },
+        {
+          "key": "1002241",
+          "total": 19,
+          "known": 2,
+          "missing": 0,
+          "cord_count": 2,
+          "cords": []
+        },
+        {
+          "key": "1002242",
+          "total": 16,
+          "known": 2,
+          "missing": 0,
+          "cord_count": 2,
+          "cords": []
+        },
+        {
+          "key": "1002243",
+          "total": 13,
+          "known": 2,
+          "missing": 0,
+          "cord_count": 2,
+          "cords": []
+        },
+        {
+          "key": "1002244",
+          "total": 7,
+          "known": 2,
+          "missing": 0,
+          "cord_count": 2,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0239",
+      "alias": "UR010",
+      "provenance": "Leymebamba",
+      "museum": "Centro Mallqui, Museo Leymebamba, Leymebamba, Peru",
+      "record": 1,
+      "reversed": true,
+      "coverage": 0.9,
+      "score": 0.9675647732127919,
+      "groups": [
+        {
+          "key": "1000050",
+          "total": 115,
+          "known": 8,
+          "missing": 1,
+          "cord_count": 9,
+          "cords": []
+        },
+        {
+          "key": "1000049",
+          "total": 214,
+          "known": 6,
+          "missing": 2,
+          "cord_count": 8,
+          "cords": []
+        },
+        {
+          "key": "1000048",
+          "total": 115,
+          "known": 7,
+          "missing": 0,
+          "cord_count": 7,
+          "cords": []
+        },
+        {
+          "key": "1000047",
+          "total": 126,
+          "known": 5,
+          "missing": 0,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1000046",
+          "total": 23,
+          "known": 7,
+          "missing": 1,
+          "cord_count": 8,
+          "cords": []
+        },
+        {
+          "key": "1000045",
+          "total": 20,
+          "known": 3,
+          "missing": 0,
+          "cord_count": 3,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0160",
+      "alias": "UR1148;AS148",
+      "provenance": "Ocucaje",
+      "museum": "Ethnologisches Museum, Berlin, Germany",
+      "record": 1,
+      "reversed": false,
+      "coverage": 1.0,
+      "score": 0.9667655659582902,
+      "groups": [
+        {
+          "key": "1004341",
+          "total": 3387,
+          "known": 2,
+          "missing": 0,
+          "cord_count": 2,
+          "cords": []
+        },
+        {
+          "key": "1004342",
+          "total": 2815,
+          "known": 2,
+          "missing": 0,
+          "cord_count": 2,
+          "cords": []
+        },
+        {
+          "key": "1004343",
+          "total": 1201,
+          "known": 2,
+          "missing": 0,
+          "cord_count": 2,
+          "cords": []
+        },
+        {
+          "key": "1004344",
+          "total": 799,
+          "known": 2,
+          "missing": 0,
+          "cord_count": 2,
+          "cords": []
+        },
+        {
+          "key": "1004345",
+          "total": 703,
+          "known": 2,
+          "missing": 0,
+          "cord_count": 2,
+          "cords": []
+        },
+        {
+          "key": "1004346",
+          "total": 685,
+          "known": 2,
+          "missing": 0,
+          "cord_count": 2,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0120",
+      "alias": "UR1109;AS109",
+      "provenance": "Ica",
+      "museum": "Ethnologisches Museum, Berlin, Germany",
+      "record": 1,
+      "reversed": false,
+      "coverage": 0.8181818181818182,
+      "score": 0.9662320294406742,
+      "groups": [
+        {
+          "key": "1002158",
+          "total": 620,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1002159",
+          "total": 520,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1002160",
+          "total": 520,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1002161",
+          "total": 323,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1002162",
+          "total": 202,
+          "known": 1,
+          "missing": 2,
+          "cord_count": 3,
+          "cords": []
+        },
+        {
+          "key": "1002163",
+          "total": 202,
+          "known": 1,
+          "missing": 2,
+          "cord_count": 3,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0161",
+      "alias": "UR1149;AS149",
+      "provenance": "Ocucaje",
+      "museum": "Ethnologisches Museum, Berlin, Germany",
+      "record": 1,
+      "reversed": false,
+      "coverage": 0.9230769230769231,
+      "score": 0.9661961131325931,
+      "groups": [
+        {
+          "key": "1004363",
+          "total": 6444,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1004364",
+          "total": 6154,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1004365",
+          "total": 5967,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1004366",
+          "total": 1767,
+          "known": 2,
+          "missing": 2,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1004367",
+          "total": 881,
+          "known": 5,
+          "missing": 0,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1004368",
+          "total": 971,
+          "known": 5,
+          "missing": 0,
+          "cord_count": 5,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0008",
+      "alias": "AS008",
+      "provenance": null,
+      "museum": "Pitt Rivers Museum, University of Oxford, Oxford, England",
+      "record": 1,
+      "reversed": true,
+      "coverage": 0.8333333333333334,
+      "score": 0.9657038412498651,
+      "groups": [
+        {
+          "key": "1020056",
+          "total": 2174,
+          "known": 5,
+          "missing": 0,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1020055",
+          "total": 2331,
+          "known": 4,
+          "missing": 1,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1020054",
+          "total": 1184,
+          "known": 4,
+          "missing": 1,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1020053",
+          "total": 1360,
+          "known": 4,
+          "missing": 1,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1020052",
+          "total": 1089,
+          "known": 4,
+          "missing": 1,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1020050",
+          "total": 1050,
+          "known": 4,
+          "missing": 1,
+          "cord_count": 5,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0110",
+      "alias": "UR1100;AS100",
+      "provenance": "Ica",
+      "museum": "Ethnologisches Museum, Berlin, Germany",
+      "record": 1,
+      "reversed": false,
+      "coverage": 0.9777777777777777,
+      "score": 0.9639503838712945,
+      "groups": [
+        {
+          "key": "1001881",
+          "total": 259,
+          "known": 1,
+          "missing": 0,
+          "cord_count": 1,
+          "cords": []
+        },
+        {
+          "key": "1001882",
+          "total": 259,
+          "known": 6,
+          "missing": 0,
+          "cord_count": 6,
+          "cords": []
+        },
+        {
+          "key": "1001883",
+          "total": 86,
+          "known": 9,
+          "missing": 0,
+          "cord_count": 9,
+          "cords": []
+        },
+        {
+          "key": "1001884",
+          "total": 39,
+          "known": 9,
+          "missing": 1,
+          "cord_count": 10,
+          "cords": []
+        },
+        {
+          "key": "1001885",
+          "total": 31,
+          "known": 10,
+          "missing": 0,
+          "cord_count": 10,
+          "cords": []
+        },
+        {
+          "key": "1001886",
+          "total": 42,
+          "known": 9,
+          "missing": 0,
+          "cord_count": 9,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0087",
+      "alias": "AS077",
+      "provenance": null,
+      "museum": "Musée du quai Branly - Jacques Chirac, Paris, France",
+      "record": 1,
+      "reversed": false,
+      "coverage": 0.9545454545454546,
+      "score": 0.963608241351188,
+      "groups": [
+        {
+          "key": "1006066",
+          "total": 23,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1006067",
+          "total": 17,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1006068",
+          "total": 19,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1006069",
+          "total": 10,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1006070",
+          "total": 2,
+          "known": 2,
+          "missing": 1,
+          "cord_count": 3,
+          "cords": []
+        },
+        {
+          "key": "1006071",
+          "total": 7,
+          "known": 3,
+          "missing": 0,
+          "cord_count": 3,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0148",
+      "alias": "UR1136;AS136",
+      "provenance": "Nazca",
+      "museum": "Ethnologisches Museum, Berlin, Germany",
+      "record": 1,
+      "reversed": true,
+      "coverage": 1.0,
+      "score": 0.962255976547833,
+      "groups": [
+        {
+          "key": "1002857",
+          "total": 419,
+          "known": 9,
+          "missing": 0,
+          "cord_count": 9,
+          "cords": []
+        },
+        {
+          "key": "1002856",
+          "total": 438,
+          "known": 9,
+          "missing": 0,
+          "cord_count": 9,
+          "cords": []
+        },
+        {
+          "key": "1002855",
+          "total": 435,
+          "known": 9,
+          "missing": 0,
+          "cord_count": 9,
+          "cords": []
+        },
+        {
+          "key": "1002854",
+          "total": 137,
+          "known": 9,
+          "missing": 0,
+          "cord_count": 9,
+          "cords": []
+        },
+        {
+          "key": "1002853",
+          "total": 137,
+          "known": 9,
+          "missing": 0,
+          "cord_count": 9,
+          "cords": []
+        },
+        {
+          "key": "1002852",
+          "total": 202,
+          "known": 9,
+          "missing": 0,
+          "cord_count": 9,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0422",
+      "alias": "UR199",
+      "provenance": "Pachacamac",
+      "museum": "Ethnologisches Museum, Berlin, Germany",
+      "record": 1,
+      "reversed": true,
+      "coverage": 0.84,
+      "score": 0.9620827461614404,
+      "groups": [
+        {
+          "key": "1016733",
+          "total": 103,
+          "known": 3,
+          "missing": 1,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1016732",
+          "total": 94,
+          "known": 3,
+          "missing": 1,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1016731",
+          "total": 69,
+          "known": 3,
+          "missing": 1,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1016730",
+          "total": 69,
+          "known": 3,
+          "missing": 0,
+          "cord_count": 3,
+          "cords": []
+        },
+        {
+          "key": "1016729",
+          "total": 41,
+          "known": 4,
+          "missing": 1,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1016728",
+          "total": 55,
+          "known": 5,
+          "missing": 0,
+          "cord_count": 5,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0078",
+      "alias": "AS068;UR281",
+      "provenance": "Monte de Cacatilla, Valle de Nazca",
+      "museum": "Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru",
+      "record": 1,
+      "reversed": false,
+      "coverage": 0.9230769230769231,
+      "score": 0.9620123941424714,
+      "groups": [
+        {
+          "key": "1019744",
+          "total": 1852,
+          "known": 5,
+          "missing": 1,
+          "cord_count": 6,
+          "cords": []
+        },
+        {
+          "key": "1019745",
+          "total": 2250,
+          "known": 6,
+          "missing": 0,
+          "cord_count": 6,
+          "cords": []
+        },
+        {
+          "key": "1019746",
+          "total": 1740,
+          "known": 6,
+          "missing": 0,
+          "cord_count": 6,
+          "cords": []
+        },
+        {
+          "key": "1019747",
+          "total": 249,
+          "known": 6,
+          "missing": 1,
+          "cord_count": 7,
+          "cords": []
+        },
+        {
+          "key": "1019748",
+          "total": 253,
+          "known": 7,
+          "missing": 0,
+          "cord_count": 7,
+          "cords": []
+        },
+        {
+          "key": "1019749",
+          "total": 215,
+          "known": 6,
+          "missing": 1,
+          "cord_count": 7,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0055",
+      "alias": "AS045",
+      "provenance": null,
+      "museum": "Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru",
+      "record": 1,
+      "reversed": true,
+      "coverage": 0.9642857142857143,
+      "score": 0.9612096771797543,
+      "groups": [
+        {
+          "key": "1005994",
+          "total": 164,
+          "known": 6,
+          "missing": 1,
+          "cord_count": 7,
+          "cords": []
+        },
+        {
+          "key": "1005993",
+          "total": 138,
+          "known": 5,
+          "missing": 0,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1005992",
+          "total": 64,
+          "known": 5,
+          "missing": 0,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1005991",
+          "total": 30,
+          "known": 3,
+          "missing": 0,
+          "cord_count": 3,
+          "cords": []
+        },
+        {
+          "key": "1005990",
+          "total": 41,
+          "known": 6,
+          "missing": 0,
+          "cord_count": 6,
+          "cords": []
+        },
+        {
+          "key": "1005989",
+          "total": 28,
+          "known": 2,
+          "missing": 0,
+          "cord_count": 2,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0485",
+      "alias": "UR264",
+      "provenance": "Incahuasi",
+      "museum": "Complejo arqueológico Inkawasi, Cañete, Lima, Peru",
+      "record": 1,
+      "reversed": false,
+      "coverage": 0.8787878787878788,
+      "score": 0.9604179233623297,
+      "groups": [
+        {
+          "key": "1019048",
+          "total": 283,
+          "known": 5,
+          "missing": 1,
+          "cord_count": 6,
+          "cords": []
+        },
+        {
+          "key": "1019049",
+          "total": 275,
+          "known": 5,
+          "missing": 0,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1019050",
+          "total": 316,
+          "known": 7,
+          "missing": 0,
+          "cord_count": 7,
+          "cords": []
+        },
+        {
+          "key": "1019051",
+          "total": 150,
+          "known": 4,
+          "missing": 1,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1019052",
+          "total": 59,
+          "known": 4,
+          "missing": 1,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1019053",
+          "total": 128,
+          "known": 4,
+          "missing": 1,
+          "cord_count": 5,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0183",
+      "alias": "AS171",
+      "provenance": "Ica",
+      "museum": "Ethnologisches Museum, Berlin, Germany",
+      "record": 1,
+      "reversed": false,
+      "coverage": 1.0,
+      "score": 0.9602000760650357,
+      "groups": [
+        {
+          "key": "1004749",
+          "total": 72,
+          "known": 2,
+          "missing": 0,
+          "cord_count": 2,
+          "cords": []
+        },
+        {
+          "key": "1004750",
+          "total": 60,
+          "known": 2,
+          "missing": 0,
+          "cord_count": 2,
+          "cords": []
+        },
+        {
+          "key": "1004751",
+          "total": 30,
+          "known": 2,
+          "missing": 0,
+          "cord_count": 2,
+          "cords": []
+        },
+        {
+          "key": "1004752",
+          "total": 39,
+          "known": 2,
+          "missing": 0,
+          "cord_count": 2,
+          "cords": []
+        },
+        {
+          "key": "1004753",
+          "total": 25,
+          "known": 2,
+          "missing": 0,
+          "cord_count": 2,
+          "cords": []
+        },
+        {
+          "key": "1004754",
+          "total": 33,
+          "known": 2,
+          "missing": 0,
+          "cord_count": 2,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0431",
+      "alias": "UR208",
+      "provenance": "Pachacamac",
+      "museum": "Ethnologisches Museum, Berlin, Germany",
+      "record": 1,
+      "reversed": false,
+      "coverage": 0.9333333333333333,
+      "score": 0.9590377042511771,
+      "groups": [
+        {
+          "key": "1017233",
+          "total": 291,
+          "known": 5,
+          "missing": 0,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1017234",
+          "total": 299,
+          "known": 5,
+          "missing": 0,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1017235",
+          "total": 190,
+          "known": 5,
+          "missing": 0,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1017236",
+          "total": 250,
+          "known": 5,
+          "missing": 0,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1017237",
+          "total": 126,
+          "known": 5,
+          "missing": 0,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1017238",
+          "total": 70,
+          "known": 3,
+          "missing": 2,
+          "cord_count": 5,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0572",
+      "alias": "PE056",
+      "provenance": null,
+      "museum": "Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru",
+      "record": 1,
+      "reversed": false,
+      "coverage": 0.9428571428571428,
+      "score": 0.9571803299929494,
+      "groups": [
+        {
+          "key": "1018812",
+          "total": 133,
+          "known": 9,
+          "missing": 0,
+          "cord_count": 9,
+          "cords": []
+        },
+        {
+          "key": "1018813",
+          "total": 140,
+          "known": 8,
+          "missing": 1,
+          "cord_count": 9,
+          "cords": []
+        },
+        {
+          "key": "1018814",
+          "total": 97,
+          "known": 6,
+          "missing": 0,
+          "cord_count": 6,
+          "cords": []
+        },
+        {
+          "key": "1018815",
+          "total": 50,
+          "known": 2,
+          "missing": 0,
+          "cord_count": 2,
+          "cords": []
+        },
+        {
+          "key": "1018816",
+          "total": 77,
+          "known": 6,
+          "missing": 0,
+          "cord_count": 6,
+          "cords": []
+        },
+        {
+          "key": "1018817",
+          "total": 62,
+          "known": 2,
+          "missing": 1,
+          "cord_count": 3,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0054",
+      "alias": "AS044",
+      "provenance": null,
+      "museum": "Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru",
+      "record": 1,
+      "reversed": true,
+      "coverage": 0.8620689655172413,
+      "score": 0.9570452044509596,
+      "groups": [
+        {
+          "key": "1012960",
+          "total": 40,
+          "known": 6,
+          "missing": 0,
+          "cord_count": 6,
+          "cords": []
+        },
+        {
+          "key": "1012958",
+          "total": 49,
+          "known": 6,
+          "missing": 0,
+          "cord_count": 6,
+          "cords": []
+        },
+        {
+          "key": "1012956",
+          "total": 43,
+          "known": 5,
+          "missing": 1,
+          "cord_count": 6,
+          "cords": []
+        },
+        {
+          "key": "1012955",
+          "total": 13,
+          "known": 3,
+          "missing": 0,
+          "cord_count": 3,
+          "cords": []
+        },
+        {
+          "key": "1012954",
+          "total": 15,
+          "known": 3,
+          "missing": 1,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1012953",
+          "total": 3,
+          "known": 2,
+          "missing": 2,
+          "cord_count": 4,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0427",
+      "alias": "UR204",
+      "provenance": null,
+      "museum": "Ethnologisches Museum, Berlin, Germany",
+      "record": 1,
+      "reversed": true,
+      "coverage": 1.0,
+      "score": 0.9564325146422403,
+      "groups": [
+        {
+          "key": "1017111",
+          "total": 14,
+          "known": 3,
+          "missing": 0,
+          "cord_count": 3,
+          "cords": []
+        },
+        {
+          "key": "1017110",
+          "total": 30,
+          "known": 1,
+          "missing": 0,
+          "cord_count": 1,
+          "cords": []
+        },
+        {
+          "key": "1017109",
+          "total": 12,
+          "known": 1,
+          "missing": 0,
+          "cord_count": 1,
+          "cords": []
+        },
+        {
+          "key": "1017108",
+          "total": 18,
+          "known": 2,
+          "missing": 0,
+          "cord_count": 2,
+          "cords": []
+        },
+        {
+          "key": "1017107",
+          "total": 6,
+          "known": 1,
+          "missing": 0,
+          "cord_count": 1,
+          "cords": []
+        },
+        {
+          "key": "1017106",
+          "total": 8,
+          "known": 2,
+          "missing": 0,
+          "cord_count": 2,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0575",
+      "alias": "QU002",
+      "provenance": null,
+      "museum": "Dallas Museum of Art, Dallas, TX, USA",
+      "record": 1,
+      "reversed": false,
+      "coverage": 0.819672131147541,
+      "score": 0.955658689082091,
+      "groups": [
+        {
+          "key": "1015325",
+          "total": 183,
+          "known": 7,
+          "missing": 2,
+          "cord_count": 9,
+          "cords": []
+        },
+        {
+          "key": "1015326",
+          "total": 124,
+          "known": 8,
+          "missing": 0,
+          "cord_count": 8,
+          "cords": []
+        },
+        {
+          "key": "1015327",
+          "total": 64,
+          "known": 8,
+          "missing": 1,
+          "cord_count": 9,
+          "cords": []
+        },
+        {
+          "key": "1015328",
+          "total": 59,
+          "known": 9,
+          "missing": 0,
+          "cord_count": 9,
+          "cords": []
+        },
+        {
+          "key": "1015329",
+          "total": 38,
+          "known": 9,
+          "missing": 0,
+          "cord_count": 9,
+          "cords": []
+        },
+        {
+          "key": "1015330",
+          "total": 38,
+          "known": 9,
+          "missing": 8,
+          "cord_count": 17,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0448",
+      "alias": "UR226",
+      "provenance": "Pachacamac",
+      "museum": "Ethnologisches Museum, Berlin, Germany",
+      "record": 1,
+      "reversed": true,
+      "coverage": 0.875,
+      "score": 0.9551673721419967,
+      "groups": [
+        {
+          "key": "1017710",
+          "total": 435,
+          "known": 3,
+          "missing": 1,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1017709",
+          "total": 647,
+          "known": 3,
+          "missing": 0,
+          "cord_count": 3,
+          "cords": []
+        },
+        {
+          "key": "1017708",
+          "total": 462,
+          "known": 2,
+          "missing": 1,
+          "cord_count": 3,
+          "cords": []
+        },
+        {
+          "key": "1017707",
+          "total": 513,
+          "known": 3,
+          "missing": 0,
+          "cord_count": 3,
+          "cords": []
+        },
+        {
+          "key": "1017706",
+          "total": 103,
+          "known": 1,
+          "missing": 0,
+          "cord_count": 1,
+          "cords": []
+        },
+        {
+          "key": "1017705",
+          "total": 61,
+          "known": 2,
+          "missing": 0,
+          "cord_count": 2,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0072",
+      "alias": "AS062",
+      "provenance": null,
+      "museum": "Óscar Núñez del Prado, Cuzco, Peru",
+      "record": 1,
+      "reversed": false,
+      "coverage": 0.8333333333333334,
+      "score": 0.9547370818618963,
+      "groups": [
+        {
+          "key": "1005389",
+          "total": 22,
+          "known": 2,
+          "missing": 0,
+          "cord_count": 2,
+          "cords": []
+        },
+        {
+          "key": "1005390",
+          "total": 21,
+          "known": 2,
+          "missing": 0,
+          "cord_count": 2,
+          "cords": []
+        },
+        {
+          "key": "1005391",
+          "total": 20,
+          "known": 2,
+          "missing": 0,
+          "cord_count": 2,
+          "cords": []
+        },
+        {
+          "key": "1005392",
+          "total": 17,
+          "known": 2,
+          "missing": 0,
+          "cord_count": 2,
+          "cords": []
+        },
+        {
+          "key": "1005393",
+          "total": 10,
+          "known": 1,
+          "missing": 1,
+          "cord_count": 2,
+          "cords": []
+        },
+        {
+          "key": "1005394",
+          "total": 9,
+          "known": 1,
+          "missing": 1,
+          "cord_count": 2,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0076",
+      "alias": "AS066",
+      "provenance": null,
+      "museum": "Óscar Núñez del Prado, Cuzco, Peru",
+      "record": 1,
+      "reversed": true,
+      "coverage": 1.0,
+      "score": 0.954255940636541,
+      "groups": [
+        {
+          "key": "1013546",
+          "total": 50,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1013545",
+          "total": 51,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1013543",
+          "total": 51,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1013542",
+          "total": 25,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1013540",
+          "total": 25,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1013539",
+          "total": 25,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0418",
+      "alias": "UR195",
+      "provenance": "Huacho",
+      "museum": "Ethnologisches Museum, Berlin, Germany",
+      "record": 1,
+      "reversed": false,
+      "coverage": 0.8333333333333334,
+      "score": 0.9539454279435579,
+      "groups": [
+        {
+          "key": "1016514",
+          "total": 51,
+          "known": 1,
+          "missing": 0,
+          "cord_count": 1,
+          "cords": []
+        },
+        {
+          "key": "1016515",
+          "total": 110,
+          "known": 1,
+          "missing": 0,
+          "cord_count": 1,
+          "cords": []
+        },
+        {
+          "key": "1016516",
+          "total": 28,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1016517",
+          "total": 25,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1016518",
+          "total": 11,
+          "known": 2,
+          "missing": 2,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1016519",
+          "total": 14,
+          "known": 3,
+          "missing": 1,
+          "cord_count": 4,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0135",
+      "alias": "UR1124;AS124",
+      "provenance": "Marquez",
+      "museum": "Ethnologisches Museum, Berlin, Germany",
+      "record": 1,
+      "reversed": true,
+      "coverage": 0.8529411764705882,
+      "score": 0.9536425877208611,
+      "groups": [
+        {
+          "key": "1002474",
+          "total": 204,
+          "known": 6,
+          "missing": 0,
+          "cord_count": 6,
+          "cords": []
+        },
+        {
+          "key": "1002473",
+          "total": 495,
+          "known": 5,
+          "missing": 1,
+          "cord_count": 6,
+          "cords": []
+        },
+        {
+          "key": "1002472",
+          "total": 237,
+          "known": 5,
+          "missing": 0,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1002471",
+          "total": 122,
+          "known": 5,
+          "missing": 1,
+          "cord_count": 6,
+          "cords": []
+        },
+        {
+          "key": "1002470",
+          "total": 128,
+          "known": 5,
+          "missing": 1,
+          "cord_count": 6,
+          "cords": []
+        },
+        {
+          "key": "1002469",
+          "total": 140,
+          "known": 3,
+          "missing": 2,
+          "cord_count": 5,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0193",
+      "alias": "AS181;UR236",
+      "provenance": null,
+      "museum": "Ethnologisches Museum, Berlin, Germany",
+      "record": 1,
+      "reversed": false,
+      "coverage": 0.9230769230769231,
+      "score": 0.9535842061583865,
+      "groups": [
+        {
+          "key": "1018149",
+          "total": 1065,
+          "known": 2,
+          "missing": 0,
+          "cord_count": 2,
+          "cords": []
+        },
+        {
+          "key": "1018150",
+          "total": 1025,
+          "known": 2,
+          "missing": 0,
+          "cord_count": 2,
+          "cords": []
+        },
+        {
+          "key": "1018151",
+          "total": 609,
+          "known": 2,
+          "missing": 0,
+          "cord_count": 2,
+          "cords": []
+        },
+        {
+          "key": "1018152",
+          "total": 702,
+          "known": 2,
+          "missing": 0,
+          "cord_count": 2,
+          "cords": []
+        },
+        {
+          "key": "1018153",
+          "total": 47,
+          "known": 1,
+          "missing": 1,
+          "cord_count": 2,
+          "cords": []
+        },
+        {
+          "key": "1018154",
+          "total": 832,
+          "known": 3,
+          "missing": 0,
+          "cord_count": 3,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0544",
+      "alias": "PE027",
+      "provenance": "Pachacamac",
+      "museum": "Museo de Sitio de Pachacamac, Pachacamac, Lima, Peru",
+      "record": 1,
+      "reversed": false,
+      "coverage": 0.8113207547169812,
+      "score": 0.9534158297396449,
+      "groups": [
+        {
+          "key": "1015075",
+          "total": 29606,
+          "known": 7,
+          "missing": 2,
+          "cord_count": 9,
+          "cords": []
+        },
+        {
+          "key": "1015076",
+          "total": 63238,
+          "known": 7,
+          "missing": 2,
+          "cord_count": 9,
+          "cords": []
+        },
+        {
+          "key": "1015077",
+          "total": 14944,
+          "known": 7,
+          "missing": 2,
+          "cord_count": 9,
+          "cords": []
+        },
+        {
+          "key": "1015078",
+          "total": 18248,
+          "known": 9,
+          "missing": 0,
+          "cord_count": 9,
+          "cords": []
+        },
+        {
+          "key": "1015080",
+          "total": 12826,
+          "known": 7,
+          "missing": 2,
+          "cord_count": 9,
+          "cords": []
+        },
+        {
+          "key": "1015081",
+          "total": 16302,
+          "known": 6,
+          "missing": 2,
+          "cord_count": 8,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0477",
+      "alias": "UR256",
+      "provenance": "Incahuasi",
+      "museum": "Complejo arqueológico Inkawasi, Cañete, Lima, Peru",
+      "record": 1,
+      "reversed": false,
+      "coverage": 0.8378378378378378,
+      "score": 0.9524940092447688,
+      "groups": [
+        {
+          "key": "1018928",
+          "total": 1763,
+          "known": 7,
+          "missing": 1,
+          "cord_count": 8,
+          "cords": []
+        },
+        {
+          "key": "1018929",
+          "total": 3037,
+          "known": 6,
+          "missing": 1,
+          "cord_count": 7,
+          "cords": []
+        },
+        {
+          "key": "1018930",
+          "total": 931,
+          "known": 4,
+          "missing": 1,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1018931",
+          "total": 1641,
+          "known": 5,
+          "missing": 1,
+          "cord_count": 6,
+          "cords": []
+        },
+        {
+          "key": "1018932",
+          "total": 1012,
+          "known": 5,
+          "missing": 1,
+          "cord_count": 6,
+          "cords": []
+        },
+        {
+          "key": "1018933",
+          "total": 405,
+          "known": 4,
+          "missing": 1,
+          "cord_count": 5,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0463",
+      "alias": "UR242",
+      "provenance": "Ica",
+      "museum": "Ethnologisches Museum, Berlin, Germany",
+      "record": 1,
+      "reversed": true,
+      "coverage": 0.8333333333333334,
+      "score": 0.9520244635824519,
+      "groups": [
+        {
+          "key": "1018241",
+          "total": 73,
+          "known": 8,
+          "missing": 0,
+          "cord_count": 8,
+          "cords": []
+        },
+        {
+          "key": "1018240",
+          "total": 59,
+          "known": 8,
+          "missing": 0,
+          "cord_count": 8,
+          "cords": []
+        },
+        {
+          "key": "1018239",
+          "total": 17,
+          "known": 6,
+          "missing": 2,
+          "cord_count": 8,
+          "cords": []
+        },
+        {
+          "key": "1018238",
+          "total": 25,
+          "known": 6,
+          "missing": 2,
+          "cord_count": 8,
+          "cords": []
+        },
+        {
+          "key": "1018237",
+          "total": 19,
+          "known": 5,
+          "missing": 3,
+          "cord_count": 8,
+          "cords": []
+        },
+        {
+          "key": "1018236",
+          "total": 26,
+          "known": 7,
+          "missing": 1,
+          "cord_count": 8,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0267",
+      "alias": "UR045",
+      "provenance": null,
+      "museum": "Museo Larco, Lima, Peru",
+      "record": 1,
+      "reversed": true,
+      "coverage": 0.85,
+      "score": 0.9519282046551225,
+      "groups": [
+        {
+          "key": "1012441",
+          "total": 17,
+          "known": 2,
+          "missing": 0,
+          "cord_count": 2,
+          "cords": []
+        },
+        {
+          "key": "1012440",
+          "total": 24,
+          "known": 2,
+          "missing": 0,
+          "cord_count": 2,
+          "cords": []
+        },
+        {
+          "key": "1012439",
+          "total": 22,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1012438",
+          "total": 19,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1012437",
+          "total": 1,
+          "known": 1,
+          "missing": 3,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1012436",
+          "total": 12,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0411",
+      "alias": "UR188",
+      "provenance": null,
+      "museum": "Musée du quai Branly - Jacques Chirac, Paris, France",
+      "record": 1,
+      "reversed": false,
+      "coverage": 0.9032258064516129,
+      "score": 0.9514373189962135,
+      "groups": [
+        {
+          "key": "1016245",
+          "total": 62059,
+          "known": 5,
+          "missing": 1,
+          "cord_count": 6,
+          "cords": []
+        },
+        {
+          "key": "1016246",
+          "total": 70111,
+          "known": 3,
+          "missing": 1,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1016247",
+          "total": 58996,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1016248",
+          "total": 58548,
+          "known": 6,
+          "missing": 1,
+          "cord_count": 7,
+          "cords": []
+        },
+        {
+          "key": "1016249",
+          "total": 28691,
+          "known": 6,
+          "missing": 0,
+          "cord_count": 6,
+          "cords": []
+        },
+        {
+          "key": "1016250",
+          "total": 39692,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0240",
+      "alias": "UR011",
+      "provenance": "Leymebamba",
+      "museum": "Centro Mallqui, Museo Leymebamba, Leymebamba, Peru",
+      "record": 1,
+      "reversed": true,
+      "coverage": 1.0,
+      "score": 0.9511772119421185,
+      "groups": [
+        {
+          "key": "1000169",
+          "total": 6774,
+          "known": 6,
+          "missing": 0,
+          "cord_count": 6,
+          "cords": []
+        },
+        {
+          "key": "1000168",
+          "total": 5546,
+          "known": 5,
+          "missing": 0,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1000167",
+          "total": 5126,
+          "known": 5,
+          "missing": 0,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1000166",
+          "total": 3040,
+          "known": 5,
+          "missing": 0,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1000165",
+          "total": 3004,
+          "known": 5,
+          "missing": 0,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1000164",
+          "total": 876,
+          "known": 5,
+          "missing": 0,
+          "cord_count": 5,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0041",
+      "alias": "UR1034;AS034",
+      "provenance": "Pachacamac",
+      "museum": "Smithsonian National Museum of Natural History, Washington D.C., USA",
+      "record": 1,
+      "reversed": false,
+      "coverage": 0.9767441860465116,
+      "score": 0.9511741319781924,
+      "groups": [
+        {
+          "key": "1012489",
+          "total": 150,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1012490",
+          "total": 147,
+          "known": 5,
+          "missing": 0,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1012491",
+          "total": 132,
+          "known": 5,
+          "missing": 0,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1012492",
+          "total": 33,
+          "known": 5,
+          "missing": 0,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1012493",
+          "total": 63,
+          "known": 10,
+          "missing": 0,
+          "cord_count": 10,
+          "cords": []
+        },
+        {
+          "key": "1012494",
+          "total": 81,
+          "known": 13,
+          "missing": 1,
+          "cord_count": 14,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0489",
+      "alias": "UR267B",
+      "provenance": "Incahuasi",
+      "museum": "Complejo arqueológico Inkawasi, Cañete, Lima, Peru",
+      "record": 1,
+      "reversed": false,
+      "coverage": 0.8387096774193549,
+      "score": 0.9508657975539956,
+      "groups": [
+        {
+          "key": "1019158",
+          "total": 1090,
+          "known": 3,
+          "missing": 1,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1019159",
+          "total": 2706,
+          "known": 4,
+          "missing": 1,
+          "cord_count": 5,
+          "cords": []
+        },
+        {
+          "key": "1019160",
+          "total": 1186,
+          "known": 4,
+          "missing": 0,
+          "cord_count": 4,
+          "cords": []
+        },
+        {
+          "key": "1019161",
+          "total": 522,
+          "known": 6,
+          "missing": 1,
+          "cord_count": 7,
+          "cords": []
+        },
+        {
+          "key": "1019162",
+          "total": 593,
+          "known": 4,
+          "missing": 2,
+          "cord_count": 6,
+          "cords": []
+        },
+        {
+          "key": "1019163",
+          "total": 726,
+          "known": 5,
+          "missing": 0,
+          "cord_count": 5,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0421",
+      "alias": "UR198",
+      "provenance": "Santa Clara, Nazca",
+      "museum": "Ethnologisches Museum, Berlin, Germany",
+      "record": 1,
+      "reversed": true,
+      "coverage": 0.8666666666666667,
+      "score": 0.950677825891579,
+      "groups": [
+        {
+          "key": "1016717",
+          "total": 87,
+          "known": 12,
+          "missing": 0,
+          "cord_count": 12,
+          "cords": []
+        },
+        {
+          "key": "1016716",
+          "total": 75,
+          "known": 19,
+          "missing": 5,
+          "cord_count": 24,
+          "cords": []
+        },
+        {
+          "key": "1016715",
+          "total": 46,
+          "known": 12,
+          "missing": 0,
+          "cord_count": 12,
+          "cords": []
+        },
+        {
+          "key": "1016714",
+          "total": 52,
+          "known": 15,
+          "missing": 3,
+          "cord_count": 18,
+          "cords": []
+        },
+        {
+          "key": "1016713",
+          "total": 35,
+          "known": 9,
+          "missing": 3,
+          "cord_count": 12,
+          "cords": []
+        },
+        {
+          "key": "1016712",
+          "total": 53,
+          "known": 11,
+          "missing": 1,
+          "cord_count": 12,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0102",
+      "alias": "AS092",
+      "provenance": "Peru",
+      "museum": "Museum Fünf Kontinente, Munich, Germany",
+      "record": 1,
+      "reversed": false,
+      "coverage": 0.8611111111111112,
+      "score": 0.9504548265741859,
+      "groups": [
+        {
+          "key": "1006230",
+          "total": 72,
+          "known": 6,
+          "missing": 0,
+          "cord_count": 6,
+          "cords": []
+        },
+        {
+          "key": "1006231",
+          "total": 96,
+          "known": 6,
+          "missing": 0,
+          "cord_count": 6,
+          "cords": []
+        },
+        {
+          "key": "1006232",
+          "total": 40,
+          "known": 5,
+          "missing": 1,
+          "cord_count": 6,
+          "cords": []
+        },
+        {
+          "key": "1006233",
+          "total": 59,
+          "known": 6,
+          "missing": 0,
+          "cord_count": 6,
+          "cords": []
+        },
+        {
+          "key": "1006234",
+          "total": 45,
+          "known": 4,
+          "missing": 2,
+          "cord_count": 6,
+          "cords": []
+        },
+        {
+          "key": "1006235",
+          "total": 12,
+          "known": 4,
+          "missing": 2,
+          "cord_count": 6,
+          "cords": []
+        }
+      ]
+    },
+    {
+      "quipu_id": "QU0048",
+      "alias": "AS038;PE036",
+      "provenance": "Costa Sur",
+      "museum": "Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima, Peru",
+      "record": 1,
+      "reversed": false,
+      "coverage": 0.9595959595959596,
+      "score": 0.950036161177934,
+      "groups": [
+        {
+          "key": "1018466",
+          "total": 44575,
+          "known": 8,
+          "missing": 1,
+          "cord_count": 9,
+          "cords": []
+        },
+        {
+          "key": "1018467",
+          "total": 65729,
+          "known": 16,
+          "missing": 2,
+          "cord_count": 18,
+          "cords": []
+        },
+        {
+          "key": "1018468",
+          "total": 45246,
+          "known": 18,
+          "missing": 0,
+          "cord_count": 18,
+          "cords": []
+        },
+        {
+          "key": "1018469",
+          "total": 13324,
+          "known": 17,
+          "missing": 1,
+          "cord_count": 18,
+          "cords": []
+        },
+        {
+          "key": "1018470",
+          "total": 29075,
+          "known": 18,
+          "missing": 0,
+          "cord_count": 18,
+          "cords": []
+        },
+        {
+          "key": "1018471",
+          "total": 28151,
+          "known": 18,
+          "missing": 0,
+          "cord_count": 18,
+          "cords": []
+        }
+      ]
+    }
+  ]
+}

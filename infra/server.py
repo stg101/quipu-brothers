@@ -110,9 +110,10 @@ def static_file(directory: Path, request_path: str) -> Path | None:
 class PrivateDemoServer(ThreadingHTTPServer):
     daemon_threads = True
 
-    def __init__(self, address, config: AccessConfig, web_dir: Path):
+    def __init__(self, address, config: AccessConfig, web_dir: Path, public_presentation=False):
         self.access_config = config
         self.web_dir = web_dir.resolve()
+        self.public_presentation = public_presentation
         super().__init__(address, Handler)
 
 
@@ -158,13 +159,25 @@ class Handler(demo.Handler):
             self.respond(200, (ROOT / 'infra/auth-bootstrap.js').read_bytes(), 'text/javascript; charset=utf-8')
             return
         config = self.server.access_config
-        if not valid_session(config, self.headers.get('Cookie', ''), int(time.time())):
+        public = self.server.public_presentation
+        if not public and not valid_session(config, self.headers.get('Cookie', ''), int(time.time())):
             if path.startswith('/api/'):
                 self.respond(401, b'{"error":"Acceso privado. Abre el enlace del equipo."}', 'application/json')
             else:
                 self.respond(401, LOGIN_PAGE, 'text/html; charset=utf-8')
             return
+        if public and path in ('/api/research', '/api/network-examples'):
+            name = 'research.json' if path == '/api/research' else 'network.json'
+            summary = ROOT / 'recursos/equipo/notas/datos/presentacion-publica' / name
+            try:
+                self.respond(200, summary.read_bytes(), 'application/json; charset=utf-8')
+            except OSError:
+                self.respond(503, b'{"error":"Resumen no disponible"}', 'application/json')
+            return
         if path.startswith('/api/'):
+            if public and path not in ('/api/journey', '/api/similarity-story') and not path.startswith('/api/findings/'):
+                self.respond(404, b'{}', 'application/json')
+                return
             super().do_GET()
             return
         resource = static_file(self.server.web_dir, path)
@@ -173,12 +186,15 @@ class Handler(demo.Handler):
             return
         content_type = mimetypes.guess_type(resource.name)[0] or 'application/octet-stream'
         content = resource.read_bytes()
-        if resource.name in ('index.html', 'reto.html', 'slides.html', 'recorrido.html', 'metodologia.html'):
+        if not public and resource.name in ('index.html', 'reto.html', 'slides.html', 'recorrido.html', 'metodologia.html'):
             # También consume un enlace nuevo si el visitante ya tenía otra sesión.
             content = content.replace(b'</head>', b'<script src="/auth/bootstrap.js" defer></script></head>')
         self.respond(200, content, content_type)
 
     def do_POST(self):
+        if self.server.public_presentation:
+            self.respond(404, b'{}', 'application/json')
+            return
         if urlsplit(self.path).path != '/auth/session':
             self.respond(404, b'{}', 'application/json')
             return
@@ -230,14 +246,15 @@ def prepare_corpus(source: Path, destination: Path):
 
 
 def main():
+    public = os.environ.get('QUIPU_PUBLIC_PRESENTATION', '0') == '1'
     config = AccessConfig(
-        token=os.environ.get('QUIPU_ACCESS_TOKEN', ''),
+        token='public-mode-no-session-key-required' if public else os.environ.get('QUIPU_ACCESS_TOKEN', ''),
         expires_at=expiry_timestamp(os.environ['QUIPU_ACCESS_EXPIRES_AT']),
         secure_cookie=os.environ.get('QUIPU_SECURE_COOKIES', '1') != '0',
     )
     if os.environ.get('K_SERVICE') and not config.secure_cookie:
         raise ValueError('Cloud Run requiere cookies Secure.')
-    if int(time.time()) >= config.expires_at:
+    if not public and int(time.time()) >= config.expires_at:
         raise ValueError('El acceso a la demo ya venció.')
     web_dir = Path(os.environ.get('QUIPU_WEB_DIR', str(ROOT / 'app/dist')))
     if not (web_dir / 'index.html').is_file():
@@ -245,15 +262,17 @@ def main():
     source = Path(os.environ.get('QUIPU_CORPUS_SOURCE', str(demo.DATA)))
     data_dir = Path(os.environ.get('QUIPU_DATA_DIR', '/tmp/quipu-corpus'))
     # Copia local efímera: SQLite no depende del bloqueo o acceso aleatorio de GCS FUSE.
-    prepare_corpus(source, data_dir)
-    demo.DATA = data_dir
-    demo.research.cache_clear()
+    if not public:
+        prepare_corpus(source, data_dir)
+        demo.DATA = data_dir
+        demo.research.cache_clear()
     # Preparar una vez antes de aceptar concurrencia; evita cálculos duplicados en frío.
-    demo.research()
+    if not public:
+        demo.research()
     demo.journey()
     port = int(os.environ.get('PORT', '8080'))
-    server = PrivateDemoServer(('0.0.0.0', port), config, web_dir)
-    print(f'Demo privada preparada en puerto {port}; acceso con vencimiento.', flush=True)
+    server = PrivateDemoServer(('0.0.0.0', port), config, web_dir, public_presentation=public)
+    print(f'Demo {"publica de resultados derivados" if public else "privada"} preparada en puerto {port}.', flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

@@ -99,7 +99,7 @@ export default function FinalEvidenceChapter({ data, error }: { data: JourneyDat
       <Takeaway title="Hallazgo: compatibilidad parcial con el modelo.">Las cuatro formas conservan una señal bajo condiciones concretas. Sus nombres históricos todavía no se pueden asignar a las cuerdas arqueológicas.</Takeaway>
     </StorySection>
 
-    <StorySection chapter="revalidacion" index={3} title="Qué podemos afirmar después de este recorrido." question="Pasamos de un parecido visual a operaciones y relaciones que otros pueden volver a comprobar." source={['H-003','H-008','H-010','H-012','H-014','H-015','H-016']}>
+    <StorySection chapter="revalidacion" index={3} title="Qué podemos afirmar después de este recorrido." question="Pasamos de un parecido visual a operaciones y relaciones que otros pueden volver a comprobar." source={['H-003','H-008','H-010','H-012','H-014','H-015','H-016','REPARTOS','SIMILARES']}>
       <Conclusions data={data} error={error}/>
       <details className="closing-secondary"><summary>Otras comprobaciones: construcción y evidencia física</summary>
         <p>Las mediciones físicas conservan señal tras precisar los filtros: en 154 de 184 registros las cuerdas anudadas son más cortas que las intactas sin nudos (3,89 cm de diferencia media); en otra muestra, 93 de 98 conservan la diferencia de altura entre tipos de nudo. Son indicios de construcción, sin demostrar una secuencia histórica única.</p>

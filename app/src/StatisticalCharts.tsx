@@ -5,10 +5,11 @@ const format = (value: number) => value.toLocaleString('es', { maximumFractionDi
 const toleranceNames = ['Exacto', 'Hasta 5 %', 'Hasta 10 %', 'Hasta 20 %'];
 
 /** Intervalo central de conteos nulos: no es un IC del efecto ni una regla de significación. */
-export function ControlRange({ row }: { row: Row }) {
+export function ControlRange({ row, comparisons = 154, unit = 'registros', axisLabel = 'Cantidad de registros donde aparece la relación', caption }: { row: Row; comparisons?: number; unit?: string; axisLabel?: string; caption?: string }) {
   const id = useId();
   const lower = Number(row.lower_95), upper = Number(row.upper_95);
   const mean = Number(row.expected_refined), observed = Number(row.observed);
+  const repetitions = Number(row.b_refined || 4999);
   if (![lower, upper, mean, observed].every(Number.isFinite)) return null;
   const max = Math.max(4, Math.ceil(Math.max(upper, observed, mean) / 4) * 4);
   const x = (value: number) => 45 + value / max * 550;
@@ -18,7 +19,7 @@ export function ControlRange({ row }: { row: Row }) {
     <p>El promedio no cuenta toda la historia: al mezclar, unas veces aparecen más coincidencias y otras menos.</p>
     <div className="stat-chart-scroll"><svg className="control-range-svg" viewBox="0 0 640 230" role="img" aria-labelledby={`${id}-title ${id}-desc`}>
       <title id={`${id}-title`}>Comparación de los registros originales con la variación de las mezclas</title>
-      <desc id={`${id}-desc`}>En las mezclas, el intervalo central del 95 % va de {format(lower)} a {format(upper)} registros, con promedio {format(mean)}. En los originales hay {observed}. El eje comienza en cero y usa la misma escala para ambas filas.</desc>
+      <desc id={`${id}-desc`}>En las mezclas, el intervalo central del 95 % va de {format(lower)} a {format(upper)} {unit}, con promedio {format(mean)}. En los originales hay {observed}. El eje comienza en cero y usa la misma escala para ambas filas.</desc>
       <text x="45" y="25" className="chart-copy">En las mezclas: casi siempre entre {format(lower)} y {format(upper)}</text>
       <line x1="45" x2="595" y1="60" y2="60" className="chart-track"/>
       <rect x={x(lower)} y="49" width={Math.max(2, x(upper) - x(lower))} height="22" rx="3" className="chart-range"><title>{`Intervalo central del 95 %: ${format(lower)}–${format(upper)}`}</title></rect>
@@ -26,12 +27,12 @@ export function ControlRange({ row }: { row: Row }) {
       <text x={labelX(mean)} y="91" textAnchor="middle" className="chart-small">Promedio: {format(mean)}</text>
       <line x1="45" x2="595" y1="140" y2="140" className="chart-track"/>
       <text x={labelX(observed)} y="121" textAnchor="middle" className="chart-copy chart-original-label">En los originales: {format(observed)}</text>
-      <path d={`M ${x(observed)} 131 l 9 9 l -9 9 l -9 -9 Z`} className="chart-original"><title>{`${format(observed)} registros originales con la relación`}</title></path>
+      <path d={`M ${x(observed)} 131 l 9 9 l -9 9 l -9 -9 Z`} className="chart-original"><title>{`${format(observed)} ${unit} originales con la relación`}</title></path>
       <line x1="45" x2="595" y1="185" y2="185" className="chart-axis"/>
       {[0,1,2,3,4].map(i => <g key={i}><line x1={x(max * i / 4)} x2={x(max * i / 4)} y1="185" y2="191" className="chart-axis"/><text x={x(max * i / 4)} y="211" textAnchor="middle" className="chart-small">{format(max * i / 4)}</text></g>)}
-      <text x="320" y="229" textAnchor="middle" className="chart-small">Cantidad de registros donde aparece la relación</text>
+      <text x="320" y="229" textAnchor="middle" className="chart-small">{axisLabel}</text>
     </svg></div>
-    <figcaption>La franja va del percentil 2,5 al 97,5 de los conteos de las 4 999 mezclas: delimita su zona central. Con conteos discretos puede contener más del 95 % de los controles. Es variación de los controles, no un margen de error de la cantidad original. Salir de la franja no basta para declarar una señal: también aplicamos la corrección por las 154 comparaciones.</figcaption>
+    <figcaption>{caption ?? <>La franja va del percentil 2,5 al 97,5 de los conteos de las {format(repetitions)} mezclas: delimita su zona central. Con conteos discretos puede contener más del 95 % de los controles. Es variación de los controles, no un margen de error de la cantidad original. Salir de la franja no basta para declarar una señal: también aplicamos la corrección por las {comparisons} comparaciones.</>}</figcaption>
   </figure>;
 }
 

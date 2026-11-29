@@ -1,3 +1,9 @@
+# Presentación pública sin token
+
+El despliegue usa `public_presentation = true` por defecto. Abre con la URL normal, sin sesión ni token. No monta el bucket del corpus ni carga su SQLite: las API antiguas sirven resúmenes derivados en `recursos/equipo/notas/datos/presentacion-publica/`. Se conservan los totales y conteos; se omiten los inventarios individuales. Para regenerarlos con acceso autorizado: `python3 app/demo/build_public_summaries.py`.
+
+El bucket existente permanece privado. Las instrucciones de token, montaje y vencimiento que siguen corresponden exclusivamente al modo privado opcional (`public_presentation = false`).
+
 # infra — demo completa de Quipu Brothers en GCP
 
 Sigue la organización de `/home/santiago/experiments/cines/infra`: Terraform para los recursos, Docker para la aplicación y un script de despliegue. La implementación se escribió para esta demo; no importa estado, secretos ni recursos de `cines`. El código de investigación y la interfaz se conservan.

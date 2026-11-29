@@ -171,5 +171,37 @@ class PrivateHTTPTest(unittest.TestCase):
         self.assertNotIn(self.config.token, self.logs.getvalue())
 
 
+class PublicPresentationHTTPTest(unittest.TestCase):
+    close_server = PrivateHTTPTest.close_server
+    request = PrivateHTTPTest.request
+
+    def setUp(self):
+        PrivateHTTPTest.setUp(self)
+        self.httpd.public_presentation = True
+
+    def test_public_pages_and_summaries_never_read_corpus(self):
+        with patch.object(server.demo, 'research', side_effect=AssertionError('raw corpus accessed')), patch.object(server.demo, 'network_examples', side_effect=AssertionError('raw corpus accessed')):
+            for path in ('/', '/reto.html', '/slides.html', '/recorrido.html', '/metodologia.html'):
+                status, body, _ = self.request(path)
+                self.assertEqual(status, 200)
+                self.assertNotIn(b'/auth/bootstrap.js', body)
+            status, body, _ = self.request('/api/research')
+            self.assertEqual(status, 200)
+            data = json.loads(body)
+            self.assertTrue(data['summary_only'])
+            self.assertEqual(data['count'], len(data['matches']))
+            for group in data['reference'] + [g for q in data['matches'] for g in q['groups']]:
+                self.assertEqual(group['cords'], [])
+                self.assertEqual(group['cord_count'], group['known'] + group['missing'])
+            status, body, _ = self.request('/api/network-examples')
+            self.assertEqual(status, 200)
+            for row in json.loads(body):
+                self.assertEqual(row['values'], [])
+                self.assertTrue(row['summary_only'])
+        for path in ('/recursos/oficiales/data/medium/quipus.sqlite', '/api/unknown', '/api/findings/../../.env'):
+            self.assertEqual(self.request(path)[0], 404)
+        self.assertEqual(self.request('/auth/session', method='POST', payload={})[0], 404)
+
+
 if __name__ == '__main__':
     unittest.main()

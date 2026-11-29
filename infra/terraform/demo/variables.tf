@@ -50,3 +50,9 @@ variable "access_expires_at" {
     error_message = "Usar una fecha RFC3339 con zona horaria, por ejemplo 2026-11-30T23:59:59Z."
   }
 }
+
+variable "public_presentation" {
+  description = "Presentación pública sin token ni montaje del corpus; solo resultados derivados."
+  type        = bool
+  default     = true
+}

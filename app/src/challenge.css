@@ -149,3 +149,74 @@
 
 .atlas-reference-key { display: inline-flex; align-items: center; gap: 7px; padding: 0; font-size: 12px; }
 .atlas-reference-key > i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+
+.relation-lesson > summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; cursor: pointer; list-style: none; }
+.relation-lesson > summary::-webkit-details-marker { display: none; }
+.relation-lesson > summary > svg { flex: none; color: var(--accent); transition: transform .2s; }
+.relation-lesson[open] > summary > svg { transform: rotate(90deg); }
+.relation-lesson > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+.relation-lesson-body { max-width: 38ch; margin-top: 16px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.relation-example { margin-top: 14px; padding: 13px; border-left: 2px solid #879772; background: #f1f3e9; }
+.relation-example > .mono { display: block; font-size: 9px; letter-spacing: .06em; }
+.relation-example > strong { display: block; font-size: 15px; font-weight: 550; color: var(--ink); margin: 8px 0; }
+@media (prefers-reduced-motion: reduce) { .relation-lesson > summary > svg { transition: none; } }
+
+.repartition-tail { display: flex; gap: 24px; align-items: center; padding: 20px 24px; margin: 8px 0 24px; background: #edf1e4; border-left: 3px solid #7e916b; }
+.repartition-tail > strong { flex: none; font-size: clamp(30px,4vw,44px); line-height: 1.2; font-weight: 450; color: #405436; }
+.repartition-tail > p { font-size: 14px; max-width: 60ch; }
+.repartition-statistics { margin-top: 24px; font-size: 14px; }
+.repartition-statistics > p { margin-top: 16px; line-height: 1.7; max-width: 85ch; }
+@media(max-width:600px) { .repartition-tail { flex-direction: column; align-items: flex-start; gap: 10px; padding: 18px; } }
+
+.cluster-group-content > h3, .cluster-members { margin-top: 28px; }
+.cluster-group-content > p { font-size: 14px; }
+.cluster-quipu { margin: 24px 0; padding: 18px; background: #f0f2e9; border: 1px solid var(--line); }
+.cluster-quipu svg { display: block; width: 100%; max-height: 180px; }
+.cluster-quipu figcaption { font-size: 12px; color: var(--muted); line-height: 1.6; margin-top: 10px; }
+.cluster-group-explanation { border-left: 2px solid #879772; padding-left: 18px; margin: 24px 0; }
+.cluster-group-explanation h3, .cluster-local-example h3 { font-size: 18px; line-height: 1.4; font-weight: 500; }
+.cluster-group-explanation p, .cluster-local-example p { font-size: 13px; margin-top: 12px; }
+.cluster-profile-key { display: flex; gap: 22px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin: 16px 0; }
+.cluster-profile-key span { display: inline-flex; align-items: center; gap: 7px; }
+.cluster-profile-key i { width: 9px; height: 9px; background: var(--accent); border-radius: 50%; }
+.cluster-profile-key span:last-child i { background: #879772; }
+.cluster-profile-rows { display: grid; gap: 18px; }
+.cluster-profile-rows > div > strong { font-size: 13px; font-weight: 500; }
+.cluster-profile-series { display: grid; grid-template-columns: 65px 1fr 65px; align-items: center; gap: 12px; margin-top: 7px; font-size: 12px; }
+.cluster-profile-series > div { background: #e9ecdf; height: 7px; }
+.cluster-profile-series i { display: block; background: var(--accent); height: 100%; }
+.cluster-profile-series.group-series i { background: #879772; }
+.cluster-profile-series b { font-weight: 500; text-align: right; }
+.cluster-group-content .caption { margin-top: 15px; font-size: 12px; }
+.cluster-local-example { background: #f4eee5; padding: 18px; margin: 24px 0; }
+.cluster-local-example > div { display: flex; align-items: center; gap: 24px; margin: 16px 0; }
+.cluster-local-example span { font-size: 12px; }
+.cluster-local-example strong { display: block; font-size: 26px; font-weight: 450; }
+.cluster-locate { margin: 18px 0; }
+.cluster-members-scroll { max-height: 330px; overflow: auto; margin-top: 16px; }
+.cluster-members-scroll table { font-size: 12px; }
+.cluster-members-scroll thead th { position: sticky; top: 0; z-index: 1; }
+.cluster-members-scroll tbody th { background: transparent; }
+.cluster-members-scroll .current-member { background: #eef1e5; }
+.cluster-members-scroll button { color: var(--accent); text-align: left; }
+.cluster-members-scroll button small { display: block; font-size: 10px; color: var(--muted); }
+.cluster-members-scroll button span { display: flex; align-items: center; gap: 5px; font-size: 10px; margin-top: 5px; }
+.atlas-map-layout { scroll-margin-top: calc(var(--reading-offset) + 20px); }
+
+.cluster-selection-lesson { margin-top: 26px; }
+.cluster-selection-lesson > h4, .cluster-null-lesson > h4 { font-size: 20px; line-height: 1.4; font-weight: 500; margin-bottom: 14px; }
+.cluster-selection-lesson > p, .cluster-null-lesson > p { font-size: 14px; max-width: 85ch; }
+.cluster-selection-flow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 20px 0; font-size: 13px; }
+.cluster-selection-flow > span:not([aria-hidden]), .cluster-selection-flow > strong { padding: 8px 12px; border: 1px solid var(--line); background: #f1f3e9; font-weight: 500; }
+.cluster-size-rule { display: flex; gap: 14px 25px; flex-wrap: wrap; margin: 15px 0; font-size: 12px; color: var(--muted); }
+.cluster-chart-details { margin: 22px 0 32px; font-size: 14px; }
+.cluster-chart-details > p { margin-top: 16px; max-width: 85ch; line-height: 1.7; }
+.cluster-null-lesson { padding-top: 28px; margin-top: 28px; border-top: 1px solid var(--line); }
+.cluster-null-chart { display: block; width: 100%; min-width: 490px; }
+.cluster-null-lesson > figure { overflow-x: auto; }
+.cluster-null-lesson figcaption { font-size: 12px; color: var(--muted); margin-top: 15px; line-height: 1.6; }
+.cluster-null-result { border-left: 3px solid #879772; background: #edf1e4; padding: 18px 22px; margin: 20px 0; }
+.cluster-null-result > strong { font-size: 21px; font-weight: 500; }
+.cluster-null-result > p { font-size: 14px; margin-top: 10px; }
+
+.cluster-members > label.atlas-search { display: flex; }

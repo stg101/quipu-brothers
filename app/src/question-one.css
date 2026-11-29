@@ -5,10 +5,16 @@
 .q1-official-question > p { font-size: 21px; line-height: 1.5; margin-top: 9px; max-width: 62ch; }
 .q1-official-question > div { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; color: var(--muted); font-size: 12px; margin-top: 18px; }
 .q1-cords { margin: 24px 0; }
-.q1-cords svg { display: block; width: 100%; max-height: 190px; overflow: visible; }
+.q1-cord-scroll { overflow-x: auto; padding: 4px 0 12px; }
+.q1-cord-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.q1-cord-grid { position: relative; display: grid; align-items: start; }
+.q1-primary-rope { position: absolute; top: 16px; left: 3%; right: 3%; height: 4px; border-radius: 3px; background: #9c876b; }
+.q1-cord-column { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 10px; }
+.q1-cord-column svg { display: block; width: 110px; height: 155px; flex: none; overflow: visible; }
+.q1-category-name { font-size: 14px; font-weight: 550; line-height: 1.45; min-height: 41px; max-width: 170px; }
+.q1-category-detail { font-size: 12px; color: var(--muted); line-height: 1.55; margin: 8px 0 0; max-width: 180px; }
 .q1-cord-value { font: 22px 'DM Sans Variable', sans-serif; font-weight: 550; fill: var(--ink); }
 .q1-cord-factor { font: 14px 'IBM Plex Mono', monospace; fill: var(--muted); }
-.q1-cord-labels { display: grid; gap: 5px; font-size: 12px; text-align: center; line-height: 1.4; color: var(--muted); }
 .q1-cords figcaption { color: var(--muted); font-size: 12px; line-height: 1.7; margin-top: 22px; }
 .q1-scale { border-top: 1px solid var(--line); padding-top: 16px; display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; font-size: 14px; }
 .q1-scale .choices button { font-size: 12px; padding: 8px 10px; }
@@ -106,3 +112,17 @@
   .q1-cluster-heading strong { font-size: 32px; }
 }
 @media(prefers-reduced-motion: reduce) { .q1-count-track > span, .q1-sum-bar > span { transition: none; } }
+
+.q1-error-help { margin: 18px 0 24px; padding: 15px 18px; border: 1px solid var(--line); background: #f6f6ef; border-radius: 3px; }
+.q1-error-help > summary { cursor: pointer; color: #405436; font-size: 14px; }
+.q1-error-help > p { margin-top: 15px; font-size: 14px; line-height: 1.65; max-width: 80ch; }
+.q1-error-example { margin: 18px 0; padding: 18px 21px; background: #edf1e4; border-left: 2px solid #7e916b; }
+.q1-error-example > .mono { font-size: 10px; color: var(--muted); }
+.q1-error-example > strong { display: block; margin: 10px 0; font-size: 20px; font-weight: 500; }
+.q1-error-example ol, .category-test-steps { padding-left: 22px; font-size: 14px; line-height: 1.7; }
+.q1-error-example li + li, .category-test-steps li + li { margin-top: 10px; }
+.q1-error-outcome { border-top: 1px solid #ced6c1; margin-top: 15px; padding-top: 13px; font-size: 14px; }
+.category-validation-help > h3 { margin-top: 24px; }
+.category-test-steps { margin: 20px 0 26px; max-width: 80ch; }
+.category-test-statistics { margin-top: 24px; }
+.category-test-statistics p { margin-top: 16px; font-size: 14px; line-height: 1.7; max-width: 85ch; }

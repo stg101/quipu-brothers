@@ -38,11 +38,11 @@ El [código](../../../LICENSE) tiene licencia MIT; eso no autoriza redistribuir 
 - `.dockerignore` permite explícitamente los archivos que necesita la aplicación. La imagen no contiene el corpus, credenciales ni estados locales.
 - Los datos oficiales se leen sin modificarlos. Se separan las salidas detalladas de trabajo de los resultados derivados destinados a documentación y presentación.
 - La configuración de despliegue utiliza almacenamiento privado para el corpus y un secreto de acceso separado de la imagen y de Terraform.
-- El enlace con fragmento de acceso se intercambia por una sesión firmada y con vencimiento. El servidor protege páginas y API; sus registros omiten URL, cookies y cuerpos de petición.
+- La presentación pública abre sin token: sirve resultados derivados y resúmenes de grupos, sin montar el corpus ni entregar inventarios de cuerdas. El modo privado opcional conserva sesiones firmadas y vencimiento.
 - El lector de fuentes abre una lista fija de documentos públicos del proyecto y notas autorizadas. No acepta rutas arbitrarias, no sirve `.env`, claves ni estados, y no ofrece descarga del corpus.
 - La API local de desarrollo escucha en localhost. El acceso por sesión se aplica al servidor de despliegue privado.
 
-El enlace es una credencial que puede reenviarse: se comparte solo con visitantes autorizados. No se incluyen aquí tokens reales, credenciales ni el contenido de documentos sensibles. Los detalles de implementación y pruebas están en [infra/README.md](../../../infra/README.md).
+La URL pública abre únicamente la presentación derivada. No se incluyen aquí tokens reales, credenciales ni el contenido de documentos sensibles. Los detalles de implementación y pruebas están en [infra/README.md](../../../infra/README.md).
 
 ## Desarrollo y trazabilidad
 

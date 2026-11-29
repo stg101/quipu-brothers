@@ -1,0 +1,42 @@
+[
+  {
+    "target": "QU0487",
+    "group": 6,
+    "cord": 28,
+    "total": 2089,
+    "value": 2089,
+    "summary_only": true,
+    "cord_count": 9,
+    "values": []
+  },
+  {
+    "target": "QU0487",
+    "group": 9,
+    "cord": 45,
+    "total": 3243,
+    "value": 3249,
+    "summary_only": true,
+    "cord_count": 9,
+    "values": []
+  },
+  {
+    "target": "QU0499",
+    "group": 6,
+    "cord": 7,
+    "total": 2089,
+    "value": 2089,
+    "summary_only": true,
+    "cord_count": 9,
+    "values": []
+  },
+  {
+    "target": "QU0499",
+    "group": 9,
+    "cord": 21,
+    "total": 3243,
+    "value": 3249,
+    "summary_only": true,
+    "cord_count": 9,
+    "values": []
+  }
+]
