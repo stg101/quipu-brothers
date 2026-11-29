@@ -1,5 +1,6 @@
 output "project_id" {
-  value = var.project_id
+  # La preparación inicial usa -target: depender del registry incluye esta salida.
+  value = google_artifact_registry_repository.demo.project
 }
 output "region" {
   value = var.region
