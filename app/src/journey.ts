@@ -38,7 +38,7 @@ const complementaryChapters = [
 const modelChapter = { id: 'modelo', title: 'Leer el modelo completo', period: 'La pregunta histórica', sources: ['BOOTCAMP', 'H-016'],
   heading: '¿Qué relaciones de Huánuco reaparecen en otros quipus?',
   intro: 'En Huánuco conservamos una pista excepcional: una lectura histórica relaciona las cuentas de un quipu con servicios prestados al Inca. Allí aparecen parejas de cantidades iguales, oficios agrupados y una organización entre servicios estatales y locales. ¿Podrían esas relaciones ayudarnos a reconocer algo en otros quipus?',
-  sections: ['Una lectura que da pistas', 'Cambiar cantidades, conservar relaciones', 'Aclarar qué comparamos'],
+  sections: ['Una lectura que da pistas', 'Cambiar cantidades, conservar relaciones', 'Qué tomamos del modelo'],
   bridge: 'Antes de comparar las relaciones, necesitamos distinguir cuerdas legibles, roturas y mediciones ausentes.' } as const;
 const patternChapter = { id: 'patrones', title: 'Contrastar las relaciones', period: 'Poner el parecido a prueba', sources: ['BOOTCAMP', 'H-010', 'H-016'],
   heading: '¿Las relaciones de Huánuco reaparecían en otras piezas?',

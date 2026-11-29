@@ -169,7 +169,28 @@ footer button { display: inline-flex; align-items: center; gap: 8px; font-size: 
 .results span { display: block; font-size: 14px; line-height: 1.7; color: #536c40; margin-top: 5px; }
 .empty-results { font-size: 15px; color: #526448; padding: 15px; }
 .source-path { font-size: 13px; overflow-wrap: anywhere; color: #536448; margin-bottom: 20px; }
-.source-document { white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.85 'IBM Plex Mono',monospace; color: #35492b; margin: 0; }
+.source-document { overflow-wrap: anywhere; font-size: 15px; line-height: 1.8; color: #35492b; }
+.source-document > :first-child { margin-top: 0; }
+.source-document p { margin: 14px 0; max-width: none; }
+.source-document h1 { font-size: 28px; line-height: 1.25; letter-spacing: -.6px; margin: 28px 0 18px; }
+.modal .source-document h2 { font-size: 23px; line-height: 1.35; margin: 30px 0 14px; max-width: none; }
+.source-document h3 { font-size: 19px; margin: 24px 0 12px; }
+.source-document h4, .source-document h5, .source-document h6 { font-size: 16px; margin: 20px 0 10px; }
+.source-document ul, .source-document ol { padding-left: 24px; margin: 14px 0; }
+.source-document li { margin: 6px 0; }
+.source-document li > p { margin: 7px 0; }
+.source-document a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.source-document blockquote { margin: 18px 0; border-left: 3px solid #93a280; padding: 1px 18px; background: #edf0e4; }
+.source-document code { font-family: 'IBM Plex Mono', monospace; font-size: .85em; background: #edf0e4; border-radius: 3px; padding: 2px 4px; }
+.source-document pre { overflow-x: auto; padding: 16px; margin: 18px 0; background: #edf0e4; border: 1px solid var(--line); border-radius: 4px; line-height: 1.7; }
+.source-document pre code { background: none; padding: 0; font-size: 12px; }
+.source-document hr { border: 0; border-top: 1px solid var(--line); margin: 26px 0; }
+.source-document img { max-width: 100%; height: auto; }
+.markdown-table-scroll { overflow-x: auto; margin: 20px 0; border: 1px solid var(--line); border-radius: 4px; }
+.source-document table { border-collapse: collapse; min-width: 100%; font-size: 13px; line-height: 1.65; }
+.source-document th, .source-document td { padding: 11px 13px; border-bottom: 1px solid var(--line); vertical-align: top; min-width: 115px; }
+.source-document th { background: #edf0e4; text-align: left; font-weight: 600; }
+.source-document tr:last-child td { border-bottom: 0; }
 .unavailable { padding: 35px; background: #f0f2e7; border-radius: 5px; }
 .unavailable p { margin-top: 15px; font-size: 15px; }
 .unavailable button { margin-top: 18px; }

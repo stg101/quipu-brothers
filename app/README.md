@@ -52,7 +52,13 @@ Los controles de «Contrastar las relaciones» leen `H-016/datos/resumen_multipl
 
 `/api/findings/BOOTCAMP` abre exclusivamente la referencia principal y `/api/findings/H-001`…`H-016` los hallazgos. `/api/journey` carga tablas públicas agregadas, incluidos los 154 contrastes y la sensibilidad física. No hay acceso arbitrario al sistema de archivos. La app no depende de los JSON privados de `/tmp` para presentar la auditoría.
 
+### Lectura de hallazgos
+
+El modal de fuentes presenta los documentos con Markdown mediante `react-markdown` y `remark-gfm` (MIT): títulos, listas, citas, tablas, enlaces y bloques de código. Las tablas y los comandos largos se desplazan horizontalmente dentro del visor. El HTML incrustado no se interpreta. Los enlaces a H-001–H-016 y a la referencia principal abren el documento correspondiente en el mismo visor; otros enlaces relativos apuntan a los archivos del repositorio. Los Markdown originales permanecen intactos.
+
 ### Criterio didáctico
+
+La diferencia entre4000/3880/4028 se presenta como una precaución de método, sin jerarquizarla como hallazgo. El paso3 del modelo explica la decisión aplicada: conservar cantidades y comparar relaciones a otras escalas, sin exigir un total4000 ni imputar diferencias. El gráfico y el desglose originales quedan disponibles en un desplegable, con su efecto sobre porcentajes y el riesgo de forzar las cuentas.
 
 La demo se entiende sin abrir el repositorio. Los archivos y códigos de análisis quedan como respaldo en las fuentes. El hilo visible es: un ejemplo concreto despierta una pregunta; mostramos qué relación sugiere, cómo la pusimos a prueba y qué permite concluir. Las cantidades del modelo aparecen con etiquetas, su suma y el factor que explica las proporciones. Los cambios de escala parten de esas cantidades, y los ejemplos modificados se rotulan como ilustrativos.
 

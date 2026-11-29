@@ -1,0 +1,85 @@
+/* Estilos del componente aislado de la yupana. Minimalista, claro/oscuro. */
+:root {
+  --yp-bg: #faf9f6;
+  --yp-cell: #ffffff;
+  --yp-cell-stroke: #e7e2d6;
+  --yp-hole: #d9d2c2;
+  --yp-seed-pos: #2b2b28;
+  --yp-seed-neg: #c0602f;
+  --yp-shadow: rgba(40, 36, 28, 0.08);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --yp-bg: #121210;
+    --yp-cell: #1d1c19;
+    --yp-cell-stroke: #2f2d28;
+    --yp-hole: #3a372f;
+    --yp-seed-pos: #efe9db;
+    --yp-seed-neg: #e08a4f;
+    --yp-shadow: rgba(0, 0, 0, 0.35);
+  }
+}
+:root[data-theme='dark'] {
+  --yp-bg: #121210;
+  --yp-cell: #1d1c19;
+  --yp-cell-stroke: #2f2d28;
+  --yp-hole: #3a372f;
+  --yp-seed-pos: #efe9db;
+  --yp-seed-neg: #e08a4f;
+  --yp-shadow: rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+body {
+  background: var(--yp-bg);
+}
+#root {
+  min-height: 100vh;
+}
+
+.yupana-stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.yupana-board {
+  max-width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 24px var(--yp-shadow));
+}
+.yupana-cell {
+  fill: var(--yp-cell);
+  stroke: var(--yp-cell-stroke);
+  stroke-width: 1.5;
+}
+.yupana-hole {
+  fill: var(--yp-hole);
+}
+.yupana-seed {
+  will-change: transform, opacity;
+}
+.yupana-seed.is-pos {
+  fill: var(--yp-seed-pos);
+}
+.yupana-seed.is-neg {
+  fill: var(--yp-seed-neg);
+}
+.yupana-seed.is-born {
+  animation: yp-appear 0.45s ease both;
+}
+@keyframes yp-appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

@@ -89,13 +89,17 @@ function Model() {
         <tr><td>Color y espacio</td><td>¿El color y las separaciones acompañan las relaciones numéricas?</td><td>Reordenamos colores sin cambiar números y elegimos los huecos físicos antes de comprobar sus sumas.</td></tr>
       </tbody></table></div>
     </StorySection>
-    <StorySection chapter="modelo" index={2} title="Antes de buscar, había una cuenta que aclarar." question="El modelo parte de una planificación de 4 000 unidades tributarias. Pero sus servicios enumerados suman 3 880, y el registro digital ampliado suma 4 028. ¿Estábamos comparando exactamente la misma versión?" source={['BOOTCAMP','H-016']}>
-      <div className="exhibit"><Bars unit="Tres versiones que había que distinguir" rows={[
+    <StorySection chapter="modelo" index={2} title="¿Qué tomamos del modelo para hacer la comparación?" question="Buscamos maneras de organizar las cantidades: parejas iguales, tríos y un orden entre categorías. Una pieza puede conservar esas relaciones aunque su cuenta total sea distinta de la de Huánuco." source={['BOOTCAMP','H-016']}>
+      <Takeaway title="La decisión: conservar las cantidades registradas.">No exigimos que otros quipus sumen 4 000 ni completamos los valores del modelo para llegar a esa cifra. Comparamos las relaciones tal como están documentadas. Así evitamos fabricar un parecido al ajustar las cuentas.</Takeaway>
+      <details className="method-note"><summary>Por qué aclaramos los totales 4 000, 3 880 y 4 028</summary>
+      <p>Es una precaución de método. El total ideal, los servicios enumerados y el registro digital ampliado no incluyen exactamente lo mismo. Elegir un total cambiaría los porcentajes calculados sobre él; añadir cantidades para hacerlo cerrar podría cambiar también las relaciones que buscamos. La diferencia por sí sola no invalida el modelo ni es una evidencia de desciframiento.</p>
+      <div className="exhibit"><Bars unit="Qué incluye cada total" rows={[
         { label: 'Planificación ideal', value: 4000 },
         { label: 'Los 23 servicios de la lectura histórica', value: 3880, accent: true },
         { label: 'Registro digital ampliado · 26 cuerdas principales', value: 4028 },
       ]} max={4200}/><p>La versión ampliada incluye tres cuerdas adicionales que suman 148: así se pasa de 3 880 a 4 028. La diferencia de 120 respecto del ideal queda sin resolver. Tampoco añadimos automáticamente el valor de las cuerdas hijas: podrían detallar una cantidad ya contada.</p></div>
       <Takeaway title="El dibujo tampoco era una regla de medir." kind="limit">Las separaciones del modelo ayudan a explicar cómo se organizan sus partes, pero no son distancias medidas. Para preguntar si otros quipus se organizaban así, necesitábamos volver a las medidas de los objetos arqueológicos.</Takeaway>
+      </details>
     </StorySection>
   </>;
 }

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, GitBranch } from 'lucide-react';
 import { KnotLogo, Modal, type Research } from './components';
 import { chapters, presentationRoute, type JourneyData } from './journey';
@@ -6,6 +6,7 @@ import { SourceContext, Sources } from './Story';
 import HuanucoChapter from './HuanucoChapter';
 import ResearchChapters from './ResearchChapters';
 import BootcampChapters from './BootcampChapters';
+const MarkdownDocument = lazy(() => import('./MarkdownDocument'));
 
 function chapterFromHash() {
   const id = location.hash.slice(1).split('--')[0];
@@ -133,6 +134,6 @@ export default function App() {
         <footer><span>QUIPU BROTHERS</span><div>{previous&&<button onClick={()=>navigate(chapters.indexOf(previous))}><ArrowLeft size={16}/>Capítulo anterior</button>}<span className="mono">{String(visibleIndex+1).padStart(2,'0')} / {String(visibleChapters.length).padStart(2,'0')}</span></div></footer>
       </article>
     </main>
-    <Modal open={source!==null} close={()=>setSource(null)} label="Documento de evidencia"><span className="eyebrow mono">FUENTE · {source}</span><h2>{source==='BOOTCAMP'?'Cómo se reconstruyó el modelo de Huánuco.':'El hallazgo, con sus límites.'}</h2>{document?<><p className="source-path">{document.path}</p><pre className="source-document">{document.body}</pre></>:<p role="status">{sourceError||'Abriendo el documento del repositorio…'}</p>}</Modal>
+    <Modal open={source!==null} close={()=>setSource(null)} label="Documento de evidencia"><span className="eyebrow mono">FUENTE · {source}</span><h2>{source==='BOOTCAMP'?'Cómo se reconstruyó el modelo de Huánuco.':'El hallazgo, con sus límites.'}</h2>{document?<><p className="source-path">{document.path}</p><Suspense fallback={<p role="status">Preparando la lectura…</p>}><MarkdownDocument body={document.body} path={document.path} onSource={setSource}/></Suspense></>:<p role="status">{sourceError||'Abriendo el documento del repositorio…'}</p>}</Modal>
   </SourceContext.Provider>;
 }
