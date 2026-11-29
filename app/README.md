@@ -154,7 +154,7 @@ El corpus se lee de `recursos/oficiales/data/`, ignorado por Git. El repositorio
 ## Presentación independiente del reto
 
 **Nueva página completa:** `http://127.0.0.1:5173/reto.html#pregunta-1`.
-Tiene su propio HTML, entrada React (`reto-main.tsx`), aplicación (`ChallengeApp.tsx`) y sidebar. Su primer punto es **Pregunta 1**, con nueve apartados; el segundo conduce a **Pregunta 2**, con tres apartados sobre los cinco candidatos anteriores y su sensibilidad, y el tercero a **Pregunta 3**, sobre sus controles de validación. El recorrido original permanece en `/recorrido.html#modelo` con trece capítulos y su presentación breve de cuatro. No contiene la página del reto como un capítulo más.
+Tiene su propio HTML, entrada React (`reto-main.tsx`), aplicación (`ChallengeApp.tsx`) y sidebar. Su primer punto es **Pregunta 1**, con diez apartados; el segundo conduce a **Pregunta 2**, con tres apartados sobre los cinco candidatos anteriores y su sensibilidad, y el tercero a **Pregunta 3**, sobre sus controles de validación. El recorrido original permanece en `/recorrido.html#modelo` con trece capítulos y su presentación breve de cuatro. No contiene la página del reto como un capítulo más.
 
 La identidad visual se comparte: tipografía, papel claro, verde/terracota, figuras de cuerdas, cabecera fija, Yupana de scroll y fuentes Markdown. La navegación de la página nueva se organiza por las preguntas de las bases, no por los capítulos originales.
 
@@ -245,3 +245,12 @@ La navegación común, junto a las fuentes, conecta **Slides · Reto · Recorrid
 Las fuentes nuevas son `METODOLOGIA`, `REGISTRO`, `PLANTILLA`, `BASES`, `GUIA` y `README`. Son rutas explícitas de documentos públicos del proyecto. La API no admite nombres de archivo arbitrarios, `.env`, claves o estados privados. Docker incorpora únicamente los documentos necesarios a través de la lista permitida.
 
 El acceso privado conserva el destino elegido: Reto en raíz, Recorrido, Slides o Metodología. Las pruebas cubren la apertura con sesión y la protección sin sesión de las nuevas páginas. El cambio no despliega una versión remota.
+
+
+### Tabla etnohistórica y respuesta a Pregunta 1
+
+El penúltimo apartado de P1 adapta las 60 hipótesis de la presentación histórica: 25 vinculadas directamente al modelo en la vista inicial, búsqueda, filtros, paginación y detalle de fuente/prueba. Solo se trasladaron los metadatos históricos (`ethnoSources.ts`), no sus p ni sus dictámenes. `ethnoHypotheses.ts` concilia cada fila con los informes vigentes y usa las tablas de `journey` y `similarity-story` para las pruebas actuales; las hipótesis no incorporadas quedan abiertas. Los casos centrales reutilizan la misma lógica de validación que P3. Cada fila conserva su alcance y fuente; no se homogeneizan correcciones distintas.
+
+El cierre, ahora `#pregunta-1--9`, responde con piezas y características: repartos QU0168/QU0120, convergencia descriptiva QU0184 y vecinos combinados de la referencia de 23 servicios. Distingue esas pistas de una arquitectura completa o identificación semántica, todavía no demostradas.
+
+Verificación de la conciliación: `npm run test:ethno` desde `app/`. Comprueba los 60 IDs, la correspondencia con P3 y que los resultados se actualicen con la evidencia de entrada.

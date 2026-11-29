@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, Check, Equal, Minus, Search } from 'lucide-react';
+import { ArrowRight, Check, Minus, Search } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { CordStroke } from './components';
 import { Bars, Choices, StorySection, Takeaway, Unavailable } from './Story';
@@ -8,6 +8,7 @@ import './question-one.css';
 import VectorStructure from './VectorStructure';
 import { stateServiceLabels, stateServiceDetails } from './modelServices';
 import { CategoryErrorHelp, CategoryValidationHelp } from './CategoryExplanations';
+import EthnoHypotheses from './EthnoHypotheses';
 import { AuditedRelations, CandidateLedger, CategoryOverview, ClusterDiagnostics, ClusterMap, CoverageChart, RepartitionAudit } from './ResearchAtlas';
 
 import { useSimilarityEvidence, type SimilarityEvidence as Evidence } from './similarityEvidence';
@@ -137,12 +138,22 @@ function Verdicts() {
   return <div className="exhibit q1-verdicts"><Choices items={cases.map(c=>c.q)} value={selected} onChange={setSelected} label="Leer el alcance de cada candidato"/><div className="q1-verdict-title"><span className="mono">{c.label}</span><h3>{c.q}</h3><span className="q1-status">{c.status}</span></div><div className="q1-verdict-finding"><Check size={21}/><p>{c.finding}</p></div><div className="q1-verdict-limit"><Minus size={21}/><p>{c.limit}</p></div></div>;
 }
 
+export function QuestionOneAnswer({data}:{data:Evidence|null}) {
+  const neighbors=data?.neighbors.filter(r=>r.query==='MODELO_base23'&&r.view==='combinada').sort((a,b)=>Number(a.rank)-Number(b.rank));
+  return <div className="q1-direct-answer"><h3>Sí: identificamos compatibilidades parciales en piezas concretas.</h3><ol>
+    <li><strong>QU0168 y QU0120 comparten una forma de repartir.</strong> QU0168 contiene dos bloques de 1 000 y 1 000; QU0120, de 1 892 y 2 032. Sus partes encajan en pasos porcentuales sencillos. QU0168 tiene respaldo al mezclar cantidades, pero no al mover grupos; QU0120 permanece como candidato descriptivo.</li>
+    <li><strong>QU0184 conecta varias búsquedas.</strong> Es vecino del modelo, pertenece al grupo de 22 piezas y conserva un reparto de 4 140 y 3 560 con tolerancia de balance del 20 %. Esa convergencia es descriptiva y comparte datos; no son tres confirmaciones independientes.</li>
+    <li><strong>{neighbors?.length?neighbors.map(r=>r.q).join(', '):'Los vecinos combinados'} se acercan al perfil del modelo.</strong> {neighbors?.length?`${neighbors[0].q} encabeza la comparación con los 23 servicios de referencia. `:''}La vecindad combina las características observadas por familias, incluidas las numéricas y cromáticas; cambia según la información disponible y no es un nuevo Top 5 validado.</li>
+  </ol><p><strong>El alcance de la respuesta:</strong> encontramos rasgos y relaciones compatibles, no una pieza que valide toda la arquitectura de Huánuco. El color y los huecos no han confirmado la misma división estatal/local; tampoco identificamos los oficios de las cuerdas arqueológicas. Por eso publicamos cada candidato con su evidencia y sus límites.</p></div>;
+}
+
 export default function QuestionOne({journey}: {journey:JourneyData|null}) {
   const { data, error } = useSimilarityEvidence();
   const waiting=<Unavailable error={error}/>;
   return <div className="question-one">
     <div className="q1-official-question"><span className="mono">PREGUNTA 1 · BASES DE LA HACKATÓN</span><p>¿Qué quipus del corpus presentan patrones estructurales, numéricos y cromáticos compatibles con el modelo etnohistórico?</p><div><span>Reconocer relaciones</span><ArrowRight size={14}/><span>Buscar semejanzas</span><ArrowRight size={14}/><span>Delimitar lo encontrado</span></div></div>
     <StorySection chapter={chapter} index={0} title="La pista era una manera de organizar las cuentas." question="En Huánuco, una lectura histórica relaciona cantidades con servicios al Inca. Vimos parejas, proporciones y grupos de actividades. ¿Podrían reaparecer esas relaciones aunque cambiaran los números?" source={['BOOTCAMP','COBERTURA']}>
+      <p className="body-copy">Un modelo etnohistórico conecta testimonios escritos con una propuesta de cómo se organizaban las cuentas. Aquí partimos de los servicios de Huánuco registrados en 1549 y de su reconstrucción moderna como quipu. La usamos para formular relaciones comprobables; los colores o funciones propuestos no se trasladan automáticamente a otras piezas.</p>
       <ModelClues/><Takeaway title="Compatibilidad: compartir características, no copiar el ejemplo.">Buscamos relaciones numéricas, organización entre grupos y señales del color. Una coincidencia en una dimensión abre una pista; no traduce la pieza ni demuestra que toda su organización sea la de Huánuco.</Takeaway>
     </StorySection>
     <StorySection chapter={chapter} index={1} title="Una pieza incompleta podía conservar una relación legible." question="Para reconocer un trío necesitamos tres cantidades vecinas conocidas. No hace falta que todo el quipu esté intacto. Revisamos qué podíamos comparar en cada pieza, característica por característica." source={['PARCIALES','H-016','H-001']}>
@@ -168,9 +179,12 @@ export default function QuestionOne({journey}: {journey:JourneyData|null}) {
     <StorySection chapter={chapter} index={7} title="Seguimos las piezas que conectaban unas búsquedas con otras." question="Ahora podemos cruzar el reparto localizado, la pertenencia a grupos y la cercanía al modelo. También mirar qué pasa con los cinco candidatos que ya habíamos priorizado. Cada columna responde una pregunta diferente." source={['REPARTOS','SIMILARES','H-003']}>
       {data?<CandidateLedger data={data}/>:waiting}
     </StorySection>
-    <StorySection chapter={chapter} index={8} title="La respuesta es un mapa de compatibilidades parciales." question="Encontramos relaciones que reaparecen, repartos localizados y vecindades entre piezas. La respuesta útil conserva qué tiene de parecido cada caso y qué impide interpretarlo todavía como el mismo género de registro." source={['REPARTOS','SIMILARES','H-016','COBERTURA']}>
-      <Verdicts/>
-      <div className="q1-answer"><Equal size={29}/><div><h3>Reconocemos relaciones. Aún no identificamos las funciones.</h3><p>La compatibilidad mejor documentada es parcial y depende de la característica y del control. No hemos encontrado una pieza que reúna y valide toda la arquitectura de Huánuco. El aporte es hacer visibles los candidatos, sus coordenadas y las pruebas que permitirían avanzar.</p></div></div>
+    <StorySection chapter={chapter} index={8} title="Del testimonio a la hipótesis: ¿qué balance dejó cada prueba?" question="La tabla de la presentación histórica conecta patrones con documentos y con la reconstrucción moderna. La actualizamos con los hallazgos vigentes: una fuente puede inspirar la búsqueda, pero la evidencia arqueológica y sus controles deciden qué podemos sostener." source={['BOOTCAMP','H-016','COBERTURA','SIMILARES','REPARTOS']}>
+      <EthnoHypotheses journey={journey} data={data}/>
+    </StorySection>
+    <StorySection chapter={chapter} index={9} title="¿Qué quipus son compatibles con Huánuco y en qué sentido?" question="La respuesta distingue repartos localizados, convergencias de pistas y vecinos por perfil. Esas son compatibilidades parciales observables; atribuirles la misma función histórica requiere evidencia adicional." source={['REPARTOS','SIMILARES','H-016','COBERTURA']}>
+      <QuestionOneAnswer data={data}/>
+      <details className="method-note"><summary>Revisar la evidencia y los límites de cada candidato</summary><Verdicts/></details>
       <a className="q1-return" href="#pregunta-2" onClick={()=>window.scrollTo({top:0,behavior:'instant'})}>La siguiente pregunta: ¿qué cinco piezas priorizar y por qué?<ArrowRight size={18}/></a>
     </StorySection>
   </div>;

@@ -1,0 +1,32 @@
+.ethno-reading-key { padding: 17px 20px; border-left: 2px solid #879772; background: #f0f2e8; margin-bottom: 22px; }
+.ethno-reading-key > strong { font-size: 15px; font-weight: 550; }
+.ethno-reading-key > p { font-size: 14px; line-height: 1.65; margin-top: 7px; max-width: 80ch; }
+.ethno-table-controls { display: flex; align-items: end; gap: 20px; flex-wrap: wrap; margin-top: 22px; }
+.ethno-table-controls > label:last-child { display: grid; gap: 5px; font-size: 12px; color: var(--muted); }
+.ethno-table-controls select { border: 1px solid var(--line); background: #fffefa; color: var(--ink); padding: 10px; font: inherit; font-size: 13px; }
+.ethno-hypotheses > .caption { margin-top: 18px; }
+.ethno-table tbody th { background: transparent; min-width: 200px; max-width: 30ch; font-weight: 500; }
+.ethno-table td:nth-child(2) { min-width: 180px; max-width: 27ch; }
+.ethno-table td:nth-child(3) { min-width: 240px; }
+.ethno-table td > small { display: block; font-size: 12px; color: var(--muted); margin-top: 8px; }
+.ethno-table td > p { font-size: 13px; margin-top: 10px; }
+.ethno-origin { font-size: 12px; color: var(--muted); }
+.ethno-status { display: inline-block; font-size: 11px; line-height: 1.4; padding: 5px 8px; border: 1px solid #d0d7c8; border-radius: 3px; background: #edf1e4; color: #405436; }
+.ethno-status.limited { border-color: #d6c6ac; background: #f5eee1; color: #765c34; }
+.ethno-status.unsupported { border-color: #d9c2b6; background: #f4eae3; color: #8c4d35; }
+.ethno-status.open { border-color: #d1d5d0; background: #f0f1ed; color: #596450; }
+.ethno-open { display: inline-flex; align-items: center; gap: 7px; text-align: left; font-size: 12px; color: var(--accent); }
+.ethno-open svg { flex: none; }
+.ethno-pagination { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 12px; color: var(--muted); }
+.ethno-pagination button { font-size: 12px; }
+.ethno-pagination button:disabled { opacity: .4; }
+.ethno-table-notes { margin-top: 24px; font-size: 13px; }
+.ethno-table-notes p { max-width: 85ch; margin-top: 14px; line-height: 1.7; }
+.ethno-detail > section { margin-top: 25px; padding-top: 22px; border-top: 1px solid var(--line); }
+.ethno-detail h3 { font-size: 18px; font-weight: 500; line-height: 1.4; }
+.ethno-detail p { font-size: 14px; margin-top: 14px; line-height: 1.7; }
+.q1-direct-answer { border-left: 3px solid #768b63; background: #eef1e6; padding: 24px; margin-bottom: 28px; }
+.q1-direct-answer h3 { font-size: 24px; font-weight: 500; line-height: 1.35; margin-bottom: 17px; }
+.q1-direct-answer ol { padding-left: 22px; font-size: 15px; line-height: 1.7; }
+.q1-direct-answer li + li { margin-top: 15px; }
+.q1-direct-answer > p { font-size: 14px; margin-top: 20px; padding-top: 17px; border-top: 1px solid #ced5c2; }

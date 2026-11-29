@@ -10,7 +10,8 @@
     "test:demo": "python3 -m unittest discover -s demo -p 'test_*.py'",
     "charts:summary": "python3 demo/build_chart_summary.py",
     "test:validation": "node --import tsx scripts/check-validation.mts",
-    "test:slides": "node --import tsx scripts/check-slides.mts"
+    "test:slides": "node --import tsx scripts/check-slides.mts",
+    "test:ethno": "node --import tsx scripts/check-ethno.mts"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.0",
