@@ -78,6 +78,12 @@ resource "google_cloud_run_v2_service" "demo" {
   ingress             = "INGRESS_TRAFFIC_ALL"
   deletion_protection = false
 
+  # Cloud Run materializa estos ceros por defecto; declararlos evita drift.
+  scaling {
+    min_instance_count    = 0
+    manual_instance_count = 0
+  }
+
   template {
     service_account                  = google_service_account.demo.email
     execution_environment            = "EXECUTION_ENVIRONMENT_GEN2"
