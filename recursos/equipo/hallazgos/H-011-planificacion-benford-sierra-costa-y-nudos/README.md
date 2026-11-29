@@ -14,9 +14,9 @@
 
 Evaluamos cuantitativamente dos tesis centrales de [`presentacion-resumen.md`](../../../oficiales/presentacion-resumen.md) (§4.4 museos de Lima e Ica = ejecución local; §2.7 contraste Sierra vs. Costa) junto con la microestructura de nudos en `okr_knot`:
 
-1. **Validación cuantitativa de §4.4 (Planificación Estatal vs. Ejecución Local con Ley de Benford):**
+1. **Caracterización exploratoria de §4.4 (índice de redondez/repetición y Benford; no clasificación histórica validada):**
    - `QU1001` (`I_plan = 0.889`, `m10 = 96.2%`, `m20 = 88.5%`, Benford `p = 0.0005`) ocupa el **percentil `99.6`** del corpus (solo superado por el inventario plano `QU0442`, `0.932`).
-   - Sobre `282` fichas con `>= 15` positivos, solo **`15.2%` (`43/282`)** es Planificación Fuerte; el **`69.9%` (`197/282`)** y el **`71.4%` (`90/126`)** de los 6 sitios foco de Lima e Ica (`Pachacamac, Puruchuco, Armatambo, Ica, Nazca, Incahuasi`) caen fuera de planificación (`40–41%` pasan la Ley de Benford Monte Carlo `p >= 0.05`).
+   - Sobre `282` fichas con `>= 15` positivos, **`15.2%` (`43/282`)** recibe la etiqueta operativa «Planificación Fuerte» del índice; el **`69.9%` (`197/282`)** y el **`71.4%` (`90/126`)** de los 6 sitios foco de Lima e Ica (`Pachacamac, Puruchuco, Armatambo, Ica, Nazca, Incahuasi`) no alcanzan los umbrales de planificación del índice (`40–41%` no rechazan Benford Monte Carlo a `p >= 0.05`). Estas etiquetas derivan de las reglas del índice, no de funciones históricas observadas.
    - Posición de referentes: **`QU0184`** (`#12/282`, `m10 = 96.2%` idéntico a `QU1001`), **`QU0051`** (`#14/282`, `m10 = 88.9%`) y **`QU0552`** (`#36/282`, híbrido `m20 = 38.5%`, `q = 0.0004`) se ubican en la franja de planificación, mientras **`QU0131`** (`#215`, libro mayor Ica) y **`QU0242`** (`#231`, Leymebamba, `p_Benf = 0.928`) son ejecución orgánica.
 2. **Contraste binario Sierra (`20`, Leymebamba `UR`) vs. Costa (`210` total, `119` `UR`) y pan-imperialidad de `H-007`:**
    - Controlando catalogador (`UR`) + BH-FDR, la **bipartición `R/V` intra-quipu** separa abruptamente Sierra (**`95.0%`**, `19/20`, mezcla med `0.360`) de Costa (**`21.8%`**, `26/119`, med `0.000`; `q_MW = 5.8×10⁻¹⁰`, `q_perm = 0.0050`), y Sierra exhibe **3.3× mayor `L2/L1`** (`0.372` vs `0.114`, `q = 0.0066`), más grupos (`13.5` vs `7.0`, `q = 0.0256`) y más `L3+` (`55.0%` vs `26.4%`, `q = 0.0333`). No hay más cierres duales `500/500` en Sierra (`0/20`; `13/20` cierran con un último grupo sin nudos).
@@ -32,6 +32,8 @@ Evaluamos cuantitativamente dos tesis centrales de [`presentacion-resumen.md`](.
 Tabla derivada completa en [`datos/espectro_benford_sierra_costa_nudos.csv`](./datos/espectro_benford_sierra_costa_nudos.csv).
 
 ## Límites e interpretación honesta
+
+- **Corrección de alcance tras revisar `Algoritmo Detalle.md`:** los porcentajes anteriores no validan que esas piezas sean registros de ejecución, ni contrastan la cifra de «98%» mencionada en la exposición. No hay etiquetas independientes de función para calibrar sensibilidad/especificidad. No rechazar Benford tampoco prueba ejecución local: el índice describe regularidades numéricas, compatibles con varias funciones. `QU0442`, inventario repetitivo, ilustra por qué redondez alta no identifica por sí sola planificación laboral.
 
 - Toda la muestra limpia de **Sierra (`N = 20`)** proviene de Leymebamba/Chachapoyas (el único registro explícito de Cuzco, `QU0362`, tiene `36.4%` de cuerdas rotas y queda excluido del universo limpio), por lo que no se puede separar una convención Chachapoya de una regla pan-serrana sin más archivos de Sierra.
 - `100%` de los `128` nudos `TF` en `Large` se concentran en `QU0434`, ya excluido en `H-002` (`0` en el universo limpio).

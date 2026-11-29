@@ -1,0 +1,44 @@
+seccion,cohorte,contraste,n_evaluables,estadistico_obs,estadistico_esp,p_cruda,p_holm,nota
+1_color_dual,todas_limpias,pares_adyacentes_tol0__colon_barber_pole,115,0.017291263370908597,0.0005728530314365873,0.1792,1.0,p_2sided=0.3466; pooled_diff=0.024923502658240032
+1_color_dual,todas_limpias,pares_adyacentes_tol0__dash_moteado,115,-0.00030524089513980296,8.297481737288031e-05,0.508,1.0,p_2sided=0.9722; pooled_diff=0.049010475365385546
+1_color_dual,todas_limpias,pares_adyacentes_tol0__bicolor_o_moteado,115,0.01101515586825622,0.0006687577662606621,0.294,1.0,p_2sided=0.5664; pooled_diff=0.04131484704365032
+1_color_dual,todas_limpias,pares_adyacentes_tol10__colon_barber_pole,178,-0.007689733846376735,0.0002304054055181685,0.7238,1.0,p_2sided=0.5648; pooled_diff=0.010733490939440982
+1_color_dual,todas_limpias,pares_adyacentes_tol10__dash_moteado,178,-0.0070533780256562244,6.732034035027501e-05,0.878,1.0,p_2sided=0.2490; pooled_diff=0.02099646977976695
+1_color_dual,todas_limpias,pares_adyacentes_tol10__bicolor_o_moteado,178,-0.018583974059604626,0.0003081664390082764,0.9072,1.0,p_2sided=0.1898; pooled_diff=0.017425147828237536
+1_color_dual,todas_limpias,parejas_terminales_tol10__colon_barber_pole,32,-0.09696949544853477,0.0002529391495719589,0.9924,1.0,p_2sided=0.0188; pooled_diff=-0.0997586484312148
+1_color_dual,todas_limpias,parejas_terminales_tol10__dash_moteado,32,-0.050464006386523506,-0.0003204146475352066,0.9968,1.0,p_2sided=0.0076; pooled_diff=-0.04639313488871011
+1_color_dual,todas_limpias,parejas_terminales_tol10__bicolor_o_moteado,32,-0.1271210018350583,4.160881890012628e-05,0.999,1.0,p_2sided=0.0028; pooled_diff=-0.13336908912130152
+2_sierra_vs_costa,SIERRA_vs_COSTA,reserva_terminal_tol10,153,-0.16216216216216217,0.01701839057102217,0.603,1.0,Sierra=0/5; Otro=24/148; p_Fisher=1.0000; p_perm_greater=1.0000; p_holm14=1.0000
+2_sierra_vs_costa,SIERRA_vs_COSTA,reserva_terminal_tol05,153,-0.11486486486486487,0.01817973989026621,0.627,1.0,Sierra=0/5; Otro=17/148; p_Fisher=1.0000; p_perm_greater=1.0000; p_holm14=1.0000
+2_sierra_vs_costa,SIERRA_vs_COSTA,tres_pares_estatales_tol20,192,-0.09770114942528736,0.02517067291387448,0.1194,0.7164,Sierra=0/18; Otro=17/174; p_Fisher=0.3765; p_perm_greater=1.0000; p_holm14=1.0000
+2_sierra_vs_costa,SIERRA_vs_COSTA,H6_canonico,79,-0.06349206349206349,-0.03552658100277145,1.0,1.0,Sierra=2/9; Otro=20/70; p_Fisher=1.0000; p_perm_greater=0.7112; p_holm14=1.0000
+2_sierra_vs_costa,SIERRA_vs_COSTA,artesanos_tres_iguales_tol0,197,-0.12849162011173185,0.035017305268701934,0.0642,0.44939999999999997,Sierra=0/18; Otro=23/179; p_Fisher=0.1381; p_perm_greater=1.0000; p_holm14=0.8988
+2_sierra_vs_costa,SIERRA_vs_COSTA,artesanos_tres_iguales_tol10,197,-0.07914338919925512,0.05586816452738241,0.2684,1.0,Sierra=3/18; Otro=44/179; p_Fisher=0.5714; p_perm_greater=0.9420; p_holm14=1.0000
+2_sierra_vs_costa,SIERRA_vs_COSTA,productores_tres_iguales_uno_mayor_tol10,185,-0.019257703081232508,0.07193292684073274,0.5132,1.0,Sierra=2/17; Otro=23/168; p_Fisher=1.0000; p_perm_greater=0.8998; p_holm14=1.0000
+2_sierra_vs_costa,SIERRA_vs_LIMA_ICA,reserva_terminal_tol10,145,-0.17142857142857143,0.023992519305019305,0.5778,1.0,Sierra=0/5; Otro=24/140; p_Fisher=0.5907; p_perm_greater=1.0000; p_holm14=1.0000
+2_sierra_vs_costa,SIERRA_vs_LIMA_ICA,reserva_terminal_tol05,145,-0.12142857142857143,0.02308156370656371,0.5982,1.0,Sierra=0/5; Otro=17/140; p_Fisher=1.0000; p_perm_greater=1.0000; p_holm14=1.0000
+2_sierra_vs_costa,SIERRA_vs_LIMA_ICA,tres_pares_estatales_tol20,183,-0.10303030303030303,0.0305329281503679,0.1192,0.7152000000000001,Sierra=0/18; Otro=17/165; p_Fisher=0.3823; p_perm_greater=1.0000; p_holm14=1.0000
+2_sierra_vs_costa,SIERRA_vs_LIMA_ICA,H6_canonico,75,-0.06565656565656569,-0.036687218505400354,1.0,1.0,Sierra=2/9; Otro=19/66; p_Fisher=1.0000; p_perm_greater=0.7058; p_holm14=1.0000
+2_sierra_vs_costa,SIERRA_vs_LIMA_ICA,artesanos_tres_iguales_tol0,187,-0.13609467455621302,0.04289685458199148,0.0698,0.48860000000000003,Sierra=0/18; Otro=23/169; p_Fisher=0.1348; p_perm_greater=1.0000; p_holm14=0.9074
+2_sierra_vs_costa,SIERRA_vs_LIMA_ICA,artesanos_tres_iguales_tol10,187,-0.08185404339250493,0.06489035796402157,0.268,1.0,Sierra=3/18; Otro=42/169; p_Fisher=0.5696; p_perm_greater=0.9560; p_holm14=1.0000
+2_sierra_vs_costa,SIERRA_vs_LIMA_ICA,productores_tres_iguales_uno_mayor_tol10,176,-0.014428412874583796,0.07784563694633616,0.492,1.0,Sierra=2/17; Otro=21/159; p_Fisher=1.0000; p_perm_greater=0.9154; p_holm14=1.0000
+3_convergencia,todas_limpias__primario_art_tol0,fichas_ge_2,331,41.0,24.91518303660732,0.0002,0.0006000000000000001,
+3_convergencia,todas_limpias__primario_art_tol0,fichas_ge_3,331,10.0,3.792358471694339,0.001,0.002,
+3_convergencia,todas_limpias__primario_art_tol0,fichas_ge_4,331,2.0,0.34406881376275256,0.041,0.041,
+3_convergencia,todas_limpias__primario_art_tol0,media_motivos_por_ficha,331,0.42900302114803623,0.42900302114803607,1.0,1.0,invariante_por_construccion
+3_convergencia,todas_limpias__primario_art_tol0,varianza_motivos_por_ficha,331,0.6497932658518999,0.4480248154850893,0.0002,,
+3_convergencia,protocolo_multibloque__primario_art_tol0,fichas_ge_2,149,28.0,19.42388477695539,0.0004,0.0012000000000000001,
+3_convergencia,protocolo_multibloque__primario_art_tol0,fichas_ge_3,149,5.0,4.352870574114823,0.4548,0.4548,
+3_convergencia,protocolo_multibloque__primario_art_tol0,fichas_ge_4,149,2.0,0.5613122624524906,0.0968,0.1936,
+3_convergencia,protocolo_multibloque__primario_art_tol0,media_motivos_por_ficha,149,0.6040268456375839,0.604026845637584,1.0,1.0,invariante_por_construccion
+3_convergencia,protocolo_multibloque__primario_art_tol0,varianza_motivos_por_ficha,149,0.8297824422323318,0.640885602461693,0.0014,,
+3_convergencia,todas_limpias__sensibilidad_art_tol10,fichas_ge_2,331,52.0,32.85297059411882,0.0002,0.0006000000000000001,
+3_convergencia,todas_limpias__sensibilidad_art_tol10,fichas_ge_3,331,19.0,5.442088417683537,0.0002,0.0006000000000000001,
+3_convergencia,todas_limpias__sensibilidad_art_tol10,fichas_ge_4,331,3.0,0.5127025405081016,0.0118,0.0118,
+3_convergencia,todas_limpias__sensibilidad_art_tol10,media_motivos_por_ficha,331,0.5166163141993958,0.5166163141993959,1.0,1.0,invariante_por_construccion
+3_convergencia,todas_limpias__sensibilidad_art_tol10,varianza_motivos_por_ficha,331,0.8479112092806745,0.5238270571028072,0.0002,,
+3_convergencia,protocolo_multibloque__sensibilidad_art_tol10,fichas_ge_2,149,35.0,25.754150830166033,0.0008,0.0024000000000000002,
+3_convergencia,protocolo_multibloque__sensibilidad_art_tol10,fichas_ge_3,149,12.0,6.272254450890178,0.0014,0.0028,
+3_convergencia,protocolo_multibloque__sensibilidad_art_tol10,fichas_ge_4,149,2.0,0.8797759551910382,0.2074,0.2074,
+3_convergencia,protocolo_multibloque__sensibilidad_art_tol10,media_motivos_por_ficha,149,0.738255033557047,0.7382550335570471,1.0,1.0,invariante_por_construccion
+3_convergencia,protocolo_multibloque__sensibilidad_art_tol10,varianza_motivos_por_ficha,149,1.0657177604612407,0.7450361744796147,0.0002,,

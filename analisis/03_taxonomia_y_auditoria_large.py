@@ -70,7 +70,7 @@ def load_huanuco():
         "quipu_id": "QU1001",
         "record_index": 1,
         "alias": "Modelo Huánuco",
-        "museum": "Referencia etnohistórica (Visita 1562 / Murra)",
+        "museum": "Referencia etnohistórica (Visita de 1549; reconstrucción didáctica)",
         "provenance": "Huánuco (Sierra Central)",
         "okr_ids": "[]",
         "l1": sorted(cords_l1, key=lambda x: x["recorded_order"]),

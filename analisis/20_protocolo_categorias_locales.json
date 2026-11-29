@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "status": "Criterios congelados antes de ejecutar esta auditoría; análisis exploratorio motivado por resultados previos, no validación fuera de muestra.",
+  "reference": "recursos/oficiales/Algoritmo.Bootcamp/Algoritmo Detalle.md",
+  "seed": 2026112820,
+  "permutations_default": 4999,
+  "relative_spread_tolerances": [0, 0.05, 0.1, 0.2],
+  "minimum_window_value": 10,
+  "minimum_large_small_ratio_for_free_extractors": 1.5,
+  "minimum_large_small_ratio_for_free_weavers": 2,
+  "minimum_fourth_to_three_mean_for_free_producers": 1.25,
+  "parent_child_small_ratio_max": 0.3,
+  "cohorts": ["integras_conservadoras", "protocolo_multibloque"],
+  "integrity": "n_l1>=12; todas las L1 enlazadas a Large; fracción B/vacía/NULL <=0.25; excluir nueve artefactos y coding_artifact_flag. Los valores de cuerdas B/vacías/NULL se tratan como no disponibles, no como cero.",
+  "termination_domain": "U significa unfinished, no unknown, según okr_termination_dc: se conserva tanto en integridad como en valores. B es broken; vacía/NULL no disponible. R y C se conservan como en el universo previo, sin afirmar equivalencia material con K.",
+  "window_scope": "Solo ventanas contiguas dentro de un mismo grupo OKR positivo; NULL y posiciones con integridad desconocida no se saltan. Se exploran ambos sentidos de cada ventana.",
+  "patterns": {
+    "extractores_2_1_repetido": "Ventana [2,1,2,1] a cualquier escala; error=max(v/plantilla)/min(v/plantilla)-1, mínimo entre ambos sentidos.",
+    "extractores_relacion_repetida": "Dos parejas orientadas con la misma razón a escala libre; ambos cocientes >=1.5 o <=1/1.5; error=max(r1/r2,r2/r1)-1. No exige que las parejas tengan los mismos valores.",
+    "tejedores_10_1": "Dos valores con razón 10:1 a cualquier escala, cualquier sentido; error=max(r/10,10/r)-1.",
+    "tejedores_dominante_subordinado": "Dos valores con razón >=2; patrón genérico sin identificación ocupacional; sin tolerancia adicional.",
+    "productores_1_1_1_1_5": "Ventana [1,1,1,1.5] a escala libre, cualquiera de los dos sentidos; error de dispersión de razones como arriba.",
+    "productores_tres_iguales_uno_mayor": "Tres valores aproximadamente iguales seguidos de uno >=1.25 veces su media, o secuencia inversa; error=max(trío)/min(trío)-1.",
+    "artesanos_tres_iguales": "Tres valores aproximadamente iguales, a cualquier escala; error=max/min-1.",
+    "pastores_proxy_subsidiaria_1_6": "Padre e hija directa intactos; razón hija/padre cercana a 1/6. El ajuste pastoral descrito no aparece como subsidiaria de #13 en el CSV oficial: proxy de la exposición, no patrón confirmado en el CSV ni etiqueta ocupacional.",
+    "pastores_proxy_subsidiaria_pequena": "Hija directa positiva <=0.3 del padre; solo morfología aritmética genérica, sin identificar pastoreo.",
+    "cazadores": "Una cuerda de 40 no tiene firma numérica escala-invariante distintiva. No contrastable sin etiquetas semánticas o relaciones externas adicionales."
+  },
+  "nulls": {
+    "agrupacion": "Permutar los valores conocidos e íntegros entre todas sus posiciones en cada ficha; quedan fijos grupos, tamaños, integridad y NULL. Contrasta concentración de relaciones dentro de grupos, conservando exactamente el multiconjunto por ficha.",
+    "orden_intragrupo": "Permutar valores conocidos e íntegros solo dentro del mismo grupo; conserva además el multiconjunto por grupo. Contrasta orden, no composición. Si la estadística es invariante se declara no informativa para composición; no se interpreta p=1 como ausencia del patrón.",
+    "subsidiarias": "Permutar entre vínculos elegibles los valores de las hijas directas intactas de la misma ficha; mantener padres, enlaces, número de hijas y valores intactos. No prueba función estacional."
+  },
+  "test": "Cada ficha cuenta una vez si tiene al menos una ventana/enlace que cumple la regla. Repetir el barrido en cada permutación. Agregar conteos por cohorte y regla; p=(1+#nulos>=observado)/(B+1). Holm simultáneo sobre TODAS las reglas, tolerancias, cohortes y ramas nulas reportadas. Las tolerancias no se eligen después del resultado.",
+  "interpretation": "La semejanza composicional y la información de orden son preguntas distintas; no exigir que sobrevivan ambas. Ningún resultado atribuye ocupaciones históricas ni valida las seis categorías en conjunto. Las coincidencias individuales son ejemplos exploratorios, no descubrimientos significativos por pieza."
+}

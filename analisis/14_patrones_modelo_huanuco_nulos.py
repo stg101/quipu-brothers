@@ -1,7 +1,7 @@
 """Ronda 6A. Patrones de posición/valores/colores, nulos exactos en estructura; solo lectura."""
 import os,sys
 os.environ['OPENBLAS_NUM_THREADS']='1';os.environ['OMP_NUM_THREADS']='1';sys.dont_write_bytecode=True
-import runpy,math,json,re,itertools,hashlib,warnings
+import runpy,math,json,re,itertools,hashlib,warnings,csv
 from pathlib import Path
 from collections import Counter,defaultdict
 import numpy as np
@@ -15,9 +15,36 @@ NS=runpy.run_path(str(ROOT/'analisis/03_taxonomia_y_auditoria_large.py'),run_nam
 SEED=2026112806;B=1999;N_FAMILIES=6;rng=np.random.default_rng(SEED)
 EXCLUDE={'QU0568','QU0420','QU0377','QU0136','QU0386','QU0376','QU0112','QU0113','QU0434'}
 CORE=[2,5,10];EXT=[2,3,4,5,6,10]
-REFS={'local_declarado':[360,440,240,120,60,160],'bloques_declarados':[800,700,800,580,148,1000],'control_monotono':[6,5,4,3,2,1]}
+LOCAL_RANGES=[(7,10),(11,12),(13,13),(14,17),(18,18),(19,21)]
+LEGACY_LOCAL_REFERENCE=[360,440,240,120,60,160]
+LEGACY_LOCAL_RANGES=[(7,10),(11,12),(13,13),(14,16),(17,17),(18,21)]
+EXCLUDE_UNFINISHED=os.environ.get('QUIPU_EXCLUDE_UNFINISHED','0')=='1'
+def local_profile_from_csv(path):
+ with Path(path).open(encoding='utf-8-sig',newline='') as stream:
+  rows=[row for row in csv.DictReader(stream) if int(row['okr_level'])==1]
+ profile=[]
+ for start,end in LOCAL_RANGES:
+  selected=[row for row in rows if start<=int(row['recorded_order'])<=end]
+  if sorted(int(row['recorded_order']) for row in selected)!=list(range(start,end+1)) or any(not row['total_value'] for row in selected):
+   raise ValueError('Referencia local incompleta: no se imputan cuerdas ni valores')
+  profile.append(sum(int(row['total_value']) for row in selected))
+ return profile
+CANONICAL_LOCAL_REFERENCE=local_profile_from_csv(NS['HUANUCO_CORDS'])
+assert CANONICAL_LOCAL_REFERENCE==[360,440,240,180,40,120],CANONICAL_LOCAL_REFERENCE
+assert float(spearmanr(CANONICAL_LOCAL_REFERENCE,CANONICAL_LOCAL_REFERENCE).statistic)==1.0
+REFS={'local_declarado':CANONICAL_LOCAL_REFERENCE,'bloques_declarados':[800,700,800,580,148,1000],'control_monotono':[6,5,4,3,2,1]}
+REFERENCE_CORRECTION=dict(previous_reference=LEGACY_LOCAL_REFERENCE,previous_ranges=LEGACY_LOCAL_RANGES,
+ corrected_reference=CANONICAL_LOCAL_REFERENCE,corrected_ranges=LOCAL_RANGES,
+ source='recursos/oficiales/Algoritmo.Bootcamp/Algoritmo Detalle.md, categorías 1–6; contrastado con cords.csv',
+ reason='La versión anterior dividía productores en #14–16 y #17 y desplazaba cazadores/artesanos; probaba otro perfil numérico.',
+ scope='La corrección cambia el objetivo de orden local y su auditoría; conserva semilla, nulos, métricas y familia de corrección.',
+ semantic_limit='El orden de magnitudes de seis sumas no identifica ocupaciones ni prueba una norma administrativa universal.',
+ positive_control_spearman=1.0)
+
 m=NS['connect_ro'](NS['MED_DB']);l=NS['connect_ro'](NS['LRG_DB']);m.execute('PRAGMA query_only=ON');l.execute('PRAGMA query_only=ON')
 cache=NS['preload_large_cache'](l);records=NS['load_medium_records'](m)
+termination_dictionary={row['TERM_CD']:dict(row) for row in l.execute('SELECT * FROM okr_termination_dc')}
+assert termination_dictionary['U']['TERMINATION_DESCR']=='unfinished'
 def plain(v):
  if isinstance(v,np.ndarray):return v.tolist()
  if isinstance(v,np.generic):return v.item()
@@ -62,17 +89,18 @@ def prepare(rec,st,arch):
  big=[]
  for c in cs:
   o=cache['ocord'].get(c['cord_id'])
-  if o and o['TERMINATION'] and o['TERMINATION']!='B' and c['total_value'] is not None and c['total_value']>=10:big.append(c['total_value'])
+  if o and o['TERMINATION'] and o['TERMINATION']!='B' and (not EXCLUDE_UNFINISHED or o['TERMINATION']!='U') and c['total_value'] is not None and c['total_value']>=10:big.append(c['total_value'])
  roundquota=(sum(v%10==0 for v in big)/len(big)>=.6) if len(big)>=10 else None
  pos=values[np.isfinite(values)&(values>0)]
  return dict(rec=rec,st=st,arch=arch,q=rec['quipu_id'],rec_index=rec['record_index'],n=n,catalog=catalog(rec,st),values=values,colors=colors,cids=cids,groups=groups,ixgroups=ixgroups,validgroup=validgroup,gsum=gsum,within=within,colorpairknown=colorpairknown,samecolor=samecolor,npos=len(pos),flat=len(set(pos))<=1,n_complete_groups=int(np.isfinite(gsum).sum()),color_coverage=coverage,n_colors=len(set(knowncols)),top2_fraction=top2/n if knowncols else None,dominant2=bool(dom),spaced=spaced,AAA_BBB_exact_runs=int(triples),economy=economy,high_diversity=len(set(knowncols))>=5 if coverage>=.8 else None,round_quota=roundquota)
-files=[];exclusions=Counter();tax=Counter()
+files=[];exclusions=Counter();tax=Counter();termination_audit=[]
 for rec in records:
  rec['l1'].sort(key=lambda c:(c['recorded_order'],c['cord_id']))
  st=NS['analyze_record_full'](rec,cache);sm=NS['detect_summation'](rec);sr=NS['detect_color_periodicity'](rec)
  arch=NS['classify_record'](sm,sr,st);tax[arch]+=1
- oc=[cache['ocord'].get(c['cord_id']) for c in rec['l1']];n=len(oc);broken=sum(o is not None and o['TERMINATION']=='B' for o in oc);unknown=sum(o is not None and not o['TERMINATION'] for o in oc)
- reason='small' if n<12 else ('artifact' if rec['quipu_id'] in EXCLUDE or st['coding_artifact_flag'] else ('unlinked' if any(o is None for o in oc) else ('integrity' if (broken+unknown)/n>.25 else None)))
+ oc=[cache['ocord'].get(c['cord_id']) for c in rec['l1']];n=len(oc);broken=sum(o is not None and o['TERMINATION']=='B' for o in oc);unknown_empty=sum(o is not None and not o['TERMINATION'] for o in oc);explicit_U=sum(o is not None and o['TERMINATION']=='U' for o in oc);unknown=unknown_empty
+ reason='small' if n<12 else ('artifact' if rec['quipu_id'] in EXCLUDE or st['coding_artifact_flag'] else ('unlinked' if any(o is None for o in oc) else ('integrity' if (broken+unknown+(explicit_U if EXCLUDE_UNFINISHED else 0))/n>.25 else None)))
+ termination_audit.append(dict(q=rec['quipu_id'],rec=rec['record_index'],n=n,broken=broken,unknown_empty=unknown_empty,explicit_U=explicit_U,selected=reason is None,legacy_integrity_fraction=(broken+unknown_empty)/n,restriction_fraction_including_U=(broken+unknown_empty+explicit_U)/n))
  if reason:exclusions[reason]+=1;continue
  f=prepare(rec,st,arch);f['broken']=broken;f['unknown_termination']=unknown;files.append(f)
 FAMILY_METRICS={
@@ -294,36 +322,47 @@ hu=NS['load_huanuco']();hst=NS['analyze_record_full'](hu,cache);hf=prepare(hu,hs
 hV=hf['values'][None,:];hs,heq=symmetric_values(hV,hf);globalhf=dict(hf,within=np.ones(hf['n']-1,bool));hsglobal,hglobal_eq=symmetric_values(hV,globalhf)
 hr,hratio,hcore,hext=ratios_values(hV,hf)
 hP=np.arange(len(hf['groups']))[None,:];hU,hUd=U_architecture(hf['gsum'][None,:],hP,hf)
-hp_local=[(7,10),(11,12),(13,13),(14,16),(17,17),(18,21)]
+hp_local=LOCAL_RANGES
 hpart=[sum(c['total_value'] for c in hu['l1'] if a<=c['recorded_order']<=bb) for a,bb in hp_local]
 audit=dict(color_counts=dict(Counter(hf['colors'])),n_color_patterns=hf['n_colors'],top2_color_fraction=hf['top2_fraction'],total_L1=float(np.sum(hf['values'])),CSV_n_groups=len(hf['groups']),CSV_group_sums=hf['gsum'],conceptual_6blocks=REFS['bloques_declarados'],local_ranges_inferred=hp_local,local_sums_from_ranges=hpart,local_color_counts=dict(Counter(hf['colors'][6:21])),CSV_contains_category_labels=False,symmetry_within_groups=dict(zip(FAMILY_METRICS['6A1_cuerdas'],hs[0])),symmetry_global_adjacency=dict(zip(FAMILY_METRICS['6A1_cuerdas'],hsglobal[0])),equal_pairs_global=[dict(order=i+1,value=int(hf['values'][i])) for i in np.flatnonzero(hglobal_eq[0])],ratios_within_groups=dict(zip(FAMILY_METRICS['6A2_ratios'],hr[0])),ratio_pairs=[dict(orders=[i+1,i+2],ratio=int(hratio[0,i]),colors=hf['colors'][i:i+2]) for i in np.flatnonzero(hext[0])],U_official_7groups=hUd,U_declared6blocks=dict(min_over_middle=min(800,1000)/np.median([700,800,580,148]),mean_over_middle=np.mean([800,1000])/np.median([700,800,580,148])))
 # Candidate diagnostics, no ranked semantics inferred from these p-values.
 special=[]
 for q in ['QU0552','QU0184','QU0242','QU0051','QU0032']:
- f=next(z for z in files if z['q']==q)
+ f=next((z for z in files if z['q']==q),None)
+ if f is None:
+  special.append(dict(q=q,excluded=True,reason='Fuera del universo seleccionado en esta corrida; no se imputan resultados'))
+  continue
  special.append(dict(q=q,n_l1=f['n'],group_sums=[float(x) if np.isfinite(x) else None for x in f['gsum']],n_complete=f['n_complete_groups'],U=f.get('U_details'),rank=f.get('rank_details'),symmetric_pairs=f.get('symmetric_pairs'),ratio_pairs=f.get('ratio_pairs'),inference={name:next((rr for rr in res['results'] if rr['q']==q and rr['rec']==f['rec_index']),None) for name,res in families.items()}))
 inventory=[dict(q=f['q'],rec=f['rec_index'],alias=f['rec']['alias'],archetype=f['arch'],n_l1=f['n'],n_groups=len(f['groups']),n_complete=f['n_complete_groups'],npos=f['npos'],flat=f['flat'],color_coverage=f['color_coverage'],n_colors=f['n_colors'],top2_fraction=f['top2_fraction'],spaced=f['spaced'],economy=f['economy'],AAA_BBB=f['AAA_BBB_exact_runs'],round_quota=f['round_quota'],group_symmetric_pairs=f.get('group_symmetric_pairs'),group_sums=[float(x) if np.isfinite(x) else None for x in f['gsum']],symmetric_pairs=f.get('symmetric_pairs'),ratio_pairs=f.get('ratio_pairs'),rank=f.get('rank_details'),U=f.get('U_details')) for f in files]
-out=dict(SEED=SEED,ratio_histogram=dict(Counter(p['ratio'] for f in files for p in f.get('ratio_pairs',[]))),B=B,N=len(files),exclusions=dict(exclusions),taxonomy=dict(tax),N_FWER_families=N_FAMILIES,numeric_branches_per_family=2,families=families,masked_group_order_families=masked_families,masked_globaltests=masked_global,globaltests=globaltests,economy=economy,associations=associations,model_audit=audit,special_Top5=special,inventory=inventory,sha256_model_cords=hashlib.sha256(NS['HUANUCO_CORDS'].read_bytes()).hexdigest(),sha256_medium=hashlib.sha256(NS['MED_DB'].read_bytes()).hexdigest(),sha256_large=hashlib.sha256(NS['LRG_DB'].read_bytes()).hexdigest())
+out=dict(reference_correction=REFERENCE_CORRECTION,integrity_mode='sensitivity_exclude_unfinished_U' if EXCLUDE_UNFINISHED else 'reference_correction_only_U_unfinished_included',termination_dictionary=termination_dictionary,termination_audit=termination_audit,SEED=SEED,ratio_histogram=dict(Counter(p['ratio'] for f in files for p in f.get('ratio_pairs',[]))),B=B,N=len(files),exclusions=dict(exclusions),taxonomy=dict(tax),N_FWER_families=N_FAMILIES,numeric_branches_per_family=2,families=families,masked_group_order_families=masked_families,masked_globaltests=masked_global,globaltests=globaltests,economy=economy,associations=associations,model_audit=audit,special_Top5=special,inventory=inventory,sha256_model_cords=hashlib.sha256(NS['HUANUCO_CORDS'].read_bytes()).hexdigest(),sha256_medium=hashlib.sha256(NS['MED_DB'].read_bytes()).hexdigest(),sha256_large=hashlib.sha256(NS['LRG_DB'].read_bytes()).hexdigest())
 OUT_JSON.write_text(json.dumps(sanitize(out),ensure_ascii=False,indent=2,allow_nan=False))
 def conclusion_text(d):
- p=[];sym=d['globaltests']['6A1_cuerdas'][0];fam=d['families'];mg=d['masked_globaltests'];ur=d['globaltests']['6A4_U'][0]
- p.append(f"La regularidad más clara es global: {int(sym['observed'])}/{fam['6A1_cuerdas']['N_structural']} fichas tienen adyacencias intragrupo iguales en ≥2 niveles numéricos, frente a {sym['expected']:.3f} esperadas con exactamente los mismos valores y huecos (p={sym['p']:.4f}; corrección completa R6A={sym['p_round6']:.4f}). No se explica solo por tener muchos valores repetidos; puede reflejar corridas de unidades iguales, seriación o sumación, no necesariamente una división tributaria. Ninguna ficha de esta familia sobrevive además toda la corrección de la ronda.")
- p.append("Ningún candidato individual supera de forma robusta TODOS los controles de grupos. Con el nulo libre aparecen QU0076, QU0120 y QU0343 en FWER R6A=0,048; al fijar las posiciones de incompletos pasan a 0,090/0,198/0,090. Se deben presentar como candidatos, no como tres patrones arqueológicos validados. Sus igualdades son comprobables: QU0076 tiene siete adyacencias de grupos en cinco sumas distintas (25,50,51,52,100); QU0120 tres en 682,570,520; QU0343 cuatro en 416,390,406,481. “Escalas distintas” significa valores numéricos distintos, no órdenes de magnitud. Dos son clasificados como sumación (QU0076/QU0343), el otro como seriado cromático (QU0120). En QU0343 cada par compara una cuerda con un grupo de seis: parece totalización/detalle y no dos contingentes independientes.")
- p.append(f"El conteo agregado de simetría de grupos tampoco es robusto: ocho fichas exactas y diez con 1%. Sus esperados pasan de 3,385/4,035 (grupos libres) a {mg['6A1_grupos'][0]['expected']:.3f}/{mg['6A1_grupos'][1]['expected']:.3f} con la máscara fija; los p corregidos completos llegan a {mg['6A1_grupos'][0]['p_round6']:.3f}/{mg['6A1_grupos'][1]['p_round6']:.3f}. Preservar la cobertura evita atribuir a orden numérico una parte de la concentración de grupos legibles.")
- p.append("Los ratios fijos no muestran exceso robusto: 161 parejas núcleo {2,5,10} frente a 145,736 esperadas (p=0,086), y 244 extendidas frente a 229,246 (p=0,157). Ninguna ficha supera siquiera FWER de esta familia (mejor QU0120, 0,063). Los 76 pares núcleo del mismo color tampoco se enriquecen (p=0,138), ni los 101 extendidos (p=0,7465). Histograma observado de ratios: "+str(d['ratio_histogram'])+". La coincidencia numérica o cromática de una pareja no basta frente al multiconjunto de su propia ficha.")
+ p=[];fam=d['families'];mg=d['masked_globaltests'];sym=d['globaltests']['6A1_cuerdas'][0]
+ p.append(f"La simetría intragrupo se evalúa en {fam['6A1_cuerdas']['N_structural']} fichas: {int(sym['observed'])} tienen pares iguales en al menos dos valores numéricos distintos, frente a {sym['expected']:.3f} esperadas (p={sym['p']:.4f}, corrección de ronda={sym['p_round6']:.4f}). El resultado no identifica por sí solo una función tributaria ni ocupaciones históricas. Candidatos individuales robustos de esa familia: {fam['6A1_cuerdas']['significant_round6']}.")
+ for key,title in [('6A1_grupos','Simetría entre grupos'),('6A2_ratios','Ratios exactos'),('6A4_U','Arquitectura de extremos')]:
+  values=[]
+  for row in d['globaltests'][key]:
+   masked=next((z for z in mg.get(key,[]) if z['metric']==row['metric']),None)
+   values.append(f"{row['metric']}: observado={row['observed']:.4f}, esperado={row['expected']:.4f}, p={row['p']:.4f}, ronda={row['p_round6']:.4f}"+(f", ronda con máscara fija={masked['p_round6']:.4f}" if masked else ''))
+  p.append(title+': '+ '; '.join(values)+f". Fichas individuales robustas en esta familia: {fam[key].get('significant_robust',fam[key]['significant_round6'])}.")
+ local=[];monotone=[]
+ for row in d['globaltests']['6A3_orden']:
+  masked=next(z for z in mg['6A3_orden'] if z['metric']==row['metric'])
+  text=f"{row['metric']}: {int(row['observed'])} observadas; esperadas libre/máscara={row['expected']:.3f}/{masked['expected']:.3f}; p libre/máscara={row['p']:.4f}/{masked['p']:.4f}; corrección completa libre/máscara={row['p_round6']:.4f}/{masked['p_round6']:.4f}"
+  (monotone if row['metric'].startswith('control_monotono') else local).append(text)
+ p.append('Perfiles de orden, con referencia local corregida a '+str(d['reference_correction']['corrected_reference'])+': '+'; '.join(local)+'. El resultado anterior referido a otro vector no puede citarse como prueba de estas seis categorías.')
+ p.append('Control monótono: '+'; '.join(monotone)+f". Fichas de orden robustas tras toda la corrección: {fam['6A3_orden'].get('significant_robust',0)}. Estas pruebas observan rangos numéricos entre grupos OKR, no etiquetas de oficios: semejanza o falta de exceso del perfil no valida ni refuta por sí sola el orden semántico del modelo.")
  e=d['economy']['all'];pr=d['economy']['protocolo_multibloque']
- p.append(f"Economía cromática mínima: {e['economy']}/{e['N_color_available']}={100*e['economy']/e['N_color_available']:.2f}% de fichas con cobertura suficiente y {pr['economy']}/{pr['N_color_available']}={100*pr['economy']/pr['N_color_available']:.2f}% de protocolos. Alta diversidad: {e['high_diversity']}/{e['N_color_available']}={100*e['high_diversity']/e['N_color_available']:.2f}%; las categorías pueden solaparse. No hay asociación robusta con protocolo (p estratificada=0,092; Holm4=0,368) ni con cuotas m10 (p=0,352; Holm4=0,673), tampoco al quitar planos. En QU1001 hay seis códigos globales y los dos dominantes cubren 19/26=73,08%, aunque las quince cuerdas locales #7–#21 sí usan solo W/AB (9/6). El criterio global de 80% no equivale a contar pigmentos físicos ni a refutar el principio cualitativo de simplicidad.")
- p.append("El orden local de seis categorías es insuficiente. A rho≥0,85 se observan 17 fichas; nulo libre 7,347 y nulo de máscara fija 8,621. El p crudo es 0,002/0,003, pero corregido de ronda llega a 0,144. A rho≥0,95 solo hay una frente a aproximadamente una esperada. Ningún candidato de orden supera FWER individual, ni el perfil de seis bloques presenta exceso. El control monótono sí mantiene señal agregada en ambos nulos: 23 fichas a 0,85 frente a 7,897 esperadas con máscara fija, y diez a 0,95 frente a 0,919; p=0,0005 y R6A=0,036 en ambos umbrales. Esto respalda ordenamiento de magnitudes general, no el orden semántico de seis oficios. Comparar grupos OKR con categorías locales requiere un mapeo que el CSV no contiene.")
- p.append(f"No hay preferencia global demostrada por U: entre {ur['N_fixed_complete_positive']} fichas con TODOS los grupos completos y positivos se observan seis U frente a 6,533/6,619 esperadas en los dos nulos (p=0,660/0,687); la media logarítmica de extremos/interiores da p=0,117/0,121. No es prueba de ausencia en fichas incompletas. QU0502 es el mejor ejemplo bajo nulo libre a nivel de familia (0,0295), pero no supera la corrección completa (0,354), y ningún U/espejo resiste toda la ronda.")
- p.append("Top 5: QU0552 tiene extremos 1867 y 4733 frente a mediana interior 400, razón mínima 4,6675 y media 8,25. Su p simple es aproximadamente 0,05 (0,0475 libre; 0,0505 con máscara fija) y FWER de familia≈0,91–0,94: no es rara después de buscar en el corpus. QU0184/QU0051 tienen un extremo diminuto (mínimos/mediana≈0,008/0,00758); medias altas por cabecera grande no significan U. QU0242 solo tiene dos grupos completos y QU0032 carece de los extremos numéricos verdaderos: no se evalúan rellenando huecos. Ninguno valida el espejo bicolor de dos pares simétricos.")
- p.append("La auditoría del modelo evita cambiar definiciones: QU1001 suma 4028 en el CSV, tiene diez adyacencias iguales globales/nueve intragrupo, y tres adyacencias 2:1 en 120–60–120–60. El cierre 500/500 atraviesa los dos grupos singleton finales. En siete grupos oficiales min(800,500)/580=0,862 y no cumple U estricta; con seis bloques conceptuales fusionando el cierre, min(800,1000)/640=1,25. Sí conserva el espejo cromático de dos cuerdas de apertura/cierre. No se deben imponer fusiones arqueológicas seleccionadas para obtener esa forma.")
- p.append("Para Pregunta 3, quedan dos resultados agregados defendibles: adyacencia simétrica heterogénea y orden monótono más frecuentes que sus nulos. No se obtiene un marcador individual robusto del estándar Huánuco, un exceso de ratios tributarios, un marcador cromático exclusivo, un orden puro de seis categorías ni una arquitectura U universal. Las igualdades particulares son hipótesis verificables para lectura arqueológica, sin confundir identidad contable (total/detalle) con reparto simétrico; los p cubren las ramas declaradas y los nulos ensayados, no toda la historia de exploración.")
+ p.append(f"Economía cromática mínima según el criterio operativo: {e['economy']}/{e['N_color_available']} en el corpus y {pr['economy']}/{pr['N_color_available']} en protocolos. Este criterio de dominancia y espaciado no equivale a un diccionario de colores ni a la alternancia de las seis categorías; consultar sus asociaciones corregidas en la tabla.")
+ p.append(f"El CSV del modelo suma {d['model_audit']['total_L1']:.0f} en L1; sus siete grupos físicos no equivalen automáticamente a las seis categorías locales. Los rangos corregidos producen {d['model_audit']['local_sums_from_ranges']}; no se completan los 120 que separan el subtotal local 1380 del ideal 1500. El cierre 500/500 cruza dos grupos singleton. Una prueba U de sumas o un espejo exacto es una operacionalización particular, no todo el algoritmo constructivo descrito en el Bootcamp.")
+ p.append('El diccionario oficial define U como unfinished: no anudada al extremo, no rota y no cortada. Por tanto no se corrige U como si fuera una terminación desconocida. Si se excluye en una sensibilidad por acabado, cambia la población y no demuestra mejor integridad. Los códigos vacíos/NULL se cuentan aparte como no registrados.')
+ p.append('Alcance: las correcciones cubren las familias declaradas y las búsquedas repetidas dentro de sus nulos, no toda la selección exploratoria histórica. Un resultado agregado sin exceso no demuestra ausencia de un género raro, y una plantilla monótona más frecuente no demuestra que un perfil menos frecuente sea imposible. Las coincidencias concretas siguen siendo candidatos para inspección física y semántica, sin convertirlas en traducciones probadas.')
  return '\n\n'.join(p)
 lines=['# Ronda 6A — patrones explícitos, invariancia de escala y nulos','',
 f'Universo limpio: {len(files)} fichas; B={B}; SEED={SEED}; seis familias inferenciales. Bases SQLite mode=ro + query_only; no se modifica el repositorio.',
 '',
-'## Auditoría de referencias y alcance','',
-'Se leyeron presentacion-resumen.md, cords.csv y model_group_spacing.csv antes de fijar estas pruebas. El resumen es interpretativo: el CSV no tiene etiquetas de categorías. Los rangos contiguos que reproducen el vector local solicitado son #7–10/#11–12/#13/#14–16/#17/#18–21. Se usa esa hipótesis declarada, sin atribuirle validación semántica.',
+'## Auditoría de referencias y alcance','',json.dumps(REFERENCE_CORRECTION,ensure_ascii=False),'',f'Modo de integridad: {out["integrity_mode"]}. La corrida principal conserva U, cuyo significado oficial es unfinished (no rota, no cortada), y el universo histórico. QUIPU_EXCLUDE_UNFINISHED=1 ejecuta por separado una restricción por acabado, no una corrección de terminaciones desconocidas.','',
+'La referencia local se corrigió contrastando Algoritmo Detalle.md con cords.csv; se conserva en JSON el vector anterior y el alcance de la corrección. Se leen también presentacion-resumen.md y model_group_spacing.csv. El resumen es interpretativo: el CSV no tiene etiquetas de categorías. Los rangos contiguos que reproducen el vector local solicitado son #7–10/#11–12/#13/#14–17/#18/#19–21. Se usa esa hipótesis declarada, sin atribuirle validación semántica.',
 '',
 'El CSV tiene SIETE grupos con sumas [800,700,800,580,148,500,500]; el perfil de seis bloques solicitado fusiona los dos grupos finales. Los espaciamientos del modelo se declaran illustrative. No se fusionan automáticamente grupos arqueológicos para fabricar esa arquitectura.',
 '',
@@ -392,6 +431,9 @@ lines.extend(['','## Verificación específica Top 5','',
 '|---|---|---|---|---|---|']
 )
 for z in special:
+ if z.get('excluded'):
+  lines.append(f'| {z["q"]} | excluido de este universo | NA | NA | NA | NA | NA |')
+  continue
  u=z['U'];inf=z['inference']['6A4_U'];fmt=lambda x:'NA' if x is None or not np.isfinite(x) else f'{x:.5f}'
  lines.append(f'| {z["q"]} | {z["n_complete"]}/{len(z["group_sums"])} | {fmt(u["min_end_ratio"] if u else None)} | {fmt(u["mean_end_ratio"] if u else None)} | {fmt(inf["metric_pvalues"]["log_min_end_vs_mid"] if inf else None)} | {fmt(inf["p_FWER_family"] if inf else None)} | {fmt(inf["p_FWER_round6"] if inf else None)} |')
 lines.extend(['','Diagnóstico completo de Top 5 (incluye datos ausentes y pares):',json.dumps(sanitize(special),ensure_ascii=False),'',

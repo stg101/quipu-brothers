@@ -1,0 +1,57 @@
+{
+  "version": 2,
+  "source": "recursos/oficiales/Algoritmo.Bootcamp/Algoritmo Detalle.md",
+  "purpose": "Comprobar relaciones estatales y jerarquía física, sin imponer valores absolutos ni significados laborales a candidatos arqueológicos.",
+  "frozen_before_scan": true,
+  "seed": 2026112821,
+  "permutations": 1999,
+  "tolerances_relative_symmetric": [
+    0,
+    0.05,
+    0.1,
+    0.2
+  ],
+  "minimum_positive_value": 10,
+  "state_pattern": "Seis cuerdas contiguas: tres pares aproximadamente iguales; los tres promedios de par difieren entre sí al menos 10% de error simétrico. Se exploran todas las ventanas; no se exige 400/150/200 ni una escala absoluta.",
+  "reserve_pattern": "Primeras o últimas dos cuerdas registradas aproximadamente iguales; se preserva la selección de extremo en cada réplica. No se sustituye un extremo faltante por otro conocido.",
+  "cohorts": [
+    "todas_limpias",
+    "protocolo_multibloque"
+  ],
+  "integrity": "n_l1>=12, todas enlazadas a Large, (B + terminación vacía/desconocida según dominio)/n<=0.25, excluir nueve artefactos y coding_artifact_flag. U=unfinished es terminación registrada, no desconocida ni rota: se conserva. Valores de B/vacíos/desconocidos no utilizables.",
+  "nulls_for_cord_motifs": {
+    "valores_ficha": "Barajar valores conocidos de cuerdas intactas entre posiciones intactas conocidas de la ficha. Conserva multiconjunto exacto, NULL y máscaras de integridad.",
+    "valores_intragrupo": "Barajar esos valores solo dentro de grupos OKR positivos, manteniendo grupos inválidos como barreras. Prueba orden interior, no existencia de composiciones invariantes."
+  },
+  "geometry_eligibility": "Todos los grupos contiguos OKR positivos, sumas completas e intactas; todas las fronteras con START_POSITION/END_POSITION medidos no negativos; sin sustitución por SPACING ni ATTACH_POS=0. Mayores únicos, sin empates dentro de 1e-9.",
+  "geometry_scope": "Solo huecos entre clústeres medidos. No afirma conocer huecos internos de clúster ni posiciones de todas las cuerdas.",
+  "geometry_scores": {
+    "balance_mayor_hueco": "exp(-abs(log(suma_izq/suma_der))) en el hueco interclúster mayor, fijado por geometría antes de mirar sumas.",
+    "balance_dos_ramas": "Los dos mayores huecos fijan tres hojas contiguas. El segundo divide una rama del primero; se evalúa exp(-abs(log(A/B))) para esas dos subramas. La tercera rama se llama reserva como rol geométrico hipotético, no función histórica identificada.",
+    "proporcion_3_3_2": "balance_dos_ramas * exp(-abs(log(3*R/(A+B)))): compara la arquitectura ideal 1500/1500/1000 hasta escala, sin imponer 4000."
+  },
+  "nulls_for_geometry": {
+    "valores_ficha": "Barajar valores en posiciones conocidas intactas, sumando después los grupos y ramas fijos por la geometría.",
+    "grupos_compatibles": "Transportar el vector entero de cada grupo únicamente a posiciones con igual tamaño y máscara de datos. Mantiene geometría y longitudes, prueba asociación espacial."
+  },
+  "inference": "Conteo de fichas con patrón en cada tolerancia; suma de puntuaciones geométricas. p unilateral=(1+#nulos>=observado)/(B+1). Holm conjunto sobre TODAS las pruebas agregadas de los dos universos, tolerancias, familias y controles. Separar controles invariantes y cobertura de verdaderos negativos. No significación individual por buscar ejemplos.",
+  "limitations": [
+    "Resultados exploratorios condicionados al protocolo y corpus; sin validación semántica ni fuera de muestra.",
+    "La ausencia de reserva militar en contextos costeños, propuesta por la referencia, impide exigir el esquema completo a todo quipu.",
+    "El espaciado del modelo didáctico es ilustrativo y no se usa como control físico positivo.",
+    "No identificar 4000 ideal con suma literal del CSV ni sumar automáticamente subsidiarias a padres."
+  ],
+  "amendment_before_aggregate_results": {
+    "reason": "Consulta directa okr_termination_dc: U=unfinished, not knotted; not broken; not cut... just ends. Corrige la suposición previa U=unknown, no es ajuste guiado por significación.",
+    "previous_run": "Interrumpida antes de guardar o inspeccionar resultados agregados; solo conteos de avance impresos.",
+    "known_codes": [
+      "B",
+      "C",
+      "R",
+      "K",
+      "D",
+      "U",
+      "TT"
+    ]
+  }
+}

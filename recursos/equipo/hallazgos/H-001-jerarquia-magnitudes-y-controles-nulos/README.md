@@ -53,6 +53,8 @@ Genera el reporte completo y el JSON verificable en `/tmp/quipu-analisis/01_cont
 
 ## Controles e incertidumbre (¿no es azar?)
 
+- **Alcance de los descartes:** un control sin exceso limita la hipótesis operacional y el universo evaluados; no demuestra inexistencia de un género raro ni refuta la interpretación etnohistórica completa. Que el perfil monótono encuentre más fichas tampoco demuestra que ninguna ficha pueda pertenecer al género de Huánuco. El perfil H6 de este script sí coincide con los rangos del documento detallado; la discrepancia de referencia detectada en el script 14 se audita por separado.
+
 - Se conserva estrictamente `NULL ≠ 0` en `total_value` y `group_spacing_cm`; los valores ausentes y `okr_group_id = 0` actúan como barreras fijas.
 - El nulo de permutación de grupos transporta intactos suma observada, tamaño y cobertura del grupo (en `1B` vuelve a fusionar colores adyacentes iguales tras permutar para no fabricar fronteras falsas).
 - Toda selección de ventana y dirección (`fwd`/`rev`) se repite dentro de cada una de las 1 999 realizaciones nulas.

@@ -1,0 +1,14 @@
+{
+  "version": "correccion_referencia_local_bootcamp_2026-11-28",
+  "source": "recursos/oficiales/Algoritmo.Bootcamp/Algoritmo Detalle.md",
+  "reference_previous": [360, 440, 240, 120, 60, 160],
+  "reference_corrected": [360, 440, 240, 180, 40, 120],
+  "ranges_previous": [[7, 10], [11, 12], [13, 13], [14, 16], [17, 17], [18, 21]],
+  "ranges_corrected": [[7, 10], [11, 12], [13, 13], [14, 17], [18, 18], [19, 21]],
+  "B": 1999,
+  "seed": 2026112806,
+  "main_run": "Mismo universo y criterios históricos; solo cambia la referencia local y su auditoría/prosa. Nulos y correcciones se conservan.",
+  "sensitivity_run": "QUIPU_EXCLUDE_UNFINISHED=1 excluye U (unfinished) solo como restricción exploratoria por acabado. El diccionario oficial dice que U no está roto ni cortado; no equivale a unknown y se conserva en la corrida principal.",
+  "positive_controls": ["El modelo correcto se reconoce a sí mismo con Spearman=1", "La lectura inversa y el cambio de escala conservan el orden", "Los grupos NULL no se saltan"],
+  "inference_limits": ["Orden numérico no equivale a etiqueta semántica", "Falta de exceso agregado no demuestra ausencia de un género raro", "Más coincidencias monótonas no hacen imposible un perfil específico", "No se amplía el conjunto de métricas después de observar resultados"]
+}
