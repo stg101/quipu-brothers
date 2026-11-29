@@ -52,6 +52,16 @@ Los controles de «Contrastar las relaciones» leen `H-016/datos/resumen_multipl
 
 `/api/findings/BOOTCAMP` abre exclusivamente la referencia principal y `/api/findings/H-001`…`H-016` los hallazgos. `/api/journey` carga tablas públicas agregadas, incluidos los 154 contrastes y la sensibilidad física. No hay acceso arbitrario al sistema de archivos. La app no depende de los JSON privados de `/tmp` para presentar la auditoría.
 
+### Continuar al terminar un capítulo
+
+El pie muestra el capítulo siguiente y permite alcanzarlo con un gesto adicional de scroll o con su botón. La navegación exige llegar al final, permanecer al menos400ms y acumular180px equivalentes de intención adicional; cada evento aporta como máximo80px. Para rueda/trackpad se pide una separación inicial de180ms respecto del gesto anterior, evitando que la inercia de llegada cambie de capítulo. En móvil se requiere comenzar un nuevo deslizamiento estando ya al final y se navega al soltar. Alejarse del final o invertir el gesto reinicia el indicador. Los diálogos y controles de entrada quedan excluidos. El último capítulo de cada recorrido no incluye esta continuación ni vuelve al inicio.
+
+### Cabecera de lectura
+
+La barra superior permanece visible al desplazarse y muestra el capítulo y la subsección que llega al área de lectura, incluida la sección de fuentes. El cálculo se agrupa por cuadro de animación para evitar cambios repetidos dentro del mismo apartado; las anclas dejan espacio para la barra.
+
+La miniatura de Yupana recibe un contador de scroll mediante `stepKey`: avanza un estado del programa existente al desplazarse, como máximo cada300ms. Permanece quieta entre desplazamientos y no depende de cambiar de apartado. No tiene temporizador continuo en este modo ni representa operaciones de los hallazgos. En móvil conserva el tablero y el acceso a fuentes mediante un icono con etiqueta accesible. Sin `stepKey`, `/yupana.html` mantiene el modo continuo original. Los estilos de la miniatura están acotados a la cabecera y no importan los estilos globales de la demo aislada.
+
 ### Lectura de hallazgos
 
 El modal de fuentes presenta los documentos con Markdown mediante `react-markdown` y `remark-gfm` (MIT): títulos, listas, citas, tablas, enlaces y bloques de código. Las tablas y los comandos largos se desplazan horizontalmente dentro del visor. El HTML incrustado no se interpreta. Los enlaces a H-001–H-016 y a la referencia principal abren el documento correspondiente en el mismo visor; otros enlaces relativos apuntan a los archivos del repositorio. Los Markdown originales permanecen intactos.

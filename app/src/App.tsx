@@ -6,6 +6,8 @@ import { SourceContext, Sources } from './Story';
 import HuanucoChapter from './HuanucoChapter';
 import ResearchChapters from './ResearchChapters';
 import BootcampChapters from './BootcampChapters';
+import Yupana from './yupana/Yupana';
+import ContinueScroll from './ContinueScroll';
 const MarkdownDocument = lazy(() => import('./MarkdownDocument'));
 
 function chapterFromHash() {
@@ -18,7 +20,9 @@ type Document = { id: string; path: string; body: string };
 export default function App() {
   const [index, setIndex] = useState(chapterFromHash);
   const [presentation, setPresentation] = useState(() => new URLSearchParams(location.search).get('vista') === 'presentacion' && presentationRoute.some(id => id === chapters[chapterFromHash()].id));
-  const [reading, setReading] = useState(0);
+  const [readingState, setReadingState] = useState<{ chapter: string; section: number } | null>(null);
+  const [scrollStep, setScrollStep] = useState(0);
+  const headerRef = useRef<HTMLElement>(null);
   const [data, setData] = useState<Research | null>(null);
   const [journey, setJourney] = useState<JourneyData | null>(null);
   const [error, setError] = useState('');
@@ -28,6 +32,8 @@ export default function App() {
   const [sourceError, setSourceError] = useState('');
   const cache = useRef<Record<string, Document>>({});
   const chapter = chapterForView(chapters[index], presentation);
+  const reading = readingState?.chapter === chapter.id ? readingState.section : -1;
+  const readingTitle = reading === chapter.sections.length ? 'Fuentes y evidencia' : chapter.sections[reading] || chapter.period;
   const inPresentation = (id: string) => presentationRoute.some(item => item === id);
   const visibleChapters = presentation ? chapters.filter(item => inPresentation(item.id)) : [...chapters];
   const visibleIndex = visibleChapters.findIndex(item => item.id === chapter.id);
@@ -78,15 +84,44 @@ export default function App() {
     };
   }, [chapters]);
   useEffect(() => {
-    window.document.title = `${chapter.title} · Quipu Brothers`;
-    setReading(0);
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) if (entry.isIntersecting) {
-        setReading(Number(entry.target.id.split('--')[1]));
+    let previousY = window.scrollY;
+    let lastAdvance = -Infinity;
+    const advanceOnScroll = () => {
+      const currentY = window.scrollY;
+      const moved = currentY !== previousY;
+      previousY = currentY;
+      const now = performance.now();
+      if (moved && now-lastAdvance >= 300) {
+        lastAdvance = now;
+        setScrollStep(step => step+1);
       }
-    }, { rootMargin: '-8% 0px -65% 0px', threshold: 0 });
-    window.document.querySelectorAll('.story-section').forEach(element => observer.observe(element));
-    return () => observer.disconnect();
+    };
+    window.addEventListener('scroll', advanceOnScroll, {passive:true});
+    return () => window.removeEventListener('scroll', advanceOnScroll);
+  }, []);
+
+  useEffect(() => {
+    window.document.title = `${chapter.title} · Quipu Brothers`;
+    const sections = [...window.document.querySelectorAll('.story-section, .chapter-sources')];
+    let frame = 0;
+    const updateReading = () => {
+      frame = 0;
+      const boundary = (headerRef.current?.getBoundingClientRect().height || 84) + 64;
+      let section = -1;
+      sections.forEach((element, i) => {if (element.getBoundingClientRect().top <= boundary) section = i;});
+      const sources = sections[sections.length-1];
+      if (sources && sources.getBoundingClientRect().top < window.innerHeight && window.scrollY+window.innerHeight >= window.document.documentElement.scrollHeight-3) section = sections.length-1;
+      setReadingState(previous => previous?.chapter === chapter.id && previous.section === section ? previous : {chapter:chapter.id,section});
+    };
+    const schedule = () => {if (!frame) frame = requestAnimationFrame(updateReading);};
+    schedule();
+    window.addEventListener('scroll', schedule, {passive:true});
+    window.addEventListener('resize', schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
   }, [chapter.id, chapter.title]);
 
   useEffect(() => {
@@ -126,7 +161,10 @@ export default function App() {
       <div className="side-bottom"><GitBranch size={23} strokeWidth={1.4}/><p>Orden explicativo.<br/>No cronología de trabajo.</p><span className="mono">QUIPU BROTHERS · 2026</span></div>
     </aside>
     <main id="main" tabIndex={-1}>
-      <header className="topbar"><span className="mono">CUERDAS, PISTAS Y PREGUNTAS</span><a href={`#${chapter.id}--sources`}><BookOpen size={17}/>Ver las fuentes</a></header>
+      <header className="topbar" ref={headerRef}>
+        <div className="reading-context"><span className="mono">{String(visibleIndex+1).padStart(2,'0')} · {chapter.title}</span><strong>{readingTitle}</strong></div>
+        <div className="topbar-actions"><a href={`#${chapter.id}--sources`} aria-label="Ver las fuentes de este capítulo"><BookOpen size={17}/><span>Ver las fuentes</span></a><div className="topbar-yupana" title="Yupana · acompaña el desplazamiento"><Yupana compact stepKey={`scroll:${scrollStep}`}/></div></div>
+      </header>
       <article key={chapter.id} className="chapter" aria-labelledby="chapter-title">
         <div className="chapter-intro"><div className="eyebrow mono"><span className="accent-dot"/>CAPÍTULO {String(visibleIndex+1).padStart(2,'0')} · {chapter.period.toUpperCase()}</div><h1 id="chapter-title">{chapter.heading}</h1><p className="chapter-lead">{chapter.intro}</p><a className="start-reading" href={`#${chapter.id}--0`}><ArrowDown size={18}/>Seguir el razonamiento</a></div>
         <nav className="chapter-contents" aria-label="Partes de este capítulo">{chapter.sections.map((section,i)=><a href={`#${chapter.id}--${i}`} key={section} className={reading===i?'current':''} aria-current={reading===i?'location':undefined}><span>{String(i+1).padStart(2,'0')}</span>{section}</a>)}</nav>
@@ -134,6 +172,7 @@ export default function App() {
         <section className="chapter-transition"><span className="eyebrow mono">{next ? 'LA SIGUIENTE PREGUNTA' : 'LO QUE SIGUE ABIERTO'}</span><p>{chapter.bridge}</p>{next?<button className="primary next-chapter" onClick={()=>navigate(chapters.indexOf(next))}>Continuar: {chapterForView(next,presentation).title}<ArrowRight size={19}/></button>:presentation&&<button className="primary" onClick={()=>{ switchView(false); navigate(chapters.findIndex(c=>c.id==='huanuco')); }}>Explorar toda la evidencia</button>}</section>
         <section id={`${chapter.id}--sources`} className="chapter-sources"><h2>De dónde viene este capítulo</h2><p>Aquí puedes abrir la explicación histórica y los informes que respaldan este capítulo. Incluyen qué comparamos, cómo repetimos las pruebas y qué dudas siguen abiertas.</p><Sources ids={chapter.sources}/><p className="caption">Cada documento conserva método, tamaño de muestra, incertidumbre y pasos de reproducción. El corpus oficial se lee localmente.</p></section>
         <footer><span>QUIPU BROTHERS</span><div>{previous&&<button onClick={()=>navigate(chapters.indexOf(previous))}><ArrowLeft size={16}/>Capítulo anterior</button>}<span className="mono">{String(visibleIndex+1).padStart(2,'0')} / {String(visibleChapters.length).padStart(2,'0')}</span></div></footer>
+        {next && <ContinueScroll title={chapterForView(next,presentation).title} onContinue={()=>navigate(chapters.indexOf(next))}/>}
       </article>
     </main>
     <Modal open={source!==null} close={()=>setSource(null)} label="Documento de evidencia"><span className="eyebrow mono">FUENTE · {source}</span><h2>{source==='BOOTCAMP'?'Cómo se reconstruyó el modelo de Huánuco.':'El hallazgo, con sus límites.'}</h2>{document?<><p className="source-path">{document.path}</p><Suspense fallback={<p role="status">Preparando la lectura…</p>}><MarkdownDocument body={document.body} path={document.path} onSource={setSource}/></Suspense></>:<p role="status">{sourceError||'Abriendo el documento del repositorio…'}</p>}</Modal>

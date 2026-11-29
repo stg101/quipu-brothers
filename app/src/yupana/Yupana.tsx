@@ -1,8 +1,9 @@
 /**
- * Yupana animada (Tawa Pukllay) — componente de prueba aislado.
+ * Yupana animada (Tawa Pukllay) — tablero reutilizable.
  *
  * Dibuja el tablero 5x4 (pesos 5,3,2,1) en SVG y anima las fichas mientras el
- * motor (./engine) computa suma, resta, multiplicación y división en ciclo.
+ * motor (./engine) recorre sus programas. Sin stepKey conserva el ciclo continuo;
+ * con stepKey avanza un estado por cambio de clave, sin temporizador.
  * Sin dependencias externas: sólo React (framework de la app) + SVG + CSS.
  *
  * No muestra nombres, números, operaciones ni controles: sólo el tablero y las
@@ -168,11 +169,13 @@ function reconcile(prev: Seed[], targets: Slot[]): Seed[] {
 }
 
 // --- Componente ------------------------------------------------------------
-export default function Yupana() {
+export default function Yupana({ stepKey, compact = false }: { stepKey?: string; compact?: boolean } = {}) {
   const [seeds, setSeeds] = useState<Seed[]>([]);
   const prevKind = useRef<OpKind | null>(null);
   const program = useRef<Snapshot[]>([]);
   const step = useRef(0);
+  const lastKey = useRef<string | null>(null);
+  const movements = useRef(0);
   const seedsRef = useRef<Seed[]>([]);
   seedsRef.current = seeds;
 
@@ -181,38 +184,52 @@ export default function Yupana() {
     window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const interval = reduced ? 950 : 620;
+  const controlled = stepKey !== undefined;
+
+  function advance(initial = false) {
+    if (step.current >= program.current.length) {
+      const { kind, snaps } = nextProgram(prevKind.current);
+      prevKind.current = kind;
+      program.current = snaps;
+      // La miniatura empieza con un estado cargado del mismo programa.
+      const loaded = initial ? snaps.findIndex(s => snapshotSlots(s).length >= 5) : 0;
+      step.current = Math.max(0, loaded);
+    }
+    const snap = program.current[step.current++];
+    setSeeds(prev => reconcile(prev, snapshotSlots(snap)));
+  }
 
   useEffect(() => {
+    if (stepKey === undefined || lastKey.current === stepKey) return;
+    const initial = lastKey.current === null;
+    lastKey.current = stepKey;
+    if (!initial) movements.current++;
+    advance(initial);
+  }, [stepKey]);
+
+  useEffect(() => {
+    if (controlled) return;
     let timer: number;
     const tick = () => {
-      if (step.current >= program.current.length) {
-        // siguiente operación del ciclo
-        const { kind, snaps } = nextProgram(prevKind.current);
-        prevKind.current = kind;
-        program.current = snaps;
-        step.current = 0;
-      }
-      const snap = program.current[step.current++];
-      const targets = snapshotSlots(snap);
-      setSeeds((prev) => reconcile(prev, targets));
+      advance();
       timer = window.setTimeout(tick, interval);
     };
     timer = window.setTimeout(tick, 300);
     return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [controlled, interval]);
 
   const transition = reduced ? 'none' : 'transform .5s cubic-bezier(.4,.1,.2,1), opacity .45s ease';
 
   return (
-    <div className="yupana-stage">
+    <div className={`yupana-stage${compact ? ' yupana-compact' : ''}`} data-yupana-movement={controlled ? movements.current : undefined}>
       <svg
         className="yupana-board"
         viewBox={`0 0 ${BOARD_W} ${BOARD_H}`}
         width={BOARD_W}
         height={BOARD_H}
         role="img"
-        aria-label="Yupana inca animada calculando con el método Tawa Pukllay"
+        aria-label={compact ? 'Yupana animada que acompaña la lectura' : 'Yupana inca animada calculando con el método Tawa Pukllay'}
       >
         {/* casillas con sus huecos de peso */}
         {Array.from({ length: ROWS }).flatMap((_, r) =>
@@ -239,7 +256,7 @@ export default function Yupana() {
         {seeds.map((s) => (
           <circle
             key={s.id}
-            r={SEED_R}
+            r={compact ? 8 : SEED_R}
             className={
               'yupana-seed ' +
               (s.pol === 1 ? 'is-pos' : 'is-neg') +
