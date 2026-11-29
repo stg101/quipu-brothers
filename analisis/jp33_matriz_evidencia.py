@@ -315,6 +315,15 @@ for f in filas:
     f["ctx"] = f.get("ctx") or LLAVE.get(f["id"], "modelo" if f["respaldo"] == MOD else "sin")
 
 DIC, RES = ("Sustentado", "No concluyente", "No sustentado"), (D, N_, MOD, SIN)
+DUROS = dict(N1=.0002, N2=.0066, N3=.0418, N4=.0528, P1=.00705, P2=.41285)  # publicados por el equipo (H-016 y H-017)
+for f in filas:
+    e = E.get(f["clave"], {})
+    du = e.get("duro") or {}
+    f["odds"] = e.get("or_mh")
+    f["duro"] = DUROS.get(f["id"]) if f["id"] in DUROS else ((du.get("wil_p", du["p"]) if du.get("n", 99) >= 6 else du["p"]) if du else None)
+    f["otro"] = f["p2"] if f["clave"] in E else None
+    # columna "sin otra explicacion": aparte de los dos controles numericos
+    f["limpio"] = None if f["ok6"] is None or f["p"] > .05 else not (f["ok6"] is False and (f["otro"] is None or f["otro"] <= .05) and (f["duro"] is None or f["duro"] <= .05))
 cruce = {d: {r: sum(f["dictamen"] == d and f["respaldo"] == r for f in filas) for r in RES} for d in DIC}
 salida = dict(generado_por="analisis/jp33_matriz_evidencia.py", universo=dict(principal=E["_universo"], sensibilidad=A["_universo"]), filas=filas, ctx=CTX, cruce=cruce,
               potencia=E["M7_control_positivo"], procedencia=E["M9_procedencia"], detector=E["M6_detector_huanuco"], literal=E["M8_copia_literal"],
