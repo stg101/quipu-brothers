@@ -19,7 +19,9 @@ FINDINGS = ROOT / 'recursos/equipo/hallazgos'
 
 
 def finding_path(identifier):
-    if not re.fullmatch(r'H-0(?:0[1-9]|1[0-5])', identifier):
+    if identifier == 'BOOTCAMP':
+        return ROOT / 'recursos/oficiales/Algoritmo.Bootcamp/Algoritmo Detalle.md'
+    if not re.fullmatch(r'H-0(?:0[1-9]|1[0-6])', identifier):
         raise FileNotFoundError('Hallazgo no disponible')
     return next(FINDINGS.glob(f'{identifier}-*/README.md'))
 
@@ -30,11 +32,19 @@ def journey():
         path = finding_path(identifier).parent / 'datos' / filename
         with path.open(encoding='utf-8-sig', newline='') as f:
             return list(csv.DictReader(f))
+    intervals = {tuple(r[k] for k in ('module', 'cohort', 'family', 'null', 'metric')): r
+                 for r in rows('H-016', 'intervalos_controles_154.csv')}
+    bootcamp = []
+    for row in rows('H-016', 'resumen_multiplicidad_154.csv'):
+        interval = intervals[tuple(row[k] for k in ('module', 'cohort', 'family', 'null', 'metric'))]
+        bootcamp.append({**row, 'lower_95': interval['lower_95'], 'upper_95': interval['upper_95']})
     return dict(
         taxonomy=rows('H-002', 'taxonomia_corpus.csv'),
         artifacts=rows('H-002', 'artefactos_descartados_large.csv'),
         candidates=rows('H-003', 'sensibilidad_top5_ronda3.csv'),
         physics=rows('H-015', 'evidencia_constructiva_revalidada.csv'),
+        bootcamp=bootcamp,
+        physics_audit=rows('H-015', 'sensibilidad_fisica_alcance_y_u.csv'),
     )
 
 

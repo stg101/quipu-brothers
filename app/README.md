@@ -18,29 +18,73 @@ npm run dev
 Un único comando inicia Vite (5173) y la API Python local (5174). `Ctrl+C` detiene ambos. La demo no necesita Postgres, credenciales ni el túnel IAP. Se limita a localhost; no está publicada. Nunca exponer la API ni sus respuestas como archivos públicos: los datos del corpus mantienen las restricciones de las bases.
 
 ```sh
-npm run test:demo   # Reproduce el perfil del modelo y las 52 coincidencias de H-001
+npm run test:demo   # Perfil H-001, fuentes acotadas y evidencia agregada Bootcamp
 npm run build      # Tipado y compilación de React
 npm run preview    # Vista local de la compilación, con la misma API
 ```
 
-### Recorrido de la investigación
+### Recorrido explicativo y presentación
 
-Cada capítulo es una página vertical. Su índice lleva a las distintas preguntas y permite detenerse en los ejemplos interactivos. No hay que sustituir una fase por otra en una única gráfica para leer el razonamiento completo. El texto principal usa 16–18 px, los controles al menos 14 px y las notas 13 px; los colores de texto son oscuros sobre superficies claras.
+El punto de entrada es `Algoritmo Detalle.md`, referencia principal del equipo. La narrativa sigue la lógica de las preguntas; **no reconstruye el orden real de ejecución**. El botón «Presentación breve» limita la navegación a cuatro capítulos; «Recorrido completo» conserva once, incluidos los ejemplos y operaciones de H-001–H-015.
 
-| Capítulo | Rondas documentadas | Evidencia principal | Interacciones |
-| --- | --- | --- | --- |
-| 1. Partir de Huánuco | 1–2 | H-001 + hipótesis inicial del equipo | Explorar el tramo del modelo, comparar 52 fichas, reordenar grupos, contrastar perfil monótono y revisar pruebas iniciales. |
-| 2. Revisar los datos | 2–3 | H-002 | Clasificación de 587 fichas, inspección de las nueve alertas físicas y distinción entre ancho de grupo y hueco. |
-| 3. Reunir las señales | 3 | H-003–H-004 | Explorar el Top 5 consolidado, retirar la señal de dirección de nudos y comparar nudos frente a torsión. |
-| 4. Seguir las cuentas | 3–4 | H-004–H-005 | Cabeceras de QU0184, trío atado de Leymebamba y límites de los vínculos entre piezas. |
-| 5. Ampliar la búsqueda | 5 | H-006–H-009 | Deducciones de Incahuasi, ocho columnas de QU0131, funciones posicionales de color y plantillas frente a clustering. |
-| 6. Volver a contrastar | 6 A–C | H-010–H-011 | Pares iguales y cuerdas sin nudos, hipótesis no generalizadas y control por tipo físico de nudo. |
-| 7. Conectar los registros | 6 D | H-012, con H-006/H-009 | Redes de Puruchuco e Incahuasi, pares entre colecciones y clasificación de las 42 plantillas. |
-| 8. Revalidar lo encontrado | Consolidación | H-013–H-015 | Perfil M=6 distinto de Huánuco, sumadoras adyacentes, árboles multicolores y controles de evidencia física. |
+- Vista breve: `http://127.0.0.1:5173/?vista=presentacion#modelo`.
+- Recorrido completo: `http://127.0.0.1:5173/#modelo`.
 
-Este es un recorrido editorial del razonamiento por rondas, no una cronología de horas inventadas. Se contrastaron el índice, los 15 hallazgos, los scripts asociados y el orden del pipeline en `analisis/README.md`, la idea inicial y las guías HTML del equipo. Los hallazgos consolidados pueden integrar correcciones posteriores; se priorizan sus límites actuales frente a formulaciones antiguas más amplias de las guías (p. ej. se distingue el ancho de 9,3 cm del hueco de 0,5 cm, y se informa la dependencia de QU0552 de la dirección de nudos).
+| Capítulo | Evidencia | Función en la historia |
+| --- | --- | --- |
+| Leer el modelo completo | Bootcamp + H-016 | Servicios estatales, seis categorías locales y síntesis terminal; relaciones a escala libre; discrepancia 4000/3880/4028 y espaciado ilustrativo. |
+| Revisar los datos | H-002, H-003, H-016 | Alertas de rotura/codificación, ancho vs. hueco y universo Bootcamp 331/149 con denominadores por prueba. |
+| Contrastar las relaciones | H-010, H-016 | Cada categoría local y motivos estatales por separado; tolerancias, cohortes y nulos; corrección del vector H6; color, geografía y geometría no confirmados. |
+| Delimitar el avance | H-003, H-015, H-016 | 21/154 contrastes de cuatro familias correlacionadas; Top 5 descriptivo sin nuevo ranking; convergencia parcial y límites semánticos. |
+| Explorar los parecidos | H-001 | Barrido global de 52 coincidencias, controles por orden y explicación monótona; universo distinto de Bootcamp. |
+| Reunir las señales | H-003–H-004 | Top 5 histórico y sensibilidad a la dirección de nudos. |
+| Seguir las cuentas | H-004–H-005 | Cabeceras de QU0184, resumen interno de QU0244 y vínculo interquipu no confirmado. |
+| Ampliar la búsqueda | H-006–H-009 | Deducciones, contabilidad, gramática posicional de color y plantillas. |
+| Volver a contrastar | H-010–H-011 | Pares y bordes, descarte antiguo del orden explícitamente corregido, control por tipo de nudo. |
+| Conectar los registros | H-012 | Redes y pares entre colecciones, distinguiendo redescubrimientos de resultados nuevos. |
+| Revalidar lo encontrado | H-013–H-016 | Top Cords, árboles y física corregida: 154/184 en longitud, 93/98 en altura; U sin acabado se conserva. |
 
-Los documentos originales se pueden abrir desde cada sección. `/api/findings/H-001` admite únicamente los identificadores H-001–H-015 y lee sus README; `/api/journey` carga en memoria las tablas derivadas de taxonomía, artefactos, sensibilidad y física. No existe acceso arbitrario al sistema de archivos.
+Los controles de «Contrastar las relaciones» leen `H-016/datos/resumen_multiplicidad_154.csv`, sin calcular p en el navegador ni elegir solo tolerancias positivas. Incluyen las condiciones que no pasan (por ejemplo, pareja extrema al 5 % en todas las fichas: Holm-154=0,127). La composición y el orden intragrupo son preguntas diferentes; un nulo que conserva la propiedad puede ser invariante. El error de tolerancia tampoco es idéntico en los módulos20 y21. Esquemas normalizados están rotulados como ilustraciones; no representan mediciones ni nuevos ejemplos arqueológicos.
+
+`/api/findings/BOOTCAMP` abre exclusivamente la referencia principal y `/api/findings/H-001`…`H-016` los hallazgos. `/api/journey` carga tablas públicas agregadas, incluidos los 154 contrastes y la sensibilidad física. No hay acceso arbitrario al sistema de archivos. La app no depende de los JSON privados de `/tmp` para presentar la auditoría.
+
+### Criterio didáctico
+
+La demo se entiende sin abrir el repositorio. Los archivos y códigos de análisis quedan como respaldo en las fuentes. El hilo visible es: un ejemplo concreto despierta una pregunta; mostramos qué relación sugiere, cómo la pusimos a prueba y qué permite concluir. Las cantidades del modelo aparecen con etiquetas, su suma y el factor que explica las proporciones. Los cambios de escala parten de esas cantidades, y los ejemplos modificados se rotulan como ilustrativos.
+
+Los términos técnicos se explican cuando son necesarios; fórmulas y detalles de corrección quedan en desplegables. Los resultados negativos y las correcciones conservan la misma visibilidad narrativa que los positivos.
+
+### Gráficos para explicar la comparación
+
+Los gráficos conservan las fuentes, el verde y el terracota de la demo, sin bibliotecas nuevas. En «Contrastar las relaciones», las cuatro tolerancias se ven juntas, con barras desde cero y una escala compartida para originales y promedio de mezclas. Cada columna selecciona la comparación que se desarrolla abajo. Las cohortes y el tipo de control mantienen ambos gráficos sincronizados.
+
+Debajo de los conteos, una franja muestra el intervalo central de las mezclas (percentiles2,5/97,5), un círculo su promedio y un rombo el conteo original. No es un intervalo de confianza del efecto. El original fuera de esa zona no sustituye la decisión por Holm-154; la corrección sigue visible y separada. Los intervalos provienen de las corridas auditadas, no de una campana ni de réplicas inventadas para el dibujo.
+
+En «Delimitar el avance», cada cuadrado representa un contraste positivo, agrupado por cuatro familias: triples11, trío+mayor4, tres parejas2 y pareja extrema4. Explica por qué los21 resultados comparten hipótesis y datos, y no constituyen21 descubrimientos independientes.
+
+Los154 intervalos públicos se leen de `H-016/datos/intervalos_controles_154.csv`. Para regenerarlos, ejecutar primero los módulos20 y21 con B4999 según H-016, y después:
+
+```sh
+cd app
+npm run charts:summary
+```
+
+El extractor comprueba que cada conteo y promedio coincida con la tabla Holm-154 publicada. Solo exporta las claves del contraste, dos límites y B; nunca las ventanas ni los inventarios privados. La demo usa el CSV versionado y no necesita los JSON privados de `/tmp` para funcionar.
+
+### Guion sugerido para una exposición de cinco minutos
+
+El recorrido breve facilita la demo en vivo; este guion no reemplaza unas láminas independientes. Las bases contienen tiempos distintos entre la tabla de entregables y el cronograma: confirmar el slot con la organización y ajustar el ensayo.
+
+| Tiempo orientativo | Pantalla | Idea a explicar |
+| --- | --- | --- |
+| 0:00–0:45 | Modelo, secciones1–2 | «Partimos de relaciones del modelo: parejas estatales, categorías locales y síntesis. Buscamos formas semejantes a cualquier escala, no copias de los números». |
+| 0:45–1:20 | Auditoría, sección4 | «Primero distinguimos daño y lectura de planificación. Conservamos 331 fichas; 149 son protocolos multibloque. Cada prueba declara sus evaluables». |
+| 1:20–2:40 | Patrones, secciones1–2 | Mostrar triple exacto y tres pares al20%; cambiar una tolerancia para mostrar una condición negativa. «21 contrastes sobreviven Holm-154; son cuatro familias correlacionadas, sin identificar oficios». |
+| 2:40–3:25 | Patrones, sección3 | «Un error de referencia nuestro ocultaba el orden local. Lo corregimos y repetimos sin aflojar umbrales: p de ronda0,036. Ninguna pieza individual queda validada». |
+| 3:25–4:10 | Patrones, sección4 | «No confirmamos color dual ni diferencias regionales; la geometría tiene baja cobertura. Esos límites quedan visibles». |
+| 4:10–5:00 | Alcance, secciones2–3 | Mostrar QU0184 y QU0242: «El Top5 prioriza inspección, no traducción. H6 no coocurre con los demás motivos; cuatro coincidencias no pasan Holm-12. Dejamos relaciones reproducibles para la siguiente prueba arqueológica». |
+
+La convergencia del script25 conserva el ajuste por bloque y añade Holm conjunto de12 entre cohortes/variantes: ≥4 en el primario pasa de0,041 por bloque a0,164 conjunto. El nulo independiente rompe el solapamiento lógico triple/trío+mayor y no demuestra la arquitectura conjunta del modelo. No se mezcla esta corrección con Holm-154 ni con la ronda histórica del14.
 
 **Evidencia y límites:** el servidor agrupa las cuerdas 7–21 del CSV de Huánuco en los seis tramos cromáticos del perfil H6: `[360, 440, 240, 180, 40, 120]`. No son los siete grupos de espaciado de `model_group_spacing.csv` (los espaciados del modelo son ilustrativos). Busca en Medium las mejores ventanas de seis grupos OKR consecutivos con sumas positivas, al menos 80 % de valores conocidos y coseno ≥ 0,95; permite ambos sentidos y conserva `NULL ≠ 0`. Replica las 52 fichas de [H-001](../recursos/equipo/hallazgos/H-001-jerarquia-magnitudes-y-controles-nulos/README.md), incluidas sus limitaciones. El servidor no ejecuta el análisis científico de permutaciones durante la interacción: los resultados 52 / 22,093 y 52 / 61 están documentados en H-001. La mezcla de pantalla solo ilustra el movimiento de grupos completos. Las cuerdas se dibujan en su orden (o sentido inverso indicado); las longitudes y geometrías de los nudos no se reconstruyen. Los colores son aproximaciones de códigos, no mediciones del objeto.
 

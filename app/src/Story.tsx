@@ -6,7 +6,7 @@ import { fmt } from './components';
 export const SourceContext = createContext<(id: string) => void>(() => {});
 export function Sources({ ids }: { ids: string[] | readonly string[] }) {
   const open = useContext(SourceContext);
-  return <div className="source-links"><span>Evidencia del equipo</span>{ids.map(id => <button key={id} onClick={() => open(id)}>{id}<ArrowUpRight size={14}/></button>)}</div>;
+  return <div className="source-links"><span>Fuentes y evidencia</span>{ids.map(id => <button key={id} onClick={() => open(id)}>{id === 'BOOTCAMP' ? 'La lectura histórica de Huánuco' : id}<ArrowUpRight size={14}/></button>)}</div>;
 }
 export function StorySection({ chapter, index, title, question, children, source }: {
   chapter: string; index: number; title: string; question: string; children: React.ReactNode; source: string[];

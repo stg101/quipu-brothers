@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, GitBranch } from 'lucide-react';
 import { KnotLogo, Modal, type Research } from './components';
-import { chapters, type JourneyData } from './journey';
+import { chapters, presentationRoute, type JourneyData } from './journey';
 import { SourceContext, Sources } from './Story';
 import HuanucoChapter from './HuanucoChapter';
 import ResearchChapters from './ResearchChapters';
+import BootcampChapters from './BootcampChapters';
 
 function chapterFromHash() {
   const id = location.hash.slice(1).split('--')[0];
@@ -15,6 +16,7 @@ function chapterFromHash() {
 type Document = { id: string; path: string; body: string };
 export default function App() {
   const [index, setIndex] = useState(chapterFromHash);
+  const [presentation, setPresentation] = useState(() => new URLSearchParams(location.search).get('vista') === 'presentacion' && presentationRoute.some(id => id === chapters[chapterFromHash()].id));
   const [reading, setReading] = useState(0);
   const [data, setData] = useState<Research | null>(null);
   const [journey, setJourney] = useState<JourneyData | null>(null);
@@ -25,6 +27,19 @@ export default function App() {
   const [sourceError, setSourceError] = useState('');
   const cache = useRef<Record<string, Document>>({});
   const chapter = chapters[index];
+  const inPresentation = (id: string) => presentationRoute.some(item => item === id);
+  const visibleChapters = presentation ? chapters.filter(item => inPresentation(item.id)) : [...chapters];
+  const visibleIndex = visibleChapters.findIndex(item => item.id === chapter.id);
+  const next = visibleChapters[visibleIndex + 1];
+  const previous = visibleChapters[visibleIndex - 1];
+  function switchView(short: boolean) {
+    setPresentation(short);
+    const url = new URL(location.href);
+    if (short) url.searchParams.set('vista', 'presentacion');
+    else url.searchParams.delete('vista');
+    history.replaceState({}, '', url);
+    if (short && !inPresentation(chapter.id)) navigate(0);
+  }
 
   useEffect(() => {
     const controller = new AbortController();
@@ -49,7 +64,8 @@ export default function App() {
       const id = location.hash.slice(1).split('--')[0];
       const target = chapters.findIndex(item => item.id === id);
       // Anclas generales como #main no deben cambiar el capítulo que se lee.
-      if (target >= 0) setIndex(target);
+      if (target >= 0) { setIndex(target); if (!inPresentation(chapters[target].id)) setPresentation(false); }
+      if (inPresentation(id)) setPresentation(new URLSearchParams(location.search).get('vista') === 'presentacion');
     };
     window.addEventListener('hashchange', handleHistory);
     window.addEventListener('popstate', handleHistory);
@@ -98,24 +114,25 @@ export default function App() {
       window.scrollTo({ top: 0, behavior: 'instant' });
     }}>Ir al contenido</a>
     <aside className="sidebar">
-      <a href="#huanuco" onClick={e => { e.preventDefault(); navigate(0); }} className="brand" aria-label="Quipu Brothers, inicio"><KnotLogo/><span>quipu<strong>brothers</strong></span></a>
+      <a href="#modelo" onClick={e => { e.preventDefault(); navigate(0); }} className="brand" aria-label="Quipu Brothers, inicio"><KnotLogo/><span>quipu<strong>brothers</strong></span></a>
       <div className="side-label mono">EL HILO DE NUESTRA<br/>INVESTIGACIÓN</div>
-      <nav className="timeline" aria-label="Etapas reales de la investigación">
-        {chapters.map((item, i) => <button key={item.id} className={`step ${i===index?'active':''}`} onClick={()=>navigate(i)} aria-current={i===index?'page':undefined}><span className="step-dot mono">{String(i+1).padStart(2,'0')}</span><span>{item.title}<small>{item.period}</small></span></button>)}
+      <div className="view-switch" role="group" aria-label="Extensión del recorrido"><button aria-pressed={presentation} onClick={()=>switchView(true)}>Presentación breve</button><button aria-pressed={!presentation} onClick={()=>switchView(false)}>Recorrido completo</button></div>
+      <nav className="timeline" aria-label="Orden explicativo de la investigación">
+        {visibleChapters.map((item, i) => <button key={item.id} className={`step ${item.id===chapter.id?'active':''}`} onClick={()=>navigate(chapters.indexOf(item))} aria-current={item.id===chapter.id?'page':undefined}><span className="step-dot mono">{String(i+1).padStart(2,'0')}</span><span>{item.title}<small>{item.period}</small></span></button>)}
       </nav>
-      <div className="side-bottom"><GitBranch size={23} strokeWidth={1.4}/><p>Una pregunta cambia<br/>la siguiente.</p><span className="mono">QUIPU BROTHERS · 2026</span></div>
+      <div className="side-bottom"><GitBranch size={23} strokeWidth={1.4}/><p>Orden explicativo.<br/>No cronología de trabajo.</p><span className="mono">QUIPU BROTHERS · 2026</span></div>
     </aside>
     <main id="main" tabIndex={-1}>
       <header className="topbar"><span className="mono">CUERDAS, PISTAS Y PREGUNTAS</span><a href={`#${chapter.id}--sources`}><BookOpen size={17}/>Ver las fuentes</a></header>
       <article key={chapter.id} className="chapter" aria-labelledby="chapter-title">
-        <div className="chapter-intro"><div className="eyebrow mono"><span className="accent-dot"/>CAPÍTULO {String(index+1).padStart(2,'0')} · {chapter.period.toUpperCase()}</div><h1 id="chapter-title">{chapter.heading}</h1><p className="chapter-lead">{chapter.intro}</p><a className="start-reading" href={`#${chapter.id}--0`}><ArrowDown size={18}/>Seguir el razonamiento</a></div>
+        <div className="chapter-intro"><div className="eyebrow mono"><span className="accent-dot"/>CAPÍTULO {String(visibleIndex+1).padStart(2,'0')} · {chapter.period.toUpperCase()}</div><h1 id="chapter-title">{chapter.heading}</h1><p className="chapter-lead">{chapter.intro}</p><a className="start-reading" href={`#${chapter.id}--0`}><ArrowDown size={18}/>Seguir el razonamiento</a></div>
         <nav className="chapter-contents" aria-label="Partes de este capítulo">{chapter.sections.map((section,i)=><a href={`#${chapter.id}--${i}`} key={section} className={reading===i?'current':''} aria-current={reading===i?'location':undefined}><span>{String(i+1).padStart(2,'0')}</span>{section}</a>)}</nav>
-        {chapter.id==='huanuco'?<HuanucoChapter data={data} error={error}/>:<ResearchChapters chapter={chapter.id} data={journey} error={journeyError}/>}
-        <section className="chapter-transition"><span className="eyebrow mono">LA PREGUNTA QUE SIGUIÓ</span><p>{chapter.bridge}</p>{index<chapters.length-1&&<button className="primary next-chapter" onClick={()=>navigate(index+1)}>Continuar: {chapters[index+1].title}<ArrowRight size={19}/></button>}</section>
-        <section id={`${chapter.id}--sources`} className="chapter-sources"><h2>De dónde viene este capítulo</h2><p>Este capítulo reúne las preguntas de esa ronda y los resultados revisados que conservamos hoy. En los hallazgos puedes consultar qué se probó, con qué datos y dónde termina la evidencia.</p><Sources ids={chapter.sources}/><p className="caption">Cada documento conserva método, tamaño de muestra, incertidumbre y pasos de reproducción. El corpus oficial se lee localmente.</p></section>
-        <footer><span>QUIPU BROTHERS</span><div>{index>0&&<button onClick={()=>navigate(index-1)}><ArrowLeft size={16}/>Capítulo anterior</button>}<span className="mono">{String(index+1).padStart(2,'0')} / {String(chapters.length).padStart(2,'0')}</span></div></footer>
+        {chapter.id==='huanuco'?<HuanucoChapter data={data} error={error}/>:['modelo','patrones','alcance'].includes(chapter.id)?<BootcampChapters chapter={chapter.id} data={journey} error={journeyError}/>:<ResearchChapters chapter={chapter.id} data={journey} error={journeyError}/>}
+        <section className="chapter-transition"><span className="eyebrow mono">LA SIGUIENTE PREGUNTA</span><p>{chapter.bridge}</p>{next?<button className="primary next-chapter" onClick={()=>navigate(chapters.indexOf(next))}>Continuar: {next.title}<ArrowRight size={19}/></button>:presentation&&<button className="primary" onClick={()=>{ switchView(false); navigate(chapters.findIndex(c=>c.id==='huanuco')); }}>Explorar toda la evidencia</button>}</section>
+        <section id={`${chapter.id}--sources`} className="chapter-sources"><h2>De dónde viene este capítulo</h2><p>Aquí puedes abrir la explicación histórica y los informes que respaldan este capítulo. Incluyen qué comparamos, cómo repetimos las pruebas y qué dudas siguen abiertas.</p><Sources ids={chapter.sources}/><p className="caption">Cada documento conserva método, tamaño de muestra, incertidumbre y pasos de reproducción. El corpus oficial se lee localmente.</p></section>
+        <footer><span>QUIPU BROTHERS</span><div>{previous&&<button onClick={()=>navigate(chapters.indexOf(previous))}><ArrowLeft size={16}/>Capítulo anterior</button>}<span className="mono">{String(visibleIndex+1).padStart(2,'0')} / {String(visibleChapters.length).padStart(2,'0')}</span></div></footer>
       </article>
     </main>
-    <Modal open={source!==null} close={()=>setSource(null)} label="Hallazgo original del equipo"><span className="eyebrow mono">EVIDENCIA ORIGINAL · {source}</span><h2>El hallazgo, con sus límites.</h2>{document?<><p className="source-path">{document.path}</p><pre className="source-document">{document.body}</pre></>:<p role="status">{sourceError||'Abriendo el documento del repositorio…'}</p>}</Modal>
+    <Modal open={source!==null} close={()=>setSource(null)} label="Documento de evidencia"><span className="eyebrow mono">FUENTE · {source}</span><h2>{source==='BOOTCAMP'?'Cómo se reconstruyó el modelo de Huánuco.':'El hallazgo, con sus límites.'}</h2>{document?<><p className="source-path">{document.path}</p><pre className="source-document">{document.body}</pre></>:<p role="status">{sourceError||'Abriendo el documento del repositorio…'}</p>}</Modal>
   </SourceContext.Provider>;
 }

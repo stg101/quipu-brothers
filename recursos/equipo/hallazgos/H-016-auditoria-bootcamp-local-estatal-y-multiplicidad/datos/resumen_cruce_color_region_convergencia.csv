@@ -22,23 +22,23 @@ seccion,cohorte,contraste,n_evaluables,estadistico_obs,estadistico_esp,p_cruda,p
 2_sierra_vs_costa,SIERRA_vs_LIMA_ICA,artesanos_tres_iguales_tol0,187,-0.13609467455621302,0.04289685458199148,0.0698,0.48860000000000003,Sierra=0/18; Otro=23/169; p_Fisher=0.1348; p_perm_greater=1.0000; p_holm14=0.9074
 2_sierra_vs_costa,SIERRA_vs_LIMA_ICA,artesanos_tres_iguales_tol10,187,-0.08185404339250493,0.06489035796402157,0.268,1.0,Sierra=3/18; Otro=42/169; p_Fisher=0.5696; p_perm_greater=0.9560; p_holm14=1.0000
 2_sierra_vs_costa,SIERRA_vs_LIMA_ICA,productores_tres_iguales_uno_mayor_tol10,176,-0.014428412874583796,0.07784563694633616,0.492,1.0,Sierra=2/17; Otro=21/159; p_Fisher=1.0000; p_perm_greater=0.9154; p_holm14=1.0000
-3_convergencia,todas_limpias__primario_art_tol0,fichas_ge_2,331,41.0,24.91518303660732,0.0002,0.0006000000000000001,
-3_convergencia,todas_limpias__primario_art_tol0,fichas_ge_3,331,10.0,3.792358471694339,0.001,0.002,
-3_convergencia,todas_limpias__primario_art_tol0,fichas_ge_4,331,2.0,0.34406881376275256,0.041,0.041,
-3_convergencia,todas_limpias__primario_art_tol0,media_motivos_por_ficha,331,0.42900302114803623,0.42900302114803607,1.0,1.0,invariante_por_construccion
-3_convergencia,todas_limpias__primario_art_tol0,varianza_motivos_por_ficha,331,0.6497932658518999,0.4480248154850893,0.0002,,
-3_convergencia,protocolo_multibloque__primario_art_tol0,fichas_ge_2,149,28.0,19.42388477695539,0.0004,0.0012000000000000001,
-3_convergencia,protocolo_multibloque__primario_art_tol0,fichas_ge_3,149,5.0,4.352870574114823,0.4548,0.4548,
-3_convergencia,protocolo_multibloque__primario_art_tol0,fichas_ge_4,149,2.0,0.5613122624524906,0.0968,0.1936,
-3_convergencia,protocolo_multibloque__primario_art_tol0,media_motivos_por_ficha,149,0.6040268456375839,0.604026845637584,1.0,1.0,invariante_por_construccion
-3_convergencia,protocolo_multibloque__primario_art_tol0,varianza_motivos_por_ficha,149,0.8297824422323318,0.640885602461693,0.0014,,
-3_convergencia,todas_limpias__sensibilidad_art_tol10,fichas_ge_2,331,52.0,32.85297059411882,0.0002,0.0006000000000000001,
-3_convergencia,todas_limpias__sensibilidad_art_tol10,fichas_ge_3,331,19.0,5.442088417683537,0.0002,0.0006000000000000001,
-3_convergencia,todas_limpias__sensibilidad_art_tol10,fichas_ge_4,331,3.0,0.5127025405081016,0.0118,0.0118,
-3_convergencia,todas_limpias__sensibilidad_art_tol10,media_motivos_por_ficha,331,0.5166163141993958,0.5166163141993959,1.0,1.0,invariante_por_construccion
-3_convergencia,todas_limpias__sensibilidad_art_tol10,varianza_motivos_por_ficha,331,0.8479112092806745,0.5238270571028072,0.0002,,
-3_convergencia,protocolo_multibloque__sensibilidad_art_tol10,fichas_ge_2,149,35.0,25.754150830166033,0.0008,0.0024000000000000002,
-3_convergencia,protocolo_multibloque__sensibilidad_art_tol10,fichas_ge_3,149,12.0,6.272254450890178,0.0014,0.0028,
-3_convergencia,protocolo_multibloque__sensibilidad_art_tol10,fichas_ge_4,149,2.0,0.8797759551910382,0.2074,0.2074,
-3_convergencia,protocolo_multibloque__sensibilidad_art_tol10,media_motivos_por_ficha,149,0.738255033557047,0.7382550335570471,1.0,1.0,invariante_por_construccion
-3_convergencia,protocolo_multibloque__sensibilidad_art_tol10,varianza_motivos_por_ficha,149,1.0657177604612407,0.7450361744796147,0.0002,,
+3_convergencia,todas_limpias__primario_art_tol0,fichas_ge_2,331,41.0,24.91518303660732,0.0002,0.0024000000000000002,Holm_conjunto_12; Holm_bloque_3=0.0006
+3_convergencia,todas_limpias__primario_art_tol0,fichas_ge_3,331,10.0,3.792358471694339,0.001,0.007,Holm_conjunto_12; Holm_bloque_3=0.0020
+3_convergencia,todas_limpias__primario_art_tol0,fichas_ge_4,331,2.0,0.34406881376275256,0.041,0.164,Holm_conjunto_12; Holm_bloque_3=0.0410
+3_convergencia,todas_limpias__primario_art_tol0,media_motivos_por_ficha,331,0.42900302114803623,0.42900302114803607,1.0,,invariante_por_construccion
+3_convergencia,todas_limpias__primario_art_tol0,varianza_motivos_por_ficha,331,0.6497932658518999,0.4480248154850893,0.0002,,diagnostico_sin_correccion_conjunta
+3_convergencia,protocolo_multibloque__primario_art_tol0,fichas_ge_2,149,28.0,19.42388477695539,0.0004,0.0036000000000000003,Holm_conjunto_12; Holm_bloque_3=0.0012
+3_convergencia,protocolo_multibloque__primario_art_tol0,fichas_ge_3,149,5.0,4.352870574114823,0.4548,0.4548,Holm_conjunto_12; Holm_bloque_3=0.4548
+3_convergencia,protocolo_multibloque__primario_art_tol0,fichas_ge_4,149,2.0,0.5613122624524906,0.0968,0.2904,Holm_conjunto_12; Holm_bloque_3=0.1936
+3_convergencia,protocolo_multibloque__primario_art_tol0,media_motivos_por_ficha,149,0.6040268456375839,0.604026845637584,1.0,,invariante_por_construccion
+3_convergencia,protocolo_multibloque__primario_art_tol0,varianza_motivos_por_ficha,149,0.8297824422323318,0.640885602461693,0.0014,,diagnostico_sin_correccion_conjunta
+3_convergencia,todas_limpias__sensibilidad_art_tol10,fichas_ge_2,331,52.0,32.85297059411882,0.0002,0.0024000000000000002,Holm_conjunto_12; Holm_bloque_3=0.0006
+3_convergencia,todas_limpias__sensibilidad_art_tol10,fichas_ge_3,331,19.0,5.442088417683537,0.0002,0.0024000000000000002,Holm_conjunto_12; Holm_bloque_3=0.0006
+3_convergencia,todas_limpias__sensibilidad_art_tol10,fichas_ge_4,331,3.0,0.5127025405081016,0.0118,0.059,Holm_conjunto_12; Holm_bloque_3=0.0118
+3_convergencia,todas_limpias__sensibilidad_art_tol10,media_motivos_por_ficha,331,0.5166163141993958,0.5166163141993959,1.0,,invariante_por_construccion
+3_convergencia,todas_limpias__sensibilidad_art_tol10,varianza_motivos_por_ficha,331,0.8479112092806745,0.5238270571028072,0.0002,,diagnostico_sin_correccion_conjunta
+3_convergencia,protocolo_multibloque__sensibilidad_art_tol10,fichas_ge_2,149,35.0,25.754150830166033,0.0008,0.0064,Holm_conjunto_12; Holm_bloque_3=0.0024
+3_convergencia,protocolo_multibloque__sensibilidad_art_tol10,fichas_ge_3,149,12.0,6.272254450890178,0.0014,0.0084,Holm_conjunto_12; Holm_bloque_3=0.0028
+3_convergencia,protocolo_multibloque__sensibilidad_art_tol10,fichas_ge_4,149,2.0,0.8797759551910382,0.2074,0.4148,Holm_conjunto_12; Holm_bloque_3=0.2074
+3_convergencia,protocolo_multibloque__sensibilidad_art_tol10,media_motivos_por_ficha,149,0.738255033557047,0.7382550335570471,1.0,,invariante_por_construccion
+3_convergencia,protocolo_multibloque__sensibilidad_art_tol10,varianza_motivos_por_ficha,149,1.0657177604612407,0.7450361744796147,0.0002,,diagnostico_sin_correccion_conjunta

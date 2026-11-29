@@ -170,6 +170,31 @@ class TestStratifiedRegionalTest(unittest.TestCase):
 
 
 class TestCooccurrenceNull(unittest.TestCase):
+    def test_joint_holm_includes_both_cohorts_and_variants_without_changing_raw_p(self):
+        # Auditoría: >=4 parecía significativo en un bloque (.041), pero no en
+        # la familia publicada completa de 12 colas. También falla la sensibilidad.
+        p_blocks = [
+            [0.0002, 0.001, 0.041],
+            [0.0004, 0.4548, 0.0968],
+            [0.0002, 0.0002, 0.0118],
+            [0.0008, 0.0014, 0.2074],
+        ]
+        blocks = {}
+        for index, p_values in enumerate(p_blocks):
+            block_adj = MOD.holm_adjust(p_values)
+            blocks[str(index)] = dict(metrics=[
+                dict(metric=f"fichas_ge_{k}", p_greater=p, p_holm_tails3=float(adj))
+                for k, p, adj in zip((2, 3, 4), p_values, block_adj)
+            ] + [dict(metric="media_motivos_por_ficha", p_greater=1.0)])
+        MOD.adjust_convergence_tails_joint(blocks)
+        self.assertAlmostEqual(blocks['0']['metrics'][2]['p_holm_tails_joint12'], 0.164)
+        self.assertAlmostEqual(blocks['2']['metrics'][2]['p_holm_tails_joint12'], 0.059)
+        self.assertAlmostEqual(blocks['0']['metrics'][0]['p_holm_tails_joint12'], 0.0024)
+        self.assertAlmostEqual(blocks['0']['metrics'][1]['p_holm_tails_joint12'], 0.007)
+        self.assertEqual(blocks['0']['metrics'][2]['p_greater'], 0.041)
+        self.assertEqual(blocks['0']['metrics'][2]['p_holm_tails3'], 0.041)
+        self.assertIsNone(blocks['0']['metrics'][3]['p_holm_tails_joint12'])
+
     def test_disjoint_eligibility_never_creates_false_cooccurrence(self):
         # 40 fichas, 2 motivos con elegibilidades totalmente disjuntas
         n = 40

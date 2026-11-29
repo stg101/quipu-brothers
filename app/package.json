@@ -8,6 +8,7 @@
     "build": "tsc -p tsconfig.web.json && vite build",
     "preview": "node scripts/dev.mjs --preview",
     "test:demo": "python3 -m unittest discover -s demo -p 'test_*.py'",
+    "charts:summary": "python3 demo/build_chart_summary.py",
     "migrate": "tsx db/migrate.ts up",
     "migrate:down": "tsx db/migrate.ts down",
     "migrate:status": "tsx db/migrate.ts status",

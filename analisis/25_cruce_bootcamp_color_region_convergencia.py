@@ -1126,6 +1126,23 @@ def run_cooccurrence_null(
     )
 
 
+def adjust_convergence_tails_joint(blocks: dict[str, dict]) -> None:
+    """Holm conjunto de las 3 colas en todas las cohortes y variantes publicadas.
+
+    Conserva los p crudos y Holm por bloque. Media (invariante), varianza y pares
+    son diagnósticos separados: no se presentan como pruebas de cola corregidas.
+    Este ajuste no corrige la dependencia lógica entre motivos solapados.
+    """
+    tails = []
+    for block in blocks.values():
+        for metric in block["metrics"]:
+            metric["p_holm_tails_joint12"] = None
+            if metric["metric"] in {"fichas_ge_2", "fichas_ge_3", "fichas_ge_4"}:
+                tails.append(metric)
+    for metric, adjusted in zip(tails, holm_adjust([m["p_greater"] for m in tails])):
+        metric["p_holm_tails_joint12"] = float(adjusted)
+
+
 def evaluate_convergence(
     merged: list[dict],
     strata_all: np.ndarray,
@@ -1228,6 +1245,9 @@ def evaluate_convergence(
                 ge3.sort(key=lambda x: (-x["n_hits"], -x["n_eligible_motifs"], x["q"]))
                 high_convergence_lists[variant_name] = ge3
 
+    # La afirmación conjunta abarca 2 cohortes x 2 variantes x 3 colas = 12 pruebas.
+    adjust_convergence_tails_joint(blocks)
+
     # Perfil explícito del Top 5 de H-003
     by_q = defaultdict(list)
     for m in merged:
@@ -1283,13 +1303,24 @@ def evaluate_convergence(
         seed=seed + 200,
         n_l1_quartile_cuts=quartile_cuts,
         blocks=blocks,
+        multiplicity=dict(
+            tails_per_block=3,
+            n_blocks=len(blocks),
+            n_joint_tail_tests=3 * len(blocks),
+            primary_adjustment="p_holm_tails_joint12",
+            previous_adjustment_preserved="p_holm_tails3",
+        ),
         fichas_ge_3_motivos=high_convergence_lists,
         top5_h003_profiles=top5_profiles,
         note=(
             "La convergencia por pieza es estrictamente descriptiva (priorización de candidatos "
             "para inspección física y documental), nunca validación semántica de ocupaciones o "
             "categorías tributarias. La media de motivos por ficha es algebraicamente invariante "
-            "bajo permutaciones que preservan los marginales por motivo."
+            "bajo permutaciones que preservan los marginales por motivo. El nulo independiente "
+            "rompe también la dependencia lógica entre triple y trío+mayor: una co-ocurrencia "
+            "significativa no demuestra una arquitectura conjunta del modelo. Holm conjunto "
+            "abarca las 12 colas de ambas cohortes y ambas variantes; se conserva Holm por bloque "
+            "para trazabilidad."
         ),
     )
 
@@ -1355,8 +1386,13 @@ def write_outputs(out_dir: Path, payload: dict) -> None:
                     estadistico_obs=m["observed"],
                     estadistico_esp=m["expected"],
                     p_cruda=m["p_greater"],
-                    p_holm=m["p_holm_tails3"] if m["p_holm_tails3"] is not None else m["p_holm_4"],
-                    nota="invariante_por_construccion" if m["invariant_by_construction"] else "",
+                    p_holm=m["p_holm_tails_joint12"],
+                    nota=(
+                        f"Holm_conjunto_12; Holm_bloque_3={fmt_p(m['p_holm_tails3'])}"
+                        if m["p_holm_tails_joint12"] is not None
+                        else "invariante_por_construccion" if m["invariant_by_construction"]
+                        else "diagnostico_sin_correccion_conjunta"
+                    ),
                 )
             )
 
@@ -1365,7 +1401,7 @@ def write_outputs(out_dir: Path, payload: dict) -> None:
         "estadistico_obs", "estadistico_esp", "p_cruda", "p_holm", "nota",
     ]
     with csv_path.open("w", newline="", encoding="utf-8") as fh:
-        writer = csv.DictWriter(fh, fieldnames=fieldnames)
+        writer = csv.DictWriter(fh, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
         for row in csv_rows:
             writer.writerow(row)
@@ -1457,6 +1493,7 @@ def write_outputs(out_dir: Path, payload: dict) -> None:
         "Motivos: `H6_orden_local` (`rho >= 0.85`), `artesanos_triple` (`tol = 0` primario; `tol = 10%` sensibilidad), `productores_trio_mayor` (`tol = 10%`), `estatal_tres_pares` (`tol = 20%`), `reserva_terminal` (`tol = 10%`).",
         "",
         "Control nulo: permutación independiente de cada motivo dentro de `(cuartil n_l1, fichas elegibles para ese motivo)`. Nota: `media_motivos_por_ficha` es algebraicamente invariante bajo permutaciones que preservan los marginales por motivo; el exceso de co-ocurrencia se mide en las colas (`>=2`, `>=3`, `>=4`) y en la `varianza_motivos_por_ficha`.",
+        "La inferencia publicada de colas usa **Holm conjunto sobre 12 pruebas**: 3 colas × 2 cohortes × 2 variantes. Se conserva Holm de 3 por bloque para auditar el cambio. Varianza y pares son diagnósticos separados. El nulo independiente no preserva el solapamiento lógico de triple y trío+mayor; estos resultados no validan una arquitectura conjunta ni un género histórico.",
         "",
     ])
     for bkey in [
@@ -1469,15 +1506,15 @@ def write_outputs(out_dir: Path, payload: dict) -> None:
         md_lines.extend([
             f"### `{bkey}` (`N = {blk['n_files']}`)",
             "",
-            "| Métrica | Observado | Esperado | IC 95% nulo | p (> cola) | Holm (colas 3) | Nota |",
-            "|---|---:|---:|---|---:|---:|---|",
+            "| Métrica | Observado | Esperado | IC 95% nulo | p (> cola) | Holm por bloque (3) | Holm conjunto (12) | Nota |",
+            "|---|---:|---:|---|---:|---:|---:|---|",
         ])
         for m in blk["metrics"]:
             ci_str = f"[{m['null_ci95'][0]:.2f}, {m['null_ci95'][1]:.2f}]"
             note = "invariante por construcción" if m["invariant_by_construction"] else ""
             md_lines.append(
                 f"| {m['metric']} | {m['observed']:.4f} | {m['expected']:.4f} | {ci_str} | "
-                f"{fmt_p(m['p_greater'])} | {fmt_p(m['p_holm_tails3'])} | {note} |"
+                f"{fmt_p(m['p_greater'])} | {fmt_p(m['p_holm_tails3'])} | {fmt_p(m['p_holm_tails_joint12'])} | {note} |"
             )
         md_lines.append("")
         md_lines.append("**Co-ocurrencia por pares (diagnóstico de qué pares impulsan la señal):**")

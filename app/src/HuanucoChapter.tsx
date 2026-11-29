@@ -60,7 +60,7 @@ export default function HuanucoChapter({ data, error }: { data: Research | null;
   const [index, setIndex] = useState(0);
   const candidate = data?.matches[index];
   return <>
-    <StorySection chapter="huanuco" index={0} title="Primero necesitábamos saber qué buscar." question="El punto de partida era histórico. Para buscarlo en registros arqueológicos necesitábamos convertirlo en una comparación que se pudiera observar y comprobar." source={['H-001']}>
+    <StorySection chapter="huanuco" index={0} title="Ahora podíamos mirar los parecidos cuerda a cuerda." question="Al reunir las cantidades de cada categoría local obteníamos seis sumas. Buscamos otros tramos con una distribución parecida: cantidades grandes y pequeñas en posiciones semejantes. ¿Qué se veía al acercarnos a las cuerdas?" source={['H-001']}>
       <p className="body-copy">Tradujimos esa idea a algo observable: seis grupos y la distribución de sus cantidades. No buscábamos seis números idénticos; buscábamos una forma de repartir el total.</p>
       {data ? <Model data={data}/> : <Unavailable error={error}/>}
       <Takeaway title="Era una hipótesis de partida.">Los nombres de las categorías proceden del modelo histórico. Todavía no teníamos evidencia para asignarlos a las cuerdas arqueológicas.</Takeaway>
@@ -81,7 +81,7 @@ export default function HuanucoChapter({ data, error }: { data: Research | null;
     </StorySection>
     <StorySection chapter="huanuco" index={4} title="Cambiamos la pregunta, no los resultados." question="La primera búsqueda nos dejó una señal real y un límite claro. También dejó otros patrones que no superaron sus pruebas." source={['H-001']}>
       <InitialTests/>
-      <Takeaway title="Así avanzó la investigación.">Dejamos de tratar un perfil parecido como una traducción. La siguiente tarea fue revisar la integridad de las piezas y reunir otras señales independientes.</Takeaway>
+      <Takeaway title="Así avanzó la investigación.">Dejamos de tratar un perfil parecido como una traducción. El capítulo de patrones muestra el orden canónico corregido y las pruebas locales y estatales. Esta búsqueda global conserva su propio criterio y universo.</Takeaway>
     </StorySection>
   </>;
 }
@@ -95,5 +95,5 @@ function InitialTests() {
     { name:'Perfil medio por cuerda', result:'La predicción más fiel no mostró exceso', text:'Al comparar la cantidad media de las cuerdas con las medias del modelo, las coincidencias no fueron más frecuentes que en los controles.' },
     { name:'Alternancia de colores', result:'La alternancia no reprodujo la firma completa', text:'Encontramos ventanas de dos colores, pero no replicaban la secuencia de tamaños de los grupos del modelo. La seriación de periodo seis tampoco mostró un exceso frente a los controles.' },
   ];
-  return <div className="exhibit"><h3>Qué aprendimos de estas primeras pruebas</h3><Choices items={tests.map(t=>t.name)} value={selected} onChange={setSelected} label="Pruebas iniciales"/><div className="explore-detail" aria-live="polite"><h3>{tests[selected].result}</h3><p>{tests[selected].text}</p></div><p className="caption">Más adelante volvimos a Huánuco con otras hipótesis y controles. Ese regreso está en el capítulo 6.</p></div>;
+  return <div className="exhibit"><h3>Qué aprendimos de estas primeras pruebas</h3><Choices items={tests.map(t=>t.name)} value={selected} onChange={setSelected} label="Pruebas iniciales"/><div className="explore-detail" aria-live="polite"><h3>{tests[selected].result}</h3><p>{tests[selected].text}</p></div><p className="caption">Más adelante volvimos a Huánuco con otras hipótesis y controles. Las pruebas dedicadas y la referencia corregida están en «Contrastar las relaciones».</p></div>;
 }

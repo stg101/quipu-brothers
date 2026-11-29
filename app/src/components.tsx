@@ -69,4 +69,3 @@ export function Modal({ open, close, children, label }: { open: boolean; close: 
   }, [open]);
   return <dialog ref={ref} className="modal" aria-label={label} onCancel={close} onClick={e => { if (e.target === ref.current) close(); }}><div className="modal-content"><button className="close-button" onClick={close} aria-label="Cerrar"><X size={20}/></button>{children}</div></dialog>;
 }
-
