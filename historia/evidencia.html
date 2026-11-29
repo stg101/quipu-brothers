@@ -51,8 +51,8 @@ footer{padding-block:36px 70px;border-top:1px solid var(--linea);font-size:16px;
 <section class="portada"><a class="volver" href="index.html">← Volver a la historia</a>
  <div><h1>Qué patrones son <b>confiables</b> y cuáles no</h1><p class="guia" id="lema"></p><div class="tabs" data-tabs></div></div><div class="fig" id="fig"></div></section>
 
-<section id="cuadro"><h2>Cada fila: qué se repite y quién lo cuenta</h2><p class="guia">Cuanto más larga es la barra roja frente a la azul, menos probable es que sea casualidad.</p><div class="tabs" data-tabs></div>
- <div class="clave"><span><i style="background:var(--cochinilla)"></i>lo que hay en los quipus</span><span><i style="background:var(--azar)"></i>los mismos quipus, con sus números mezclados</span><span><b>z</b> cuanto más alto, menos casualidad (desde 3)</span><label><input type="checkbox" id="solo"> solo con testigo</label></div>
+<section id="cuadro"><h2>Cada fila: qué se repite y con qué testimonio se relaciona</h2><p class="guia">Cuanto más larga es la barra roja frente a la azul, menos probable es que sea casualidad.</p><div class="tabs" data-tabs></div>
+ <div class="clave"><span><i style="background:var(--cochinilla)"></i>lo que hay en los quipus</span><span><i style="background:var(--azar)"></i>los mismos quipus, con sus números mezclados</span><span><b>z</b> cuanto más alto, menos casualidad (desde 3)</span><label><input type="checkbox" id="solo"> solo con testimonio</label></div>
  <div id="filas" aria-live="polite"></div></section>
 
 <section id="huanuco"><h2>No hay un quipu igual al de Huánuco, <b>pero tres de sus formas se repiten</b></h2>
@@ -80,7 +80,7 @@ footer{padding-block:36px 70px;border-top:1px solid var(--linea);font-size:16px;
 const V=window.EVIDENCIA,$=i=>document.getElementById(i),DIC=["Sustentado","No concluyente","No sustentado"],RES=["Directo","Análogo","Modelo","Sin documento"],K={"Sustentado":"S","No concluyente":"C","No sustentado":"X"},co=(x,d)=>Number(x).toFixed(d).replace(".",",");
 const n=d=>V.filas.filter(f=>f.dictamen===d).length,conT=f=>f.respaldo==="Directo"||f.respaldo==="Análogo",doc=V.filas.filter(f=>f.dictamen===DIC[0]&&conT(f)).length;
 const cara={},retrato=k=>cara[k]||(cara[k]="data:image/svg+xml;utf8,"+encodeURIComponent(PERSONAJES[k]().replace(/viewBox="[^"]*"/,'viewBox="130 120 440 440"')));
-$("fig").innerHTML=PERSONAJES.camayo();$("lema").textContent=`Un patrón es algo que se repite en los quipus. Probamos ${V.filas.length}: ${n(DIC[0])} pasan todas las pruebas, y ${doc} de ellos los cuenta además alguien de la época.`;
+$("fig").innerHTML=PERSONAJES.camayo();$("lema").textContent=`Un patrón es algo que se repite en los quipus. Probamos ${V.filas.length}: ${n(DIC[0])} pasan todas las pruebas, y ${doc} de ellos se relacionan con un testimonio de la época.`;
 const PIE={"Sustentado":"confiable: pasa las seis pruebas","No concluyente":"en duda: falla alguna","No sustentado":"puede ser casualidad"};let ver=DIC[0];
 document.querySelectorAll("[data-tabs]").forEach(t=>{t.innerHTML=DIC.map(d=>`<button class="${K[d]}" data-d="${d}"><b>${n(d)}</b><span class="sello">${d.replace(/o$/,"os").replace("concluyente","concluyentes")}</span><small>${PIE[d]}</small></button>`).join("");t.querySelectorAll(".sello").forEach((s,i)=>s.classList.add(K[DIC[i]]))});
 const QUIEN={lista:["Paucar Guaman","Huánuco, 1549"],cuentas:["Xulca Cóndor","Huánuco, 1562"],copia:["Contadores de Chucuito","Titicaca, 1567"],tasa:["Quipus del Titicaca","1567"],orden:["Jefes de Huánuco","1562"],rango:["Cronista Calancha","siglo XVII"],modelo:["Sin testigo","propuesta moderna"],plan:["Alejo Rojas","lectura experta"],sin:["Sin testigo","no hallamos documento"]};
