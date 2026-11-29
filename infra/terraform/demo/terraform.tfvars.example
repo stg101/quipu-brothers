@@ -1,0 +1,10 @@
+# Proyecto ya creado y con billing. No usar cines por defecto.
+project_id = "mi-proyecto-quipu"
+region     = "us-east1"
+
+# Acceso temporal del evento. Extenderlo requiere revisar permisos del corpus.
+access_expires_at = "2026-11-30T23:59:59Z"
+
+# Normalmente los mantiene deploy.sh en deployment.auto.tfvars.json (ignorado).
+# image                 = ""
+# access_secret_version = "latest"

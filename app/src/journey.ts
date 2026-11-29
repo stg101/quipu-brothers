@@ -30,9 +30,9 @@ const complementaryChapters = [
     heading: 'Un quipu puede continuar en otro.', intro: 'Construimos un detector de consolidación entre piezas y lo contrastamos con pares y tríos de otros sitios. Redescubrió la red conocida de Puruchuco y señaló una segunda cadena de cuentas en Incahuasi.',
     sections: ['De los detalles al resumen', 'Copias entre colecciones', 'Qué hacían las plantillas'],
     bridge: 'La evidencia material y los controles de sensibilidad completan la revisión de estas relaciones.' },
-  { id: 'revalidacion', title: 'Revalidar lo encontrado', period: 'Sensibilidad y cierre', sources: ['H-013', 'H-014', 'H-015', 'H-016'],
+  { id: 'revalidacion', title: 'Revalidar lo encontrado', period: 'Sensibilidad y cierre', sources: ['H-008', 'H-010', 'H-012', 'H-013', 'H-014', 'H-015', 'H-016'],
     heading: 'Una última vuelta a la evidencia.', intro: 'Las revisiones finales precisaron qué cuerdas eran vecinas, qué árboles seguían siendo excepcionales tras buscar en muchas piezas y qué mediciones físicas aportaban evidencia independiente. Algunas afirmaciones se sostuvieron; otras se limitaron.',
-    sections: ['Seis posiciones, otro perfil', 'Una cuerda y sus hijas', 'La evidencia material', 'Lo que queda abierto'],
+    sections: ['Seis posiciones, otro perfil', 'Una cuerda y sus hijas', 'La evidencia material', 'Conclusiones y hallazgos principales'],
     bridge: 'El recorrido termina en relaciones verificables y límites explícitos. El significado de las categorías sigue siendo una pregunta abierta.' },
 ] as const;
 const modelChapter = { id: 'modelo', title: 'Leer el modelo completo', period: 'La pregunta histórica', sources: ['BOOTCAMP', 'H-016'],
@@ -45,10 +45,10 @@ const patternChapter = { id: 'patrones', title: 'Contrastar las relaciones', per
   intro: 'Ya sabíamos qué buscar y qué registros podíamos comparar. La siguiente pregunta era más exigente: ¿esas formas aparecían más de lo que encontraríamos al mezclar las mismas cantidades? Algunas sí; otras no. Y una revisión de nuestro propio punto de partida cambió una conclusión.',
   sections: ['Las repeticiones locales', 'La pista de las parejas', 'Un error que cambió la búsqueda', 'Las pistas que faltaban'],
   bridge: 'Habíamos encontrado relaciones que resistían sus controles. ¿Aparecían juntas en las mismas piezas y qué nos permitían decir sobre ellas?' } as const;
-const scopeChapter = { id: 'alcance', title: 'Delimitar el avance', period: 'Respuesta y candidatos', sources: ['H-003', 'H-015', 'H-016'],
+const scopeChapter = { id: 'alcance', title: 'Resultados y conclusiones', period: 'Qué encontramos y qué falta', sources: ['H-003', 'H-015', 'H-016'],
   heading: 'Relaciones verificables. Una traducción todavía abierta.',
   intro: 'Las pruebas nos permitieron distinguir algunos parecidos de las coincidencias fáciles. Al volver a las piezas, surgió la pregunta decisiva: ¿reunían varias de esas relaciones y podíamos explicar qué significaban? Aquí se ve lo que logramos comprobar y dónde sigue abierta la investigación.',
-  sections: ['Qué aprendimos', 'Volver a las cinco piezas', '¿Las pistas aparecían juntas?'],
+  sections: ['Qué aprendimos', 'Volver a las cinco piezas', '¿Las pistas aparecían juntas?', 'Conclusiones sobre el modelo'],
   bridge: 'El recorrido principal termina aquí. Los capítulos siguientes permiten inspeccionar los parecidos globales, las piezas y las operaciones que completan la evidencia.' } as const;
 export const chapters = [modelChapter, complementaryChapters[1], patternChapter, scopeChapter,
   complementaryChapters[0], ...complementaryChapters.slice(2)] as const;

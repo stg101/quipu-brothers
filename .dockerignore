@@ -1,0 +1,23 @@
+# Contexto por lista permitida: no enviar corpus, Git, estados ni credenciales al build.
+**
+!app/
+!app/package.json
+!app/package-lock.json
+!app/index.html
+!app/tsconfig.web.json
+!app/vite.config.mts
+!app/src/
+!app/src/**
+!app/demo/
+!app/demo/server.py
+!infra/
+!infra/Dockerfile
+!infra/server.py
+!infra/auth-bootstrap.js
+!recursos/
+!recursos/equipo/
+!recursos/equipo/hallazgos/
+!recursos/equipo/hallazgos/**
+!recursos/oficiales/
+!recursos/oficiales/Algoritmo.Bootcamp/
+!recursos/oficiales/Algoritmo.Bootcamp/Algoritmo Detalle.md

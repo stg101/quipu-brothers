@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Bars, Choices, Sources, Stat, StorySection, Takeaway, Unavailable } from './Story';
 import type { JourneyData } from './journey';
 import { ControlRange, RelatedTests, ToleranceChart } from './StatisticalCharts';
+import Conclusions from './Conclusions';
 
 type Row = Record<string, string>;
 const local = [
@@ -185,6 +186,9 @@ function Scope({ data, error }: { data: JourneyData | null; error: string }) {
       <div className="two-findings"><div><span className="status-label">LO OBSERVADO</span><h3>Algunas pistas se reúnen</h3><p>Hay registros que reúnen varias formas. Pero tres cantidades iguales pueden ser también las tres primeras de un trío seguido de una mayor. Parte de la coincidencia nace de ese solapamiento.</p></div><div><span className="status-label">LO QUE FALTA</span><h3>La organización completa sigue abierta</h3><p>El orden de las seis categorías locales no aparece junto con las otras cuatro formas más de lo esperado. Además, reunir cuatro pistas deja de ser un resultado significativo al considerar las doce comparaciones realizadas.</p></div></div>
       <Takeaway title="La siguiente pregunta vuelve al objeto.">¿Qué podríamos observar en la construcción, la procedencia o la historia de estas piezas para relacionar su forma de contar con una misma actividad? Dejamos candidatos y relaciones comprobables para buscar esa respuesta.</Takeaway>
       <Sources ids={['BOOTCAMP','H-003','H-016']}/>
+    </StorySection>
+    <StorySection chapter="alcance" index={3} title="Estas son nuestras conclusiones sobre el modelo." question="Podemos responder con relaciones concretas y controles reproducibles. Aquí reunimos los resultados que se sostienen, lo que corregimos y las interpretaciones que siguen abiertas." source={['H-003','H-010','H-016']}>
+      <Conclusions data={data} error={error}/>
     </StorySection>
   </>;
 }

@@ -1,0 +1,146 @@
+"""Contrato del acceso privado: sesión real, rutas cerradas y corpus solo lectura."""
+import http.client
+import io
+import json
+import tempfile
+import threading
+import time
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from infra import server
+
+
+class AccessPrimitivesTest(unittest.TestCase):
+    def setUp(self):
+        self.config = server.AccessConfig('test-only-' + 'x' * 48, 20000, 3600)
+
+    def test_session_expiry_tampering_and_rotation(self):
+        token, lifetime = server.make_session(self.config, 17000)
+        cookie = f'{server.COOKIE_NAME}={token}'
+        self.assertEqual(lifetime, 3000)
+        self.assertTrue(server.valid_session(self.config, cookie, 18000))
+        self.assertFalse(server.valid_session(self.config, cookie, 20000))
+        self.assertFalse(server.valid_session(self.config, cookie + 'bad', 18000))
+        rotated = server.AccessConfig('test-only-' + 'y' * 48, 20000)
+        self.assertFalse(server.valid_session(rotated, cookie, 18000))
+        for malformed in ('', 'other=value', f'{server.COOKIE_NAME}=invalido', f'{server.COOKIE_NAME}=20000.á'):
+            self.assertFalse(server.valid_session(self.config, malformed, 18000))
+
+    def test_config_requires_strong_token_and_timezone(self):
+        with self.assertRaises(ValueError):
+            server.AccessConfig('short', 20000)
+        with self.assertRaises(ValueError):
+            server.expiry_timestamp('2026-11-30T23:59:59')
+        self.assertEqual(server.expiry_timestamp('2026-11-30T23:59:59Z'), 1796083199)
+
+    def test_static_allowlist_rejects_traversal_and_symlinks(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            web = root / 'web'
+            (web / 'assets').mkdir(parents=True)
+            (web / 'index.html').write_text('frontend')
+            (web / 'assets/app.js').write_text('javascript')
+            (root / 'private.sqlite').write_text('private')
+            (web / 'assets/linked').symlink_to(root / 'private.sqlite')
+            self.assertEqual(server.static_file(web, '/'), web / 'index.html')
+            self.assertEqual(server.static_file(web, '/assets/app.js'), web / 'assets/app.js')
+            for path in ('/recursos/oficiales/data/medium/quipus.sqlite', '/assets/../../private.sqlite',
+                         '/assets/%2e%2e/%2e%2e/private.sqlite', '/assets/linked', '/assets/%5cprivate', '/assets/%00'):
+                self.assertIsNone(server.static_file(web, path), path)
+
+    def test_corpus_copy_preserves_source_and_can_restart(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source, target = Path(directory) / 'source', Path(directory) / 'copy'
+            for name in server.CORPUS_FILES:
+                file = source / name
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_bytes(name.encode())
+            server.prepare_corpus(source, target)
+            server.prepare_corpus(source, target)
+            for name in server.CORPUS_FILES:
+                self.assertEqual((source / name).read_bytes(), (target / name).read_bytes())
+                self.assertEqual((target / name).stat().st_mode & 0o222, 0)
+            with self.assertRaises(ValueError):
+                server.prepare_corpus(source, source)
+
+
+class PrivateHTTPTest(unittest.TestCase):
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        web = Path(self.directory.name)
+        (web / 'assets').mkdir()
+        (web / 'index.html').write_text('<html><head></head><body>DEMO PRIVADA</body></html>')
+        (web / 'assets/app.js').write_text('FRONTEND PRIVADO')
+        self.config = server.AccessConfig('test-only-' + 'x' * 48, int(time.time()) + 3600)
+        self.httpd = server.PrivateDemoServer(('127.0.0.1', 0), self.config, web)
+        self.logs = io.StringIO()
+        self.log_patch = patch('sys.stderr', self.logs)
+        self.log_patch.start()
+        self.worker = threading.Thread(target=self.httpd.serve_forever, daemon=True)
+        self.worker.start()
+        self.addCleanup(self.close_server)
+
+    def close_server(self):
+        self.httpd.shutdown()
+        self.httpd.server_close()
+        self.worker.join(timeout=3)
+        self.log_patch.stop()
+
+    def request(self, path, *, method='GET', payload=None, headers=None):
+        connection = http.client.HTTPConnection('127.0.0.1', self.httpd.server_port, timeout=3)
+        body = None if payload is None else json.dumps(payload)
+        connection.request(method, path, body=body, headers=headers or {})
+        response = connection.getresponse()
+        data, response_headers = response.read(), dict(response.getheaders())
+        status = response.status
+        connection.close()
+        return status, data, response_headers
+
+    def login(self):
+        status, _, headers = self.request('/auth/session', method='POST', payload={'token': self.config.token})
+        self.assertEqual(status, 200)
+        cookie = headers['Set-Cookie']
+        for attribute in ('HttpOnly', 'Secure', 'SameSite=Lax', 'Path=/'):
+            self.assertIn(attribute, cookie)
+        return cookie.split(';', 1)[0]
+
+    def test_anonymous_page_assets_and_api_are_protected(self):
+        with patch.object(server.demo, 'research') as research:
+            for path in ('/', '/assets/app.js', '/api/research', '/api/journey', '/api/findings/BOOTCAMP'):
+                status, body, headers = self.request(path)
+                self.assertEqual(status, 401, path)
+                self.assertNotIn(b'DEMO PRIVADA', body)
+                self.assertNotIn(b'FRONTEND PRIVADO', body)
+                self.assertIn('no-store', headers['Cache-Control'])
+            research.assert_not_called()
+        self.assertEqual(self.request('/healthz')[:2], (200, b'ok'))
+        self.assertEqual(self.request('/auth/bootstrap.js')[0], 200)
+
+    def test_session_opens_page_and_api_but_never_corpus_files(self):
+        cookie = self.login()
+        status, body, _ = self.request('/', headers={'Cookie': cookie})
+        self.assertEqual(status, 200)
+        self.assertIn(b'DEMO PRIVADA', body)
+        self.assertIn(b'/auth/bootstrap.js', body)
+        self.assertEqual(self.request('/assets/app.js', headers={'Cookie': cookie})[0], 200)
+        with patch.object(server.demo, 'research', return_value={'protected': True}):
+            status, body, _ = self.request('/api/research', headers={'Cookie': cookie})
+            self.assertEqual(status, 200)
+            self.assertTrue(json.loads(body)['protected'])
+        for path in ('/recursos/oficiales/data/medium/quipus.sqlite', '/assets/%2e%2e/%2e%2e/private'):
+            self.assertEqual(self.request(path, headers={'Cookie': cookie})[0], 404)
+
+    def test_wrong_origin_token_and_query_do_not_open_session_or_leak_logs(self):
+        status, _, _ = self.request('/auth/session', method='POST', payload={'token': self.config.token},
+                                    headers={'Origin': 'https://otro-sitio.example'})
+        self.assertEqual(status, 403)
+        self.assertEqual(self.request('/auth/session', method='POST', payload={'token': 'incorrecto'})[0], 401)
+        self.assertEqual(self.request('/?token=' + self.config.token)[0], 401)
+        self.assertNotIn(self.config.token, self.logs.getvalue())
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { ArrowDown, Check, ChevronRight, GitBranch, Plus } from 'lucide-react';
+import { ArrowDown, ChevronRight, GitBranch, Plus } from 'lucide-react';
 import { fmt } from './components';
 import { Bars, Choices, Stat, StorySection, Takeaway, Unavailable } from './Story';
 import type { JourneyData } from './journey';
+import Conclusions from './Conclusions';
 
 export default function ResearchChapters({ chapter, data, error }: { chapter: string; data: JourneyData | null; error: string }) {
   switch (chapter) {
@@ -12,7 +13,7 @@ export default function ResearchChapters({ chapter, data, error }: { chapter: st
     case 'corpus': return <Corpus/>;
     case 'contrastes': return <Contrasts/>;
     case 'redes': return <Networks/>;
-    case 'revalidacion': return <Revalidation/>;
+    case 'revalidacion': return <Revalidation data={data} error={error}/>;
     default: return null;
   }
 }
@@ -188,7 +189,7 @@ function Networks(){
   </>;
 }
 
-function Revalidation(){
+function Revalidation({ data, error }: { data: JourneyData | null; error: string }){
   const [profile,setProfile]=useState(0);
   const [tree,setTree]=useState(0);
   const [reveal,setReveal]=useState(false);
@@ -207,9 +208,8 @@ function Revalidation(){
     <StorySection chapter="revalidacion" index={2} title="La materia ofrecía una comprobación independiente." question="La auditoría precisó el alcance de la grilla y comparó políticas de terminación. U significa sin acabado, no roto ni desconocido: se conserva en la sensibilidad mostrada." source={['H-015','H-016']}>
       <div className="exhibit"><Choices items={['Longitud de cuerdas','Altura y tipo de nudo','Canutos de Pisco']} value={physics} onChange={setPhysics} label="Evidencia física revisada"/><div className="result-panel"><Stat value={physical[physics].value} label={physical[physics].label} note={physical[physics].effect}/><p aria-live="polite">{physical[physics].text}</p></div></div>
     </StorySection>
-    <StorySection chapter="revalidacion" index={3} title="Conservamos las relaciones y sus límites." question="El resultado del recorrido no es un diccionario descifrado. Es un conjunto de relaciones que se pueden inspeccionar, reproducir y volver a cuestionar." source={['H-013','H-014','H-015']}>
-      <div className="conclusion-list"><div><Check size={22}/><p>Hay órdenes, cuentas, plantillas y algunas conexiones entre piezas que superan sus controles documentados.</p></div><div><Check size={22}/><p>Los controles también identificaron roturas, sesgos de catálogo, coincidencias fáciles y afirmaciones demasiado generales.</p></div><div><GitBranch size={22}/><p>El significado histórico de las categorías y una validación independiente fuera del corpus siguen abiertos.</p></div></div>
-      <Takeaway title="La evidencia queda abierta a revisión.">Cada capítulo enlaza los hallazgos originales y sus instrucciones de reproducción. Los tamaños de muestra cambian según la pregunta; no los presentamos como si fueran una única prueba.</Takeaway>
+    <StorySection chapter="revalidacion" index={3} title="Estos son los hallazgos más importantes del recorrido." question="El balance final tiene resultados concretos: relaciones compatibles con Huánuco, operaciones comprobables, conexiones entre piezas y mediciones físicas que conservan su señal. Sus alcances son distintos y los dejamos explícitos." source={['H-008','H-010','H-012','H-014','H-015','H-016']}>
+      <Conclusions data={data} error={error} extended/>
     </StorySection>
   </>;
 }

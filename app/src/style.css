@@ -461,6 +461,22 @@ details p { font-size: 14px; margin-top: 12px; }
 .related-test-dots i { width: 14px; height: 14px; background: #647b4e; border-radius: 2px; }
 .related-test-row > strong { font-size: 22px; font-weight: 500; text-align: right; }
 .related-test-total { margin: 24px 0 0; padding: 17px 19px; border-left: 3px solid #647b4e; background: #edf1e4; }
+.findings-summary { display: flex; flex-direction: column; gap: 30px; min-width: 0; }
+.conclusion-answer { padding: 26px; background: #edf1e4; border-left: 4px solid #647b4e; }
+.conclusion-answer h3 { font-size: 25px; line-height: 1.4; margin-top: 12px; }
+.conclusion-answer p, .conclusion-finding p, .conclusion-next p { margin-top: 15px; font-size: 16px; line-height: 1.8; }
+.conclusion-finding { padding-bottom: 28px; border-bottom: 1px solid var(--line); min-width: 0; }
+.conclusion-finding h3 { font-size: 22px; line-height: 1.4; }
+.conclusion-finding .source-links, .conclusion-next .source-links { margin-top: 18px; }
+.conclusion-finding .caption { font-size: 13px; }
+.conclusion-evidence { margin-top: 22px; }
+.conclusion-evidence tbody th { font-weight: 500; background: transparent; }
+.conclusion-evidence td { font-variant-numeric: tabular-nums; }
+.conclusion-limits { padding: 25px 27px; background: #f3eade; color: #65482e; }
+.conclusion-limits ul { padding-left: 21px; margin: 16px 0 0; }
+.conclusion-limits li { font-size: 16px; line-height: 1.8; margin-top: 17px; }
+.conclusion-limits li:first-child { margin-top: 0; }
+.conclusion-next { padding: 24px 0 0; }
 @media(max-width: 760px) {
   .view-switch { flex-direction: row; flex-wrap: wrap; margin-top: 22px; }
   .motif-diagram { gap: 14px; padding-left: 4px; padding-right: 4px; }
@@ -469,4 +485,6 @@ details p { font-size: 14px; margin-top: 12px; }
   .related-test-row > span { grid-column: 1; grid-row: 1; }
   .related-test-dots { grid-column: 1; grid-row: 2; }
   .related-test-row > strong { grid-column: 2; grid-row: 1 / span 2; }
+  .conclusion-answer, .conclusion-limits { padding: 21px; }
+  .conclusion-answer h3 { font-size: 22px; }
 }

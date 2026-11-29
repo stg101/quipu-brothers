@@ -23,6 +23,10 @@ npm run build      # Tipado y compilación de React
 npm run preview    # Vista local de la compilación, con la misma API
 ```
 
+### Alojamiento de la demo completa
+
+La preparación de Cloud Run está en [`../infra/README.md`](../infra/README.md). El contenedor sirve el frontend compilado y esta misma API Python. El corpus se monta desde un bucket privado y se copia a archivos efímeros de solo lectura; la página y `/api/*` exigen una sesión creada a partir de un enlace secreto con vencimiento. La imagen Docker no incluye los SQLite/CSV originales. Los comandos locales de esta página mantienen su comportamiento para trabajar en el equipo.
+
 ### Recorrido explicativo y presentación
 
 El punto de entrada es `Algoritmo Detalle.md`, referencia principal del equipo. La narrativa sigue la lógica de las preguntas; **no reconstruye el orden real de ejecución**. El botón «Presentación breve» limita la navegación a cuatro capítulos; «Recorrido completo» conserva once, incluidos los ejemplos y operaciones de H-001–H-015.
@@ -35,14 +39,14 @@ El punto de entrada es `Algoritmo Detalle.md`, referencia principal del equipo. 
 | Leer el modelo completo | Bootcamp + H-016 | Servicios estatales, seis categorías locales y síntesis terminal; relaciones a escala libre; discrepancia 4000/3880/4028 y espaciado ilustrativo. |
 | Revisar los datos | H-002, H-003, H-016 | Alertas de rotura/codificación, ancho vs. hueco y universo Bootcamp 331/149 con denominadores por prueba. |
 | Contrastar las relaciones | H-010, H-016 | Cada categoría local y motivos estatales por separado; tolerancias, cohortes y nulos; corrección del vector H6; color, geografía y geometría no confirmados. |
-| Delimitar el avance | H-003, H-015, H-016 | 21/154 contrastes de cuatro familias correlacionadas; Top 5 descriptivo sin nuevo ranking; convergencia parcial y límites semánticos. |
+| Resultados y conclusiones | H-003, H-015, H-016 | 21/154 contrastes de cuatro familias correlacionadas; Top 5 descriptivo sin nuevo ranking; convergencia parcial y cierre explícito con cuatro relaciones numéricas, orden local corregido y límites semánticos. |
 | Explorar los parecidos | H-001 | Barrido global de 52 coincidencias, controles por orden y explicación monótona; universo distinto de Bootcamp. |
 | Reunir las señales | H-003–H-004 | Top 5 histórico y sensibilidad a la dirección de nudos. |
 | Seguir las cuentas | H-004–H-005 | Cabeceras de QU0184, resumen interno de QU0244 y vínculo interquipu no confirmado. |
 | Ampliar la búsqueda | H-006–H-009 | Deducciones, contabilidad, gramática posicional de color y plantillas. |
 | Volver a contrastar | H-010–H-011 | Pares y bordes, descarte antiguo del orden explícitamente corregido, control por tipo de nudo. |
 | Conectar los registros | H-012 | Redes y pares entre colecciones, distinguiendo redescubrimientos de resultados nuevos. |
-| Revalidar lo encontrado | H-013–H-016 | Top Cords, árboles y física corregida: 154/184 en longitud, 93/98 en altura; U sin acabado se conserva. |
+| Revalidar lo encontrado | H-013–H-016 | Top Cords, árboles y física corregida: 154/184 en longitud, 93/98 en altura; U sin acabado se conserva. Cierre con cinco hallazgos principales y sus evidencias concretas. |
 
 Los controles de «Contrastar las relaciones» leen `H-016/datos/resumen_multiplicidad_154.csv`, sin calcular p en el navegador ni elegir solo tolerancias positivas. Incluyen las condiciones que no pasan (por ejemplo, pareja extrema al 5 % en todas las fichas: Holm-154=0,127). La composición y el orden intragrupo son preguntas diferentes; un nulo que conserva la propiedad puede ser invariante. El error de tolerancia tampoco es idéntico en los módulos20 y21. Esquemas normalizados están rotulados como ilustraciones; no representan mediciones ni nuevos ejemplos arqueológicos.
 
@@ -53,6 +57,10 @@ Los controles de «Contrastar las relaciones» leen `H-016/datos/resumen_multipl
 La demo se entiende sin abrir el repositorio. Los archivos y códigos de análisis quedan como respaldo en las fuentes. El hilo visible es: un ejemplo concreto despierta una pregunta; mostramos qué relación sugiere, cómo la pusimos a prueba y qué permite concluir. Las cantidades del modelo aparecen con etiquetas, su suma y el factor que explica las proporciones. Los cambios de escala parten de esas cantidades, y los ejemplos modificados se rotulan como ilustrativos.
 
 Los términos técnicos se explican cuando son necesarios; fórmulas y detalles de corrección quedan en desplegables. Los resultados negativos y las correcciones conservan la misma visibilidad narrativa que los positivos.
+
+### Conclusiones explícitas
+
+Ambos recorridos terminan con un balance autocontenido. La vista breve añade «Conclusiones sobre el modelo»: cuatro relaciones con conteos observados, esperados y condiciones; el orden local corregido; negativos y límites; y el papel exploratorio de las cinco piezas priorizadas. El recorrido completo amplía ese mismo cierre con cuentas verificables (QU0333 y el redescubrimiento de QU0131), conexiones entre piezas (Puruchuco e Incahuasi) y sensibilidad física. Se distingue redescubrimiento de un resultado nuevo, conteo descriptivo de inferencia y regularidad numérica de identificación histórica. No hay nuevos análisis ni cambios de resultados en este resumen.
 
 ### Gráficos para explicar la comparación
 
