@@ -33,17 +33,17 @@ for ci,dr in cur.execute("SELECT CORD_ID,DIRECTION FROM okr_knot"):
 
 rows=cur.execute(
  "SELECT quipu_id,record_index,cord_id,total_value,color_pattern,okr_group_id,group_spacing_cm,"
- "okr_level,parent_cord_id,value_status,recorded_order FROM cord WHERE record_index=1 "
+ "okr_level,parent_cord_id,value_status,recorded_order,okr_classification FROM cord WHERE record_index=1 "
  "ORDER BY quipu_id,okr_level,recorded_order,cord_id").fetchall()
 Q=defaultdict(lambda:{"L1":[],"L2":[],"T":[]})
-for q,rec,cid,val,col,grp,sp,lvl,par,vs,ro in rows:
+for q,rec,cid,val,col,grp,sp,lvl,par,vs,ro,cls in rows:
     ci=cid_int(cid)
-    d=dict(ci=ci,val=val,col=col,grp=grp,sp=sp,lvl=lvl,par=par,vs=vs,ro=ro,
+    d=dict(ci=ci,val=val,col=col,grp=grp,sp=sp,lvl=lvl,par=par,vs=vs,ro=ro,cls=cls,
            attach=attach.get(ci),term=term.get(ci),kdir=(knot[ci].most_common(1)[0][0] if knot.get(ci) else None),
            hasknot=ci in hasknot,length=cordlen.get(ci))
     if lvl==1: Q[q]["L1"].append(d)
     elif lvl==2: Q[q]["L2"].append(d)
-    elif lvl<0: Q[q]["T"].append(d)
+    if cls=="T" or lvl<0: Q[q]["T"].append(d)
 
 def frac_broken(L1):
     b=sum(1 for c in L1 if c["term"]=="B"); return b/len(L1) if L1 else 1.0
@@ -138,42 +138,42 @@ if total_nonround:
     W(f"  - de ellas en color raro (<=20% del quipu): {contrast_hits} ({contrast_hits/total_nonround*100:.1f}%); en ultimo 20% del quipu: {end_hits} ({end_hits/total_nonround*100:.1f}%)")
 
 # ================= 6B.2 =================
-W("\n## 6B.2 — Top Cords (okr_level<0) y cuerdas intactas no_knots\n")
-Tquipus=[q for q,dd in Q.items() if dd["T"]]
-W(f"- Quipus con top cords (okr_level<0): **{len(Tquipus)}** (total T: {sum(len(Q[q]['T']) for q in Tquipus)})")
-W("\n| quipu | #T | T=Σgrupo(±1) | T=Σtotal L1(±1) | T=Σcolor(±1) | no-suma |")
+W("\n## 6B.2 — Top Cords (okr_classification='T' o okr_level<0) y cuerdas intactas no_knots\n")
+Tquipus=[q for q,dd in sorted(Q.items()) if dd["T"]]
+W(f"- Quipus con top cords (okr_classification='T' o okr_level<0): **{len(Tquipus)}** (total T: {sum(len(Q[q]['T']) for q in Tquipus)})")
+W("  *(Nota metodológica corregida: en Open Quipu las Top Cords llevan su propio `okr_group_id` unitario adyacente `recorded_order = min_ord-1` o `max_ord+1` al grupo colgante que resumen, nunca el mismo `okr_group_id`; además 116 Top Cords tienen `okr_level=1, okr_classification='T'`. Ver análisis completo y control nulo en `analisis/19_m6_topcords_arboles_y_constructivo.py` / `H-013`.)*")
+W("\n| quipu | #T con val | T=Σgrupo ady.(±0) | T=Σtotal L1(±1) | T=Σcolor(±1) | no-suma |")
 W("|---|---|---|---|---|---|")
-def perm_sum_null(L1vals, targets, k_obs, nperm=500):
-    base=[v for v in L1vals if v is not None]
-    hits=0
-    for _ in range(nperm):
-        random.shuffle(base)
-        # suma de prefijos arbitrarios no aplica; usamos: cuantos targets coinciden con suma de alguna ventana contigua de tam fijo? simplificado
-        pass
-    return None
 Tverified=[]
+tot_adj_exact=0
 for q in Tquipus:
-    dd=Q[q]; L1=dd["L1"]; Ts=[t for t in dd["T"] if t["val"]]
+    dd=Q[q]
+    pends=[c for c in dd["L1"] if c["cls"] not in ("T","M","K") and (c["grp"] or 0)>0]
+    Ts=[t for t in dd["T"] if t["val"] and t["val"]>0]
     if not Ts: continue
-    gs=groups_of(L1)
-    gsum={}
-    for gi,(aa,bb) in enumerate(gs):
-        key=L1[aa]["grp"]
-        gsum[key]=sum(v for v in (c["val"] for c in L1[aa:bb]) if v is not None)
-    totL1=sum(v for v in (c["val"] for c in L1) if v is not None)
+    gm=defaultdict(list)
+    for c in pends: gm[c["grp"]].append(c)
+    grps=[]
+    for gid,arr in gm.items():
+        if len(arr)<2: continue
+        ords=[c["ro"] for c in arr if c["ro"] is not None]
+        if not ords: continue
+        grps.append((min(ords), max(ords), sum(c["val"] for c in arr if c["val"] is not None)))
+    totL1=sum(c["val"] for c in pends if c["val"] is not None)
     colsum=defaultdict(int)
-    for c in L1:
+    for c in pends:
         if c["val"]: colsum[colbase(c["col"])]+=c["val"]
     cg=ct=cc=cn=0
     for t in Ts:
         matched=False
-        if t["grp"] in gsum and abs(t["val"]-gsum[t["grp"]])<=1: cg+=1; matched=True
-        if abs(t["val"]-totL1)<=1: ct+=1; matched=True
+        if t["ro"] is not None and any(t["ro"] in (mn-1, mx+1) and t["val"]==gs for mn,mx,gs in grps):
+            cg+=1; tot_adj_exact+=1; matched=True
+        if totL1>0 and abs(t["val"]-totL1)<=1: ct+=1; matched=True
         if any(abs(t["val"]-s)<=1 for s in colsum.values() if s>0): cc+=1; matched=True
         if not matched: cn+=1
     W(f"| {q} | {len(Ts)} | {cg} | {ct} | {cc} | {cn} |")
     if cg+ct>0: Tverified.append(q)
-W(f"\n- Quipus con sumacion T verificada (Locke clasico, T=Σgrupo o Σtotal): **{len(Tverified)}** -> {Tverified}")
+W(f"\n- Quipus con sumación T adyacente verificada (Locke clásico, T=Σgrupo adyacente exacto o Σtotal): **{len(Tverified)}** ({tot_adj_exact} Top Cords exactas adyacentes; detalle limpio U1 y nulo permutacional en `H-013`) -> {Tverified}")
 
 # no_knots
 W("\n### Cuerdas L1 intactas sin nudos (no_knots)\n")

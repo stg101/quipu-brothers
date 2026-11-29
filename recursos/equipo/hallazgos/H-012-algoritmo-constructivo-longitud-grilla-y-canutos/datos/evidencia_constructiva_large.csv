@@ -1,7 +1,0 @@
-prueba,quipus_evaluados,quipus_positivos,porcentaje,magnitud_efecto,p_valor_binomial
-Pre-instalacion cuerdas cero (CORD_LENGTH anudadas < sin_nudos intactas),174,150,86.2%,-4.07 cm,8.985e-24
-"Acortamiento progresivo por magnitud (r(log10(valor), CORD_LENGTH) < 0)",306,191,62.4%,tendencia negativa intra-quipu,8.229e-06
-Control: longitud en padres con subsidiarias vs sin subsidiarias,163,68,41.7%,sin pre-alargamiento por subsidiarias,0.9860
-Grilla posicional en cluster unico: Decenas (10..90) arriba de Unidades (1..9),156,147,94.2%,mean AUC = 0.9047 (93 con AUC>=0.95),1.389e-33
-Grilla posicional en cluster unico: Centenas (100..900) arriba de Decenas (10..90),46,45,97.8%,mean AUC = 0.9189,6.679e-13
-Empaquetado fisico con canutos tricolores en QU0368 (Valle de Pisco),1,1,100.0%,24 canutos x 4..4 cuerdas = 96 cuerdas (8.42 cm),descriptivo_exacto
