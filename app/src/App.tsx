@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, GitBranch } from 'lucide-react';
 import { KnotLogo, Modal, type Research } from './components';
 import { chapters, chapterForView, presentationRoute, type JourneyData } from './journey';
@@ -8,6 +8,7 @@ import ResearchChapters from './ResearchChapters';
 import BootcampChapters from './BootcampChapters';
 import Yupana from './yupana/Yupana';
 import ContinueScroll from './ContinueScroll';
+import SiteNav from './SiteNav';
 const MarkdownDocument = lazy(() => import('./MarkdownDocument'));
 
 function chapterFromHash() {
@@ -23,6 +24,7 @@ export default function App() {
   const [readingState, setReadingState] = useState<{ chapter: string; section: number } | null>(null);
   const [scrollStep, setScrollStep] = useState(0);
   const headerRef = useRef<HTMLElement>(null);
+  const pendingEnd = useRef<string | null>(null);
   const [data, setData] = useState<Research | null>(null);
   const [journey, setJourney] = useState<JourneyData | null>(null);
   const [error, setError] = useState('');
@@ -39,6 +41,11 @@ export default function App() {
   const visibleIndex = visibleChapters.findIndex(item => item.id === chapter.id);
   const next = visibleChapters[visibleIndex + 1];
   const previous = visibleChapters[visibleIndex - 1];
+  useLayoutEffect(() => {
+    if (pendingEnd.current !== chapter.id) return;
+    pendingEnd.current = null;
+    window.scrollTo({top:window.document.documentElement.scrollHeight,behavior:'instant'});
+  }, [chapter.id]);
   function switchView(short: boolean) {
     setPresentation(short);
     const url = new URL(location.href);
@@ -138,10 +145,11 @@ export default function App() {
     return () => controller.abort();
   }, [source]);
 
-  function navigate(next: number) {
+  function navigate(next: number, landing: 'start' | 'end' = 'start') {
+    pendingEnd.current = landing === 'end' ? chapters[next].id : null;
     history.pushState({}, '', `#${chapters[next].id}`);
     setIndex(next);
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (landing === 'start') window.scrollTo({ top: 0, behavior: 'instant' });
     window.document.getElementById('main')?.focus({ preventScroll: true });
   }
 
@@ -161,11 +169,12 @@ export default function App() {
       <div className="side-bottom"><GitBranch size={23} strokeWidth={1.4}/><p>Orden explicativo.<br/>No cronología de trabajo.</p><span className="mono">QUIPU BROTHERS · 2026</span></div>
     </aside>
     <main id="main" tabIndex={-1}>
-      <header className="topbar" ref={headerRef}>
+      <header className="topbar site-header" ref={headerRef}>
         <div className="reading-context"><span className="mono">{String(visibleIndex+1).padStart(2,'0')} · {chapter.title}</span><strong>{readingTitle}</strong></div>
-        <div className="topbar-actions"><a href={`#${chapter.id}--sources`} aria-label="Ver las fuentes de este capítulo"><BookOpen size={17}/><span>Ver las fuentes</span></a><div className="topbar-yupana" title="Yupana · acompaña el desplazamiento"><Yupana compact stepKey={`scroll:${scrollStep}`}/></div></div>
+        <div className="topbar-actions"><SiteNav current="recorrido"/><a href={`#${chapter.id}--sources`} aria-label="Ver las fuentes de este capítulo"><BookOpen size={17}/><span>Ver las fuentes</span></a><div className="topbar-yupana" title="Yupana · acompaña el desplazamiento"><Yupana compact stepKey={`scroll:${scrollStep}`}/></div></div>
       </header>
       <article key={chapter.id} className="chapter" aria-labelledby="chapter-title">
+        {previous && <ContinueScroll direction="up" title={chapterForView(previous,presentation).title} onContinue={()=>navigate(chapters.indexOf(previous),'end')}/>}
         <div className="chapter-intro"><div className="eyebrow mono"><span className="accent-dot"/>CAPÍTULO {String(visibleIndex+1).padStart(2,'0')} · {chapter.period.toUpperCase()}</div><h1 id="chapter-title">{chapter.heading}</h1><p className="chapter-lead">{chapter.intro}</p><a className="start-reading" href={`#${chapter.id}--0`}><ArrowDown size={18}/>Seguir el razonamiento</a></div>
         <nav className="chapter-contents" aria-label="Partes de este capítulo">{chapter.sections.map((section,i)=><a href={`#${chapter.id}--${i}`} key={section} className={reading===i?'current':''} aria-current={reading===i?'location':undefined}><span>{String(i+1).padStart(2,'0')}</span>{section}</a>)}</nav>
         {chapter.id==='huanuco'?<HuanucoChapter data={data} error={error}/>:['modelo','patrones','alcance'].includes(chapter.id)?<BootcampChapters chapter={chapter.id} data={journey} error={journeyError}/>:<ResearchChapters chapter={chapter.id} data={journey} error={journeyError}/>}

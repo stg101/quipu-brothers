@@ -1,0 +1,22 @@
+{
+  "estado": "Nueva búsqueda exploratoria declarada después de26-31; no validación independiente ni sustitución delTop5",
+  "seed": 2026112932,
+  "B": 39999,
+  "enmienda_resolucion": "Tras corrida pilotoB4999 se observó el piso:con288 pruebas individuales por nulo,Holm inicial mínimo0.0576 yBY mínimo0.3595. B39999 permite ambos umbrales5% (mínimoBY≈0.04494). Se fija eseB para TODAS las fichas/ambos nulos,no se detiene cuando aparezca significación. Se conserva piloto en/tmp/quipu-busqueda-ampliada-piloto. No se añaden hipótesis/tolerancias. Semillas independientes por índice de ficha y nulo (SeedSequence[seed,index,null_index]) para reproducibilidad independiente de concurrencia/chunk; el cambio de flujo se declara y no supone que el piloto esté incluido como prefijo.",
+  "cohorte": "331 fichas del21; elegibilidad fija por grupos completos contiguos con>=4 cuerdas posibles por lado. Cohorte local secundaria del31 solo descriptiva.",
+  "segmentacion": "Todos los inicios,cortes y finales entre grupos válidos completos. No atravesar datos ausentes. >=4 cantidades positivas por lado,>=3 cantidades positivas distintas en la unión,>=1000 por lado.",
+  "balance_primario": 0.1,
+  "referencias": ["por_bloque", "suma_bloques", "L1_completas"],
+  "pasos": [1000,500],
+  "rejillas_denominadores": [100,200,400],
+  "referencia_cercana": "D=paso*floor(T/paso+0.5),D>=1000,|T-D|/D<=5%. Por_bloque infiere un D para cada lado; suma_bloques usaA+B para ambos;L1_completas requiere todas lasL1 observadas. No seleccionar otro múltiplo arbitrario ni ajustar cantidades.",
+  "aproximacion": "Distancia a la rejilla<=0.10 del ancho de celda:±0.1pp,±0.05pp,±0.025pp respectivamente. Residuo normalizado=distancia al entero de valor*denominador/D. Ningún catálogo de tasas particulares.",
+  "estadistico": "Por pieza y réplica,optimizar sobre TODOS los tramos y18 variantes. Orden lexicográfico: máxima menor fracción cercana entre los dos lados; en empate,mínima media de residuos normalizados de ambos lados. Ambos componentes se redondean a12 decimales antes de comparar. Sin candidato numérico,fracción=-1 y distancia=1. Umbral descriptivo de coincidencia:fracción>=0.60.",
+  "familias": ["reparto", "reparto_con_motivo_localizado"],
+  "motivos_localizados": "Dentro de la unión de los dos bloques:trío intragrupo con max/min-1<=10%;trío+mayor intragrupo con mismo margen y cuarto>=1.25*media;3pares consecutivos con error<=20% y medias distintas>=10%;H6 canónico de6grupos completos,rho>=0.85,en ambos sentidos. No sumar motivos como votos independientes. Registrar coordenadas y si cruzan el corte.",
+  "controles": "Dos nulos del28:valores conocidos mezclados con máscara fija y grupos completos entre posiciones de igual tamaño/máscara. En cada réplica repetir TODOS los tramos,referencias,rejillas y motivos; no trasladar los indicadores observados a las réplicas.",
+  "inferencia": "72 conteos agregados=18variantes*2familias*2nulos,además4 ómnibus=2familias*2nulos. Holm/BY sobre76, y sensibilidad conjunta añadiendo216 previos (292). P por pieza usa el óptimo de toda la búsqueda,incluido desempate;ajustesHolm/BY entre todas las piezas elegibles y ambas familias,dentro de cada nulo. No elegir el nulo más favorable; publicar invariancia y resultados separados. No interpretar p como probabilidad histórica.",
+  "sensibilidad_observada": "Sin nuevas p: repetir búsqueda con balance5/10/20% y fracciones mínimas50/60/75%. Conservar ejemplos exactos/aproximados y todos los negativos.",
+  "catalogo": "Testigos derivados por variante y familia, y óptimo por pieza. No inventarios públicos. Inspección física y cromática descriptiva posterior, sin añadir significación. Mantener evidencia parcial y clases de cobertura.",
+  "limites": "Fronteras de grupos registrados,no todos los cortes entre cuerdas;referencias tentativas,no poblaciones;familias correlacionadas;hipótesis adaptadas tras ver el corpus;controles dependen de intercambiabilidad. No asigna estatal/local ni oficios."
+}

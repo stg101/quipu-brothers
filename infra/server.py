@@ -93,6 +93,8 @@ def static_file(directory: Path, request_path: str) -> Path | None:
         # La aplicación usa anclas: no necesita servir index.html para rutas arbitrarias.
         if path in ('/', '/index.html'):
             candidate = directory / 'index.html'
+        elif path in ('/reto.html', '/slides.html', '/recorrido.html', '/metodologia.html'):
+            candidate = directory / path.lstrip('/')
         elif path.startswith('/assets/'):
             candidate = directory / path.lstrip('/')
         else:
@@ -171,7 +173,7 @@ class Handler(demo.Handler):
             return
         content_type = mimetypes.guess_type(resource.name)[0] or 'application/octet-stream'
         content = resource.read_bytes()
-        if resource.name == 'index.html':
+        if resource.name in ('index.html', 'reto.html', 'slides.html', 'recorrido.html', 'metodologia.html'):
             # También consume un enlace nuevo si el visitante ya tenía otra sesión.
             content = content.replace(b'</head>', b'<script src="/auth/bootstrap.js" defer></script></head>')
         self.respond(200, content, content_type)

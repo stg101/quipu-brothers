@@ -1,0 +1,19 @@
+{
+  "status": "Perfil descriptivo exploratorio de candidatos; no nuevo contraste de significación ni puntuación histórica validada",
+  "alcance_revisado": "El catálogo literal es una exploración secundaria, no el criterio principal de pertenencia. El módulo30 continúa la búsqueda de propiedades generales: repartos sencillos sin repetir tasas del ejemplo. El fracaso del catálogo no descarta esa característica.",
+  "cohort": "Las331 fichas conservadoras y las claves compartidas con14/20/21/27/28",
+  "blocks": "Indicador28: mínimo1000 por bloque, publicar tolerancias5 y10% sin elegir la que favorezca una pieza",
+  "existing_percentages": "Cruzar el indicador previo27 de porcentajes enteros con referencia en millares; no confundirlo con tasas propias del modelo",
+  "reference_units": "Unidades completas del27 (todas las L1 o grupo registrado) y cada uno de los dos bloques del mejor testigo28 con mínimo1000 y error<=10%. Cada unidad requiere>=4 cantidades positivas; no se busca otro bloque para mejorar las tasas. Extensión descriptiva del29, no incluida en los contrastes27/28.",
+  "budget_hypotheses": [1000,500],
+  "rounding": "D=paso*floor(T/paso+0.5), D>=1000 y distancia |T-D|/D<=5%. No ajustar cantidades; el presupuesto es inferido, no población conocida.",
+  "rate_catalog": "Cantidades de los23 servicios base del modelo divididas entre4000:1/1.5/3/3.75/5/6/10/12.5%. Es un catálogo de cuerdas, no de sumas de categorías.",
+  "proposed_catalog": "Añadir2.5% como propuesta de la consulta, etiquetada aparte: no está entre esas ocho tasas del modelo",
+  "tolerance_percentage_points": [0,0.25],
+  "profile_flag": "Al menos60% de cantidades positivas encajan y hay>=3 tasas distintas observadas. Publicar también fracción continua y denominador, sin transformar el indicador en probabilidad de pertenencia.",
+  "localization": "Presencia global por pieza y coincidencia dentro de los mismos bloques son columnas distintas. Para 'mismo tramo' la unidad porcentual completa debe estar íntegramente contenida en la unión de ambos bloques, sin usar otras cuerdas.",
+  "other_indicators": "H6 corregido, tríos iguales, trío+mayor, tres pares y pareja de extremo tomados de las corridas auditadas. Registrar NE (no evaluable) distinto de NO.",
+  "dependence": "Porcentajes, múltiplos y denominadores redondeados comparten datos; triples y trío+mayor se solapan. No sumar todas las columnas como votos independientes. La convergencia del25 no valida este nuevo perfil.",
+  "output": "Matriz completa privada en/tmp; tabla pública de candidatos de bloques o Top5 con indicadores derivados, sin cuerdas ni inventarios. No modifica el Top5 ni las conclusiones de la demo.",
+  "next_validation": "Para declarar un clasificador o arquitectura del modelo, repetir la selección entera (bloques, denominadores, porcentajes y combinación) en nulos conjuntos que conserven dependencias; calibrar antes de usar un ranking único."
+}

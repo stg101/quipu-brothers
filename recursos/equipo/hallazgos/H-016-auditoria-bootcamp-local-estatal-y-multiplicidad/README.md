@@ -33,10 +33,12 @@ Al contrastar sistemáticamente nuestro pipeline previo frente a la exposición 
 
 Tabla completa en [`datos/matriz_cobertura_bootcamp.csv`](./datos/matriz_cobertura_bootcamp.csv).
 
+La [revisión integral posterior](../../notas/cobertura-integral-del-modelo.md) conserva esta auditoría y distingue lo probado de las combinaciones aún pendientes. Spearman sobre seis sumas compara el orden de sus tamaños; no identifica las seis ocupaciones ni demuestra su orden semántico. Cambiar cantidades de ejecución puede alterar ese orden de tamaños sin cambiar el orden de categorías propuesto por la referencia.
+
 | Tramo / concepto en `Algoritmo Detalle.md` | Prueba formal | Resultado principal | Veredicto |
 | --- | --- | --- | --- |
 | Sumas `4 000` / `3 880` / `4 028` y espaciado ilustrativo | `analisis/22` | `3 880` literal (brecha `120` sin imputar); `4 028` en 26 `L1` del CSV; `0/7` huecos medidos | Auditado sin imputar |
-| Orden de 6 categorías locales (`H6 = [360, 440, 240, 180, 40, 120]`) | `analisis/14` (corregido) | `27` a `rho >= 0.85` (vs `8.39` máscara) y `6` a `rho >= 0.95` (vs `1.00`), **`p_R6A = 0.036`** en ambos | Compatible agregado (corrige `p = 0.144`) |
+| Perfil ordinal de seis magnitudes (`H6 = [360, 440, 240, 180, 40, 120]`); no categorías identificadas | `analisis/14` (corregido) | `27` a `rho >= 0.85` (vs `8.39` máscara) y `6` a `rho >= 0.95` (vs `1.00`), **`p_R6A = 0.036`** en ambos | Compatible agregado (corrige `p = 0.144`) |
 | Artesanos (`40-40-40`, triple aprox. igual) | `analisis/20` + `24` | Agrupación exacto: `34/296` vs `12.53` (`22/142` vs `6.30` prot.); orden intragrupo exacto: `34` vs `23.85` (**`Holm-154 = 0.0308`**) | Compatible agregado |
 | Productores (`40-40-40-60`, trío igual + mayor y `[1,1,1,1.5]`) | `analisis/20` + `24` | Trío+mayor agrupación: `32/273` vs `17.49` (10%), `50` vs `30.88` (20%), prot. exacto `12/138` vs `3.99`; `[1,1,1,1.5]` solo 20% `23/273` vs `10.93` (**`Holm-154 = 0.0308`**) | Compatible agregado (mostrar todas las tol.) |
 | Extractores (`[2,1,2,1]` y razón libre repetida) | `analisis/20` + `24` | `[2,1,2,1]` exacto `0/273`; tol. 20% `8` vs `5.44` (`p = 0.160`); razón repetida 10% `34` vs `32.91` (`p = 0.444`) | Sin exceso observado |

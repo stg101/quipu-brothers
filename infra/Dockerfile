@@ -2,7 +2,7 @@ FROM node:22-bookworm-slim AS frontend
 WORKDIR /build
 COPY app/package.json app/package-lock.json ./
 RUN npm ci
-COPY app/index.html app/tsconfig.web.json app/vite.config.mts ./
+COPY app/index.html app/reto.html app/recorrido.html app/metodologia.html app/slides.html app/yupana.html app/tsconfig.web.json app/vite.config.mts ./
 COPY app/src ./src
 RUN npm run build
 RUN mkdir -p dist/assets/licenses && \
@@ -16,7 +16,9 @@ RUN useradd --create-home --uid 10001 demo
 COPY --from=frontend /build/dist ./app/dist
 COPY app/demo/server.py ./app/demo/server.py
 COPY infra/server.py infra/auth-bootstrap.js ./infra/
+COPY README.md BASES.md AGENTS.md LICENSE ./
 COPY recursos/equipo/hallazgos ./recursos/equipo/hallazgos
+COPY recursos/equipo/notas ./recursos/equipo/notas
 COPY ["recursos/oficiales/Algoritmo.Bootcamp/Algoritmo Detalle.md", "./recursos/oficiales/Algoritmo.Bootcamp/Algoritmo Detalle.md"]
 USER 10001
 EXPOSE 8080

@@ -1,0 +1,19 @@
+{
+  "status": "Búsqueda descriptiva,no categorías ocupacionales ni significación nueva",
+  "tolerances": [
+    0,
+    0.1,
+    0.2
+  ],
+  "source": "Motivos20/21,más orden estatal descriptivo35",
+  "limits": [
+    "No usar score como probabilidad ni heredar p de cohorte331",
+    "Ventanas pueden ser partes de un grupo,no categorías completas",
+    "Pastores es proxy,hija240/40no consta en esa categoría delCSVmodelo",
+    "Cazadores aislados sin firma identificable",
+    "La cadena de seis roles locales permanece no identificada",
+    "Duplicados se conservan por ficha y resumen por q distinto"
+  ],
+  "sha256_medium": "68e521b04b7e2b97e17e0615b3e3f497d7a3ba9e4dbf9a83e755535ba4128404",
+  "sha256_large": "9db036c342c78f7edd6f63f40a511fa1ee5be9e8a141b5377fc4b6aa71e2df7f"
+}

@@ -1,0 +1,14 @@
+{
+  "status": "Exploratorio: segunda consulta sobre redondear al millar, fijada antes de inspeccionar esta corrida",
+  "B": 4999,
+  "seed": 2026112927,
+  "units": "L1 enteramente disponibles o grupos válidos completos dentro de las331 fichas del módulo21; al menos4 cantidades positivas; ceros explícitos no se confunden con NULL",
+  "reference_budget": "D=1000*floor(T/1000+0.5), sin cambiar T ni las partes. D>=1000. Presupuesto hipotético, no población conocida.",
+  "relative_gap": [0.02,0.05,0.1],
+  "grids_percent": [1,0.25],
+  "criterion": "Al menos60% de las cantidades positivas encajan EXACTAMENTE en la rejilla porcentual de D; al menos3 valores distintos. Reportar tanto cantidad de bloques como de quipus. Un quipu cuenta una vez aunque tenga muchos bloques.",
+  "null": "Mezclar positivos entre unidades de la misma clase (L1/grupos), número exacto de valores y orden de magnitud de la mediana positiva. Mantener número de partes y recomputar suma, millar cercano, distancia, diversidad y ajuste en cada réplica. Estratos de una sola unidad son invariantes para estas métricas; informar cuánto intercambio entre quipus existe.",
+  "inference": "Holm12 de esta consulta; publicar también Holm24 junto a los12 balances del módulo26. Exploración del mismo corpus, no validación histórica ni prueba frente a otros sistemas de redondeo.",
+  "equal_partitions": "Descriptivo: dividir la suma OBSERVADA en2/3/4/5/6/8/10 tramos contiguos exactamente iguales, con >=2 cuerdas por tramo. En L1 solo fronteras de grupos; en grupos fronteras de cuerdas. No redondear las sumas parciales ni probar subconjuntos arbitrarios. No asignar significación a este barrido ni confundir categorías contables con funciones estatal/local.",
+  "limits": ["Redondear puede fabricar comodidad aritmética; el control repite esa selección", "El control por tamaño y magnitud no controla todos los efectos de museo o archivo", "Varias unidades de un mismo quipu no son descubrimientos independientes", "Las sumas L1 pueden contar resumen y detalle juntos", "Coincidencia con una rejilla decimal no demuestra preferencia histórica por huarangas"]
+}

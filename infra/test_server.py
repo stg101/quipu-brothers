@@ -41,10 +41,18 @@ class AccessPrimitivesTest(unittest.TestCase):
             web = root / 'web'
             (web / 'assets').mkdir(parents=True)
             (web / 'index.html').write_text('frontend')
+            (web / 'reto.html').write_text('presentacion independiente')
+            (web / 'slides.html').write_text('presentacion de tres minutos')
+            (web / 'recorrido.html').write_text('recorrido original')
+            (web / 'metodologia.html').write_text('metodologia de desarrollo')
             (web / 'assets/app.js').write_text('javascript')
             (root / 'private.sqlite').write_text('private')
             (web / 'assets/linked').symlink_to(root / 'private.sqlite')
             self.assertEqual(server.static_file(web, '/'), web / 'index.html')
+            self.assertEqual(server.static_file(web, '/reto.html'), web / 'reto.html')
+            self.assertEqual(server.static_file(web, '/slides.html'), web / 'slides.html')
+            self.assertEqual(server.static_file(web, '/recorrido.html'), web / 'recorrido.html')
+            self.assertEqual(server.static_file(web, '/metodologia.html'), web / 'metodologia.html')
             self.assertEqual(server.static_file(web, '/assets/app.js'), web / 'assets/app.js')
             for path in ('/recursos/oficiales/data/medium/quipus.sqlite', '/assets/../../private.sqlite',
                          '/assets/%2e%2e/%2e%2e/private.sqlite', '/assets/linked', '/assets/%5cprivate', '/assets/%00'):
@@ -73,6 +81,10 @@ class PrivateHTTPTest(unittest.TestCase):
         web = Path(self.directory.name)
         (web / 'assets').mkdir()
         (web / 'index.html').write_text('<html><head></head><body>DEMO PRIVADA</body></html>')
+        (web / 'reto.html').write_text('<html><head></head><body>RETO INDEPENDIENTE</body></html>')
+        (web / 'slides.html').write_text('<html><head></head><body>SLIDES DE TRES MINUTOS</body></html>')
+        (web / 'recorrido.html').write_text('<html><head></head><body>RECORRIDO ORIGINAL</body></html>')
+        (web / 'metodologia.html').write_text('<html><head></head><body>METODOLOGIA DE DESARROLLO</body></html>')
         (web / 'assets/app.js').write_text('FRONTEND PRIVADO')
         self.config = server.AccessConfig('test-only-' + 'x' * 48, int(time.time()) + 3600)
         self.httpd = server.PrivateDemoServer(('127.0.0.1', 0), self.config, web)
@@ -109,7 +121,7 @@ class PrivateHTTPTest(unittest.TestCase):
 
     def test_anonymous_page_assets_and_api_are_protected(self):
         with patch.object(server.demo, 'research') as research:
-            for path in ('/', '/assets/app.js', '/api/research', '/api/journey', '/api/network-examples', '/api/findings/BOOTCAMP'):
+            for path in ('/', '/reto.html', '/slides.html', '/recorrido.html', '/metodologia.html', '/assets/app.js', '/api/research', '/api/journey', '/api/similarity-story', '/api/network-examples', '/api/findings/BOOTCAMP', '/api/findings/SIMILARES', '/api/findings/METODOLOGIA'):
                 status, body, headers = self.request(path)
                 self.assertEqual(status, 401, path)
                 self.assertNotIn(b'DEMO PRIVADA', body)
@@ -125,11 +137,28 @@ class PrivateHTTPTest(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertIn(b'DEMO PRIVADA', body)
         self.assertIn(b'/auth/bootstrap.js', body)
+        status, body, _ = self.request('/reto.html', headers={'Cookie': cookie})
+        self.assertEqual(status, 200)
+        self.assertIn(b'RETO INDEPENDIENTE', body)
+        self.assertIn(b'/auth/bootstrap.js', body)
+        status, body, _ = self.request('/slides.html', headers={'Cookie': cookie})
+        self.assertEqual(status, 200)
+        self.assertIn(b'SLIDES DE TRES MINUTOS', body)
+        self.assertIn(b'/auth/bootstrap.js', body)
+        for path, marker in [('/recorrido.html', b'RECORRIDO ORIGINAL'), ('/metodologia.html', b'METODOLOGIA DE DESARROLLO')]:
+            status, body, _ = self.request(path, headers={'Cookie': cookie})
+            self.assertEqual(status, 200)
+            self.assertIn(marker, body)
+            self.assertIn(b'/auth/bootstrap.js', body)
         self.assertEqual(self.request('/assets/app.js', headers={'Cookie': cookie})[0], 200)
         with patch.object(server.demo, 'research', return_value={'protected': True}):
             status, body, _ = self.request('/api/research', headers={'Cookie': cookie})
             self.assertEqual(status, 200)
             self.assertTrue(json.loads(body)['protected'])
+        with patch.object(server.demo, 'similarity_story', return_value={'n_vectors': 576}):
+            status, body, _ = self.request('/api/similarity-story', headers={'Cookie': cookie})
+            self.assertEqual(status, 200)
+            self.assertEqual(json.loads(body)['n_vectors'], 576)
         for path in ('/recursos/oficiales/data/medium/quipus.sqlite', '/assets/%2e%2e/%2e%2e/private'):
             self.assertEqual(self.request(path, headers={'Cookie': cookie})[0], 404)
 

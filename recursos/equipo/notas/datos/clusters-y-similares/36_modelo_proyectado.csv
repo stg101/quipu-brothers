@@ -1,0 +1,3 @@
+query,view,nearest,cluster,distance,rule
+MODELO_base23,estructura_exploratoria,QU0391,2,0.11129200997100444,cluster_del_vecino_mas_cercano_tras_ajuste
+MODELO_csv26,estructura_exploratoria,QU0391,2,0.10676446489526983,cluster_del_vecino_mas_cercano_tras_ajuste

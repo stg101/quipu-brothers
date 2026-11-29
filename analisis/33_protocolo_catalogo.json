@@ -1,0 +1,11 @@
+{
+  "estado": "Catálogo descriptivo posterior a32; no incorpora contrastes inferenciales nuevos",
+  "seleccion": "Candidatos del32 y comparaciones solicitadasQU0168/QU0120/QU0184/QU0109/QU0552/QU0150. Para cada familia elegir máxima cobertura,mínimo residuo y luego orden fijo de variante/índices; no cambiar testigo para mejorar anatomía. Los testigos de ambas familias pueden ser distintos y se etiquetan separados.",
+  "localizacion": "Recalcular ventanas de motivos dentro del testigo,publicar coordenadas y si atraviesan el corte. El perfilH6 dentro de la unión no implica pertenecer a un solo lado. Usar índices internos además del orden registrado por duplicados observados enQU0474.",
+  "anatomia": "Conteos derivados de colores completos,amarresR/V y girosS/Z con cobertura explícita. Otros códigos cuentan como desconocidos para esa variable,no como ausencia de construcción. HuecosSTART_POSITION-END_POSITION locales,comparación de máximo único;no evidencia estadística añadida.",
+  "subsidiarias": "Solo hijasL2 registradas y enlazadas al padreL1 del tramo. Igualdad suma requiere todas observadas y terminaciones utilizables;ausentes se etiquetan,no se imputan. Ausencia de hijas registradas no prueba ausencia física.",
+  "cierre": "Dos últimasL1 registradas,conocidas>=10 para evaluar pareja;publicar error y si se solapan con el tramo,sin convertir coexistencia en función histórica.",
+  "sensibilidad": "18 conteos observados:2 familias*balance5/10/20%*cobertura50/60/75%. Todos los tramos y18referencias del32.No p nuevas. Cohorte local secundaria del31 separada sin inferencia.",
+  "simulacion": "Diagnóstico posterior: repetir los mismos2000 casos y semilla del31,comparar detector exacto30 con ampliado32. Las tasas solo corresponden a esos generadores, no sensibilidad/especificidad histórica ni selección de una nueva regla.",
+  "privacidad": "Solo tablas escalares derivadas y esquemas SVG de sumas/repartos,no cuerdas crudas ni reconstrucciones de nudos. Detalle de anatomía en/tmp. Verificar hashes y óptimos contra calibración32 antes de publicar."
+}

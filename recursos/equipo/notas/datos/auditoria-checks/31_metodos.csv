@@ -1,0 +1,17 @@
+family,method,threshold,n,selected
+bootcamp154,p_raw,0.05,154,53
+bootcamp154,p_raw,0.1,154,61
+bootcamp154,p_holm,0.05,154,21
+bootcamp154,p_holm,0.1,154,27
+bootcamp154,p_bh,0.05,154,43
+bootcamp154,p_bh,0.1,154,48
+bootcamp154,p_by,0.05,154,36
+bootcamp154,p_by,0.1,154,37
+consultas216,p_raw,0.05,216,6
+consultas216,p_raw,0.1,216,18
+consultas216,p_holm,0.05,216,0
+consultas216,p_holm,0.1,216,0
+consultas216,p_bh,0.05,216,0
+consultas216,p_bh,0.1,216,0
+consultas216,p_by,0.05,216,0
+consultas216,p_by,0.1,216,0

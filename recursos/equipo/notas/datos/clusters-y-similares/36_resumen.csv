@@ -1,0 +1,3 @@
+view,n,K,method,silhouette,p_selection,null_silhouette_mean,ARI_mean,ARI_q025,ARI_q975,mask_silhouette,p_mask,B,stability_runs,p_holm2
+estructura,292,1,sin_particion_admisible,,1.0,0.23063393981116692,0.0,0.0,0.0,0.0,1.0,499,30,1.0
+con_construccion,292,2,average,0.376322831739241,0.006,0.1816618961166846,0.6792763837806732,0.2002726393780729,0.9715005857472662,0.06420880703103853,0.065,499,30,0.012

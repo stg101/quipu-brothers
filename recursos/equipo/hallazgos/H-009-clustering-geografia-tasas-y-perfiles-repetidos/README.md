@@ -68,3 +68,7 @@ Resumen estructurado en [`datos/resumen_clustering_geografia_perfiles.csv`](./da
 python3 analisis/09_clustering_geografia_y_tasas.py
 python3 analisis/10_contabilidad_restas_balances_periodos.py
 ```
+
+## Exploración complementaria 36/37
+
+Se ejecutaron [clusters, vecinos y analogías por categorías](../../notas/clusters-y-similares-ejecutados.md) con vectores parciales y cobertura explícita. Sus resultados descriptivos complementan este hallazgo; no sustituyen sus pruebas ni heredan sus p-valores. Las nuevas vecindades no son un Top 5 validado ni identificaciones de oficios.

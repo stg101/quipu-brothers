@@ -1,0 +1,61 @@
+/* Página única de metodología de desarrollo; sin sidebar ni recorrido cronológico. */
+.method-page { padding: 0 clamp(22px,5vw,80px); max-width: 1440px; margin: 0 auto; }
+.method-page main { margin: 0; padding: 0; max-width: none; }
+.method-page .method-topbar { min-height: 92px; }
+.method-topbar .brand { font-size: 22px; line-height: .95; }
+.method-topbar .brand svg { width: 32px; height: 41px; }
+.method-hero { padding: 65px 0 45px; border-bottom: 1px solid var(--line); }
+.method-hero h1 { margin-top: 25px; max-width: 950px; }
+.method-hero > p { margin-top: 25px; font-size: 20px; line-height: 1.75; color: var(--muted); max-width: 70ch; }
+.method-hero nav { display: flex; flex-wrap: wrap; gap: 13px 27px; margin-top: 30px; }
+.method-hero nav a { display: inline-flex; align-items: center; gap: 9px; font-size: 13px; color: #5a7049; }
+.method-section { padding: 50px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 155px; }
+.method-heading { display: flex; align-items: flex-start; gap: 17px; margin-bottom: 28px; }
+.method-heading > svg { flex-shrink: 0; margin-top: 5px; color: #77935e; }
+.method-heading p, .method-intro-copy { font-size: 16px; color: var(--muted); margin-top: 15px; }
+.method-directory { border: 1px solid var(--line); border-radius: 5px; background: #fffefa; padding: 5px 25px; }
+.method-directory > div { display: grid; grid-template-columns: minmax(240px,.9fr) minmax(0,1.2fr); gap: 27px; padding: 20px 0; border-bottom: 1px solid #e3e7db; }
+.method-directory > div:last-child { border-bottom: 0; }
+.method-directory > div > code { font: 12px 'IBM Plex Mono',monospace; color: #547241; overflow-wrap: anywhere; }
+.method-directory p { font-size: 14px; color: var(--muted); }
+.method-note { font-size: 13px; color: var(--muted); margin: 22px 0; max-width: 100ch; }
+.method-finding-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 35px; margin-bottom: 25px; }
+.method-save-flow, .method-trace { display: flex; align-items: center; gap: 10px 15px; flex-wrap: wrap; font-size: 12px; color: #657852; margin: 0 0 20px; }
+.method-save-flow strong, .method-trace strong { font-weight: 500; color: #425d31; }
+.method-finding-layout p { font-size: 15px; color: var(--muted); }
+.method-record-fields { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 22px; }
+.method-record-fields > span { font-size: 11px; padding: 6px 9px; background: #eef2e6; border: 1px solid #d8e0cb; border-radius: 3px; color: #62784f; }
+.method-file-card { padding: 23px; border: 1px solid var(--line); background: #f2f3ea; border-radius: 4px; min-width: 0; }
+.method-file-card > .mono { color: var(--muted); font-size: 10px; }
+.method-file-card pre { overflow-x: auto; font: 11px 'IBM Plex Mono',monospace; line-height: 2; margin: 19px 0; color: #577145; }
+.method-file-card p { font-size: 12px; }
+.method-statuses { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+.method-statuses span { padding: 6px 12px; font-size: 12px; border-radius: 20px; border: 1px solid #c5d3b4; color: #5f7950; }
+.method-statuses span:nth-child(1) { color: #8b693c; border-color: #d9c8ad; }
+.method-statuses span:nth-child(2) { color: #526f78; border-color: #becfd4; }
+.method-statuses span:nth-child(4), .method-statuses span:nth-child(5) { color: #78806f; border-color: #d4d9cd; }
+.method-privacy { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 23px; }
+.method-privacy > div { border-top: 3px solid #91a77b; padding: 18px 0; }
+.method-privacy > div:nth-child(2) { border-color: #ab936f; }
+.method-privacy > div:nth-child(3) { border-color: #a65b40; }
+.method-privacy .mono { font-size: 10px; color: var(--muted); }
+.method-privacy h3 { font-size: 22px; margin: 13px 0; }
+.method-privacy p { font-size: 14px; color: var(--muted); }
+.method-privacy-layers { background: #f0f2e9; border-radius: 4px; padding: 5px 25px; margin-top: 20px; }
+.method-privacy-layers > div { display: flex; align-items: flex-start; gap: 16px; padding: 23px 0; border-bottom: 1px solid #dce3d1; }
+.method-privacy-layers > div:last-child { border-bottom: 0; }
+.method-privacy-layers svg { flex-shrink: 0; color: #728d59; margin-top: 3px; }
+.method-privacy-layers h3 { font-size: 19px; }
+.method-privacy-layers p { font-size: 14px; color: var(--muted); margin-top: 10px; }
+.method-dev-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+.method-dev-grid > div { background: #fffefa; border: 1px solid var(--line); padding: 24px; border-radius: 4px; }
+.method-dev-grid h3 { font-size: 21px; }
+.method-dev-grid p { font-size: 14px; color: var(--muted); margin-top: 12px; }
+.method-trace { margin: 26px 0; }
+.method-documents { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 23px; margin: 26px 0; }
+.method-documents > div { border-top: 2px solid #a2b38b; padding-top: 18px; }
+.method-documents .mono { color: var(--muted); font-size: 10px; }
+.method-documents h3 { font-size: 21px; margin: 12px 0; }
+.method-documents p { font-size: 14px; color: var(--muted); }
+@media(max-width:800px) { .method-directory > div { grid-template-columns: 1fr; gap: 10px; } .method-finding-layout { grid-template-columns: 1fr; gap: 22px; } .method-privacy, .method-documents { grid-template-columns: 1fr; gap: 18px; } }
+@media(max-width:600px) { .method-hero { padding-top: 40px; } .method-hero > p { font-size: 17px; } .method-dev-grid { grid-template-columns: 1fr; } .method-heading { gap: 12px; } .method-heading > svg { width: 21px; } .method-directory { padding: 5px 20px; } }

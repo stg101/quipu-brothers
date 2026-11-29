@@ -1,0 +1,19 @@
+{
+  "estado":"Exploración nueva sobre vectores35;independiente de seleccionar semejantes aHuánuco",
+  "seed":2026112936,
+  "primary_features":["adjacent_pair_fraction","trio_fraction","trio_larger_fraction","state_pairs_fraction","mult10_fraction","color_switch_fraction","compound_color_fraction","color_ABAB4_fraction","subsidiaries_per_L1_recorded","parent_L2_equal_fraction","observed_gap_max_over_median"],
+  "excluded_fit":"H6 completo/parcial y orden estatal (referencias al modelo),extremos (cobertura reducida),ausencias,p-valores,Top5,tamaño absoluto,geografía,museo. R/V,TWIST solo sensibilidad.",
+  "support":"Para ajuste:>=3ventanas elegibles en proporciones locales,colorABAB;>=4colores/cantidades para fracciones generales;>=2relacionespadre-hijas;>=3huecos medidos;L1>=4para tasa deL2. Datos observados con menos soporte siguen exportados pero no usados en ajuste. Vecinos usan soporte>=1y muestran cobertura.",
+  "scaling":"Fracciones en[0,1];errores extremos/2;L2porL1=x/(1+x);prominenciahueco=log(x)/(1+log(x));H6=(rho+1)/2fuera deajuste. No estandarizar p ni imputarNA.",
+  "families":"Promediar diferencias absolutas entre rasgos compartidos de cada familia,y luego entre familias. Cada familia cuenta una vez. Distancia no necesariamente euclídea;usar average/complete,noWard.",
+  "duplicates":"De576fichas,571q distintos. Elegir representante por cantidad de familias/rasgos con soporte,luego cobertura numérica,luego índice menor;sin mirar valores o modelo. Mantener tabla de selección.",
+  "cohort":">=7/11rasgos y>=4familias;comparabilidad por pareja>=6rasgos y>=3familias. Quitar iterativamente mayor número de parejas no comparables;empates menor cobertura y luego índice mayor. Cohorte densa determinada solo por disponibilidad, no máximaclique ni género negativo para excluidos.",
+  "selection":"Average/complete,K2..8,tamaño mínimo8porgrupo. Elegir máxima silhouette;empates menorK y ordende método. Si ninguna solución admisible,registrar sinpartición. No forzar seis grupos.",
+  "ampliacion_descriptiva":"Tras observar que el mínimo8 excluía grupos6/7,se conservan todos los tamaños en el grid y se añade la mejor partición sin ese corte como exploratoria,sin p nueva ni sustituir prueba principal. Estabilidad y omisión de familias de esa partición se etiquetan separadas.",
+  "null":"499réplicas:permutar bloques de familias entre filas con idéntico patrón de disponibilidad de esa familia. Conserva máscaras,marginales y correlaciones intrafamilia;rompe enlaces entre familias. Volver a seleccionar método/K cada vez. No prueba inexistencia de tipos ni elimina estructura de unafamilia o documentación.",
+  "stability":"30submuestras80%,repitiendo selección;ARI con solución original restringida. Sensibilidad añadiendoR/V+TWIST en la misma cohorte y omitiendo cada familia con normalización entre familias restantes.",
+  "bias":"Silhouette de etiquetas observadas sobre distanciaHamming de máscaras,comparada con199mezclasdeetiquetas;diagnóstico de asociación con cobertura. ARI entre vistas y resúmenes de tamaño,museo/catálogo,observabilidad. No confundir asociación con causa histórica.",
+  "models":"Proyectar después de ajustar:referencia base23yCSV26. Numéricos/colores del modelo dados;sin geometría ilustrativa ni R/V/TWIST inferidos. No se fuerza H6=1 ni se incluye el modelo en seleccionarK.",
+  "neighbors":"Todas las piezas representantes,por vistas combinada,numérica,color,construcción,jerarquía,geometría. Publicar distancia y rasgos/familias compartidos,NA si no hay cobertura. Mínimos compartidos:combinada6/3familias,numérica3/2familias,color2,construcción2,jerarquía2,geometría1. Una distancia baja no es probabilidad histórica.",
+  "outputs":"Solo vectores/escalas derivadas,etiquetas,prototipos,vecinos y figuras agregadas;no tablas crudas. Semillas fijas,sin corpus modificado."
+}

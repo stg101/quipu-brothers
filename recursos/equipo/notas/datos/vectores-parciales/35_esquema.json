@@ -1,0 +1,83 @@
+{
+  "status": "Vectores descriptivos,no nuevos clusters ni pruebas de significación",
+  "features": {
+    "adjacent_pair_fraction": {
+      "family": "repeticion",
+      "definition": "Pares intragrupo,error simétrico<=10%,cantidades>=10"
+    },
+    "trio_fraction": {
+      "family": "repeticion",
+      "definition": "Tríos intragrupo,max/min-1<=10%,cantidades>=10"
+    },
+    "trio_larger_fraction": {
+      "family": "repeticion",
+      "definition": "Trío+mayor intragrupo,margen10%,cuarto>=1.25*media,en ambas orientaciones"
+    },
+    "state_pairs_fraction": {
+      "family": "pares",
+      "definition": "Ventanas6 con tres pares distintos;regla21,tolerancia20%"
+    },
+    "state_order_fraction": {
+      "family": "pares",
+      "definition": "Lo anterior y medias en orden mayor-menor-intermedio,o reversa;descriptivo sin contraste nuevo"
+    },
+    "start_pair_error": {
+      "family": "extremos",
+      "definition": "Error simétrico de las dos primeras cuerdas registradas,conocidas>=10"
+    },
+    "final_pair_error": {
+      "family": "extremos",
+      "definition": "Error simétrico de las dos últimas cuerdas registradas,conocidas>=10"
+    },
+    "mult10_fraction": {
+      "family": "reparto",
+      "definition": "Fracción de cantidades observadas>=10 que son múltiplos10;no etiqueta planificación"
+    },
+    "H6_full_rho": {
+      "family": "perfil",
+      "definition": "Máxima correlación ordinal de6sumas completas conH6,ambas orientaciones;no identifica categorías"
+    },
+    "H6_partial_rho": {
+      "family": "perfil",
+      "definition": "Máxima correlación en4/5posiciones conocidas de una ventana6,faltantes preservan lugar;no comparable directamente al perfil completo"
+    },
+    "color_switch_fraction": {
+      "family": "color",
+      "definition": "Cambios entre colores completos de cuerdas consecutivas;independiente del valor numérico"
+    },
+    "compound_color_fraction": {
+      "family": "color",
+      "definition": "Fracción de códigos completos con: o -;no significado semántico del color"
+    },
+    "color_ABAB4_fraction": {
+      "family": "color",
+      "definition": "Cuatro cuerdas consecutivas A-B-A-B con A!=B;descriptor sin contraste nuevo"
+    },
+    "attachment_R_fraction": {
+      "family": "construccion",
+      "definition": "R/(R+V) entre amarres registrados;otros códigos no equivalen aV"
+    },
+    "twist_S_fraction": {
+      "family": "construccion",
+      "definition": "S/(S+Z) del campoTWIST;no dirección de nudo"
+    },
+    "subsidiaries_per_L1_recorded": {
+      "family": "jerarquia",
+      "definition": "Número deL2 registradas/L1;0significa ninguna registrada,no ausencia física probada"
+    },
+    "parent_L2_equal_fraction": {
+      "family": "jerarquia",
+      "definition": "Padres observados iguales a suma de hijasL2 totalmente observadas/relaciones evaluables"
+    },
+    "observed_gap_max_over_median": {
+      "family": "geometria",
+      "definition": "Máximo/mediana de>=2huecos medidos disponibles;subconjunto observado,no máximo real garantizado"
+    }
+  },
+  "missing": "CSV vacío corresponde aNA;disponibilidad separa no_aplica/no_evaluable/fuera_rango de observado=0",
+  "warning": "H6 parcial conserva posiciones pero con4grupos puede dar rho1 por azar con facilidad;no mezclar conH6 completo ni interpretar como categorías identificadas. p-valores anteriores no se transfieren.",
+  "rows": 576,
+  "artifact_excluded": 11,
+  "sha256_medium": "68e521b04b7e2b97e17e0615b3e3f497d7a3ba9e4dbf9a83e755535ba4128404",
+  "sha256_large": "9db036c342c78f7edd6f63f40a511fa1ee5be9e8a141b5377fc4b6aa71e2df7f"
+}

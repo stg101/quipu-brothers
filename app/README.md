@@ -29,10 +29,10 @@ La preparación de Cloud Run está en [`../infra/README.md`](../infra/README.md)
 
 ### Recorrido explicativo y presentación
 
-El punto de entrada es `Algoritmo Detalle.md`, referencia principal del equipo. La narrativa sigue la lógica de las preguntas; **no reconstruye el orden real de ejecución**. El recorrido completo reserva «Resultados y conclusiones» para el capítulo11, después de las búsquedas, los candidatos, las cuentas y las redes. El capítulo10 reúne el balance sobre el modelo. La vista breve tiene transiciones propias y termina en su cuarto paso; no coloca ese cierre en medio del menú completo. El botón «Presentación breve» limita la navegación a cuatro capítulos; «Recorrido completo» conserva once, incluidos los ejemplos y operaciones de H-001–H-015.
+El punto de entrada es `Algoritmo Detalle.md`, referencia principal del equipo. La narrativa sigue la lógica de las preguntas; **no reconstruye el orden real de ejecución**. El recorrido completo reserva «Resultados y conclusiones» para el capítulo11, después de las búsquedas, los candidatos, las cuentas y las redes. El capítulo10 reúne el balance sobre el modelo. La vista breve tiene transiciones propias y termina en su cuarto paso; no coloca ese cierre en medio del menú completo. El botón «Presentación breve» limita la navegación a cuatro capítulos; «Recorrido completo» conserva once, incluidos los ejemplos y operaciones de H-001–H-015. La presentación del reto tiene una entrada independiente en `/reto.html`.
 
-- Vista breve: `http://127.0.0.1:5173/?vista=presentacion#modelo`.
-- Recorrido completo: `http://127.0.0.1:5173/#modelo`.
+- Vista breve: `http://127.0.0.1:5173/recorrido.html?vista=presentacion#modelo`.
+- Recorrido completo: `http://127.0.0.1:5173/recorrido.html#modelo`.
 
 | Capítulo | Evidencia | Función en la historia |
 | --- | --- | --- |
@@ -50,11 +50,11 @@ El punto de entrada es `Algoritmo Detalle.md`, referencia principal del equipo. 
 
 Los controles de «Contrastar las relaciones» leen `H-016/datos/resumen_multiplicidad_154.csv`, sin calcular p en el navegador ni elegir solo tolerancias positivas. Incluyen las condiciones que no pasan (por ejemplo, pareja extrema al 5 % en todas las fichas: Holm-154=0,127). La composición y el orden intragrupo son preguntas diferentes; un nulo que conserva la propiedad puede ser invariante. El error de tolerancia tampoco es idéntico en los módulos20 y21. Esquemas normalizados están rotulados como ilustraciones; no representan mediciones ni nuevos ejemplos arqueológicos.
 
-`/api/findings/BOOTCAMP` abre exclusivamente la referencia principal y `/api/findings/H-001`…`H-016` los hallazgos. `/api/journey` carga tablas públicas agregadas, incluidos los 154 contrastes y la sensibilidad física. No hay acceso arbitrario al sistema de archivos. La app no depende de los JSON privados de `/tmp` para presentar la auditoría.
+`/api/findings/BOOTCAMP` abre exclusivamente la referencia principal y `/api/findings/H-001`…`H-017` los hallazgos; las notas de la pregunta 1 usan los identificadores fijos documentados más abajo. `/api/journey` carga tablas públicas agregadas, incluidos los 154 contrastes y la sensibilidad física. No hay acceso arbitrario al sistema de archivos. La app no depende de los JSON privados de `/tmp` para presentar la auditoría.
 
-### Continuar al terminar un capítulo
+### Navegar entre capítulos por scroll
 
-El pie muestra el capítulo siguiente y permite alcanzarlo con un gesto adicional de scroll o con su botón. La navegación exige llegar al final, permanecer al menos400ms y acumular180px equivalentes de intención adicional; cada evento aporta como máximo80px. Para rueda/trackpad se pide una separación inicial de180ms respecto del gesto anterior, evitando que la inercia de llegada cambie de capítulo. En móvil se requiere comenzar un nuevo deslizamiento estando ya al final y se navega al soltar. Alejarse del final o invertir el gesto reinicia el indicador. Los diálogos y controles de entrada quedan excluidos. El último capítulo de cada recorrido no incluye esta continuación ni vuelve al inicio.
+El pie muestra el capítulo siguiente y la parte superior muestra el anterior cuando existe. Un gesto adicional hacia abajo pasa al inicio del siguiente; hacia arriba regresa al final del anterior, después de renderizar su contenido. Ambos avisos conservan un botón equivalente. La navegación exige llegar al extremo correspondiente, permanecer al menos400ms y acumular180px equivalentes de intención adicional; cada evento aporta como máximo80px. Para rueda/trackpad se pide una separación inicial de180ms respecto del gesto anterior, evitando que la inercia de llegada cambie de capítulo. En móvil se requiere comenzar un nuevo deslizamiento estando ya en ese extremo y se navega al soltar. Alejarse del extremo o invertir el gesto reinicia el indicador. Los diálogos y controles de entrada quedan excluidos. El primer capítulo no permite retroceder y el último no permite avanzar: ninguno da la vuelta al recorrido. La página desactiva el rebote vertical del navegador para que el gesto de regreso no active la recarga móvil.
 
 ### Cabecera de lectura
 
@@ -64,7 +64,7 @@ La miniatura de Yupana recibe un contador de scroll mediante `stepKey`: avanza u
 
 ### Lectura de hallazgos
 
-El modal de fuentes presenta los documentos con Markdown mediante `react-markdown` y `remark-gfm` (MIT): títulos, listas, citas, tablas, enlaces y bloques de código. Las tablas y los comandos largos se desplazan horizontalmente dentro del visor. El HTML incrustado no se interpreta. Los enlaces a H-001–H-016 y a la referencia principal abren el documento correspondiente en el mismo visor; otros enlaces relativos apuntan a los archivos del repositorio. Los Markdown originales permanecen intactos.
+El modal de fuentes presenta los documentos con Markdown mediante `react-markdown` y `remark-gfm` (MIT): títulos, listas, citas, tablas, enlaces y bloques de código. Las tablas y los comandos largos se desplazan horizontalmente dentro del visor. El HTML incrustado no se interpreta. Los enlaces a H-001–H-017, a la referencia principal y a las cinco notas autorizadas de la pregunta 1 abren el documento correspondiente en el mismo visor; otros enlaces relativos apuntan a los archivos del repositorio. Los Markdown originales permanecen intactos.
 
 ### Criterio didáctico
 
@@ -149,3 +149,99 @@ app/
 ## Datos: nunca se commitean
 
 El corpus se lee de `recursos/oficiales/data/`, ignorado por Git. El repositorio conserva código y resultados agregados documentados, sin las bases oficiales ni credenciales.
+
+
+## Presentación independiente del reto
+
+**Nueva página completa:** `http://127.0.0.1:5173/reto.html#pregunta-1`.
+Tiene su propio HTML, entrada React (`reto-main.tsx`), aplicación (`ChallengeApp.tsx`) y sidebar. Su primer punto es **Pregunta 1**, con nueve apartados; el segundo conduce a **Pregunta 2**, con tres apartados sobre los cinco candidatos anteriores y su sensibilidad, y el tercero a **Pregunta 3**, sobre sus controles de validación. El recorrido original permanece en `/recorrido.html#modelo` con once capítulos y su presentación breve de cuatro. No contiene la página del reto como un capítulo más.
+
+La identidad visual se comparte: tipografía, papel claro, verde/terracota, figuras de cuerdas, cabecera fija, Yupana de scroll y fuentes Markdown. La navegación de la página nueva se organiza por las preguntas de las bases, no por los capítulos originales.
+
+### Historia y exploraciones
+
+1. Relaciones de Huánuco: cantidades documentadas, factores y cambios de escala ilustrativos.
+2. Qué pudimos comparar: cobertura recuperada por característica en piezas incompletas. La comparación histórica 52/61 queda como explicación metodológica desplegable, fuera del hilo visual principal.
+3. Categorías: panorama de diez motivos con tolerancias, ejemplos con coordenadas, barras e intervalos originales/nulos de los 154 contrastes auditados.
+4. Repartos: QU0168, QU0120 y sensibilidad de QU0184; controles alternativos, contraste agregado y comparación sintética entre búsqueda exacta y ampliada.
+5. Estructura de vectores reales: 11 rasgos en seis familias, o 13 al añadir construcción. Las casillas son seleccionables y muestran definición, valor y NA; se explican escalas y peso por familia. Dos fichas de grupo comparan medianas de múltiplos de diez y pares para dar significado a los colores. **Mapa 2D real** de 292 piezas: PCoA de las distancias completas, con/sin construcción, coloreado por grupos/serie/candidatos previos, búsqueda, inspector de rasgos y vecinos seleccionables.
+6. Controles del clustering: las 14 particiones por vista, umbral de tamaño visible, histograma de 499 nulos y 30 submuestras, y sensibilidad al retirar familias.
+7. Vecinos por familias frente a dos referencias del modelo; cobertura y distancias descriptivas, sin reinterpretarlas como probabilidades.
+8. Tabla que cruza candidatos y búsquedas, ampliable a las 144 piezas del barrido de reparto, incluyendo casos sin testigo.
+9. Respuesta por caso y transición a la pregunta 2, donde los cinco candidatos previos se exploran por sus evidencias, límites, persistencia en 18 configuraciones y dependencia de S/Z de los nudos.
+
+El mapa no es geográfico. Publica la proporción de masa positiva representada y la masa negativa porque la distancia no es necesariamente euclídea. Las líneas enlazan los vecinos de la distancia completa, no vínculos históricos ni necesariamente los puntos más cercanos en la imagen. No se imputa cero ni se usa a Huánuco para formar grupos. Los cinco candidatos anteriores no se sustituyen por los cinco primeros vecinos ni se presenta un nuevo ranking conjunto como validado.
+
+### Datos y reproducción
+
+`/api/similarity-story` sirve tablas derivadas públicas de las búsquedas 32–37 y el atlas precalculado; no ejecuta análisis, no requiere JSON privados de `/tmp` y no publica inventarios del corpus. El atlas se reproduce **solo desde vectores públicos**, sin consultar SQLite. Se verifican hashes, cohorte y diagnóstico de proyección contra la ejecución 36.
+
+```sh
+# Desde la raíz; el primer comando reproduce además los controles científicos existentes.
+python3 analisis/36_clusters_y_vecinos.py
+python3 app/demo/build_similarity_atlas.py
+npm --prefix app run build
+npm --prefix app run test:demo
+python3 -m unittest discover -s infra -p 'test_*.py'
+```
+
+El módulo 36 exporta ahora las distribuciones de indicadores de sus controles ya calculados, sin cambiar reglas ni estadísticas. `38_atlas.json` contiene únicamente coordenadas, rasgos derivados, pertenencias publicadas y vecinos calculados en la cohorte de 292. Las pruebas contrastan membresías, conteos, coordenadas finitas, ausencias, vecinos y diagnósticos contra los resultados auditados.
+
+Las notas y H-017 se abren mediante una lista fija. La página `/reto.html` y su API usan la misma sesión privada que la demo original; Docker incluye ambas entradas y solo las notas/tablas derivadas autorizadas por `.dockerignore`. No se ha desplegado una nueva versión remota en este cambio.
+
+Compilación y renderizado de los siete módulos visuales con datos reales comprobados; proyección SVG inspeccionada como imagen. La revisión de la composición completa en un navegador queda pendiente: este entorno no dispone de `orca-ide`.
+
+Las vistas se rotulan «13 rasgos · incluye amarre y giro» y «11 rasgos · vista base», para distinguir construcción textil de oficios históricos. Huánuco se dibuja como una punto suplementario opcional, visible inicialmente. Se puede elegir la referencia de 23 servicios o el registro ampliado de 26 cuerdas. Su cobertura compartida alcanza 258 de las 292 piezas; el inspector distingue la referencia de una pieza arqueológica y no le asigna grupo.
+
+### Punto de referencia de Huánuco
+
+El atlas recupera las nueve medidas del modelo desde `36_contribuciones_vecinos.csv`, comprobando consistencia entre repeticiones. No consulta el corpus original ni rellena las otras casillas. Exige seis rasgos y tres familias compartidos para elegir anclas: 258 piezas en ambas vistas.
+
+El punto de referencia se ajusta **después** sobre los dos ejes existentes. El ajuste lineal con intercepto usa las diferencias entre distancias al cuadrado a anclas y las medias de distancias al cuadrado del conjunto original. Es una aproximación suplementaria por mínimos cuadrados con anclas parciales; no es una nueva PCoA ni una reconstrucción exacta del modelo. En un caso completo recupera las coordenadas de entrenamiento, propiedad verificada por prueba numérica. Se exportan método, anclas, cobertura y residuo; este último no es una probabilidad ni un intervalo de confianza.
+
+Los 292 puntos, sus coordenadas, grupos y vecinos permanecen idénticos al atlas anterior. Las líneas desde la referencia señalan sus vecinos por distancia completa **dentro de la cohorte del mapa**; no tienen que coincidir con la tabla que busca en 571 piezas. La proyección parcial y la distorsión 2D siguen visibles junto al gráfico.
+
+Huánuco usa un punto del mismo tamaño que el resto, con color propio y nombre solo en la leyenda. No hay estrella, halo ni etiqueta grande; el inspector del modelo se abre al seleccionar el punto o su leyenda.
+
+### Pregunta 3: explicar y resumir los controles
+
+`/reto.html#pregunta-3` añade una historia de tres pasos: cómo funciona una mezcla, por qué repetimos la selección y variamos decisiones, y qué hipótesis resistieron. El ejemplo de 40/40/40/60 es ilustrativo y no simula una nueva prueba. La comparación real de tríos lee H-016: 34 fichas frente al promedio de 12,53 mezclando, entre 296 evaluables, con corrección conjunta de 154 contrastes.
+
+La tabla conserva únicamente **Hipótesis · Pruebas usadas · Resultado**, con nueve filas relevantes: tríos, trío+mayor, tres parejas, extremos, QU0168, QU0120, color, clustering y sensibilidad de los candidatos. No hay filtros, puntuación global ni columnas de p-valores. Las cohortes/tolerancias necesarias permanecen en el texto; los informes completos se abren desde las fuentes. La tabla no transfiere p-valores entre cohortes ni identifica géneros u oficios.
+
+`validation.ts` deriva los resultados desde las tablas existentes: Holm-154 para los motivos, Holm de candidatos para los repartos, contrastes cromáticos del 25, controles de clustering del 36 y sensibilidad del Top 5. `/api/journey` incluye los contrastes cromáticos públicos de H-016. No se ejecuta investigación nueva en el navegador.
+
+Verificación de fidelidad: `npm --prefix app run test:validation` lee resultados públicos mediante la API Python en memoria y contrasta los nueve veredictos, incluidos QU0168 condicionado, QU0120 sin respaldo corregido y el cambio entre márgenes del 5/10 % en parejas extremas.
+
+## Slides: exposición de tres minutos
+
+**Página independiente:** `http://127.0.0.1:5173/slides.html#slide-1`. Comparte identidad visual y datos con el reto, con su propia entrada React y sin sidebar ni recorrido largo.
+
+| Slide | Pregunta | Tiempo | Idea y gráfico |
+| --- | --- | --- | --- |
+| 1 | 1, principal | 20 s | Relaciones del modelo: pareja, trío y razón 10:1. |
+| 2 | 1 | 30 s | Coincidencias exactas por motivo con sus denominadores, desde el catálogo ampliado. |
+| 3 | 1 | 35 s | Repartos localizados de QU0168 y QU0120, con respaldo condicionado/descriptivo visible. |
+| 4 | 1 | 35 s | Mapa real de las 292 piezas y medianas que describen el grupo de 22. Huánuco usa un punto discreto, identificado solo en la leyenda. |
+| 5 | 2, adicional | 30 s | Cinco candidatos anteriores: razón de estudio, persistencia en configuraciones y límite. |
+| 6 | 3, adicional | 30 s | Tres hipótesis con sus controles y resultados; conclusión de alcance. |
+
+Total: **180 segundos**, con 120 centrados en la pregunta principal. Los tiempos son una pauta de ensayo, no avance automático. Las notas de cada slide tienen un guion breve; se revisa su extensión con `npm --prefix app run test:slides`.
+
+Controles: flechas, espacio y PageUp/PageDown; Home/End para extremos. «Guion» o N abre las notas del slide actual. El cronómetro empieza solo al pulsar reproducir y puede pausarse/reiniciarse; llegar a cero no cambia de slide. Se incluyen pantalla completa y fuentes Markdown por slide. Los atajos no interfieren con enlaces, botones, entradas o diálogos.
+
+Los gráficos leen las mismas API de datos derivados que el resto de la presentación. Las coincidencias del catálogo ampliado no heredan la significación de H-016. El mapa conserva distorsión explícita; el modelo se añade después y no recibe grupo. La lista de candidatos no se convierte en una selección nueva validada.
+
+`slides.html` está permitido expresamente en el servidor privado y recibe el mismo acceso por sesión. Un enlace de acceso abierto en esa página regresa a ella después de autenticarse. Docker incluye la nueva entrada; no se ha desplegado una versión remota en este cambio.
+
+## Navegación y metodología de desarrollo
+
+La raíz `/` y `/index.html` abren el **Reto** directamente. `/reto.html` mantiene la entrada alternativa. El recorrido original se conserva en `/recorrido.html#modelo` y su vista breve en `/recorrido.html?vista=presentacion#modelo`.
+
+La navegación común, junto a las fuentes, conecta **Slides · Reto · Recorrido · Metodología** y señala la página activa. En pantallas estrechas ocupa una fila adicional; no modifica la navegación interna de cada presentación.
+
+`/metodologia.html` es una **página única de metodología de desarrollo**, sin sidebar ni línea de tiempo. Describe dónde guardar fuentes, borradores, notas, scripts y evidencias; cómo crear y actualizar un hallazgo H-00X; cómo mantener su índice, autoría y estados; y cómo separar documentos críticos, corpus y secretos de los archivos publicables. Documenta las funciones de `.gitignore`, `.dockerignore`, la sesión privada y el visor con lista fija de documentos, distinguiendo ignorar un archivo de proteger su acceso. No repite el análisis estadístico.
+
+Las fuentes nuevas son `METODOLOGIA`, `REGISTRO`, `PLANTILLA`, `BASES`, `GUIA` y `README`. Son rutas explícitas de documentos públicos del proyecto. La API no admite nombres de archivo arbitrarios, `.env`, claves o estados privados. Docker incorpora únicamente los documentos necesarios a través de la lista permitida.
+
+El acceso privado conserva el destino elegido: Reto en raíz, Recorrido, Slides o Metodología. Las pruebas cubren la apertura con sesión y la protección sin sesión de las nuevas páginas. El cambio no despliega una versión remota.

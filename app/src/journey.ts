@@ -67,4 +67,4 @@ export function chapterForView(chapter: Chapter, brief: boolean) {
     bridge: 'El recorrido breve termina con relaciones verificables y límites explícitos. Puedes abrir el recorrido completo para inspeccionar las piezas, las operaciones y las redes que respaldan este balance.' };
   return chapter;
 }
-export type JourneyData = { taxonomy: Record<string, string>[]; artifacts: Record<string, string>[]; candidates: Record<string, string>[]; physics: Record<string, string>[]; bootcamp: Record<string, string>[]; physics_audit: Record<string, string>[] };
+export type JourneyData = { taxonomy: Record<string, string>[]; artifacts: Record<string, string>[]; candidates: Record<string, string>[]; physics: Record<string, string>[]; bootcamp: Record<string, string>[]; physics_audit: Record<string, string>[]; color_checks: Record<string,string>[] };

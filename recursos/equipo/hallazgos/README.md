@@ -23,8 +23,11 @@ H-00X-nombre-corto/
 | --- | --- |
 | 🟡 Candidato | Patrón detectado, aún sin validar. |
 | 🔵 En validación | Se están aplicando controles para descartar el azar. |
+| 🟠 No concluyente | La evaluación disponible no distingue suficientemente las hipótesis; se conserva la evidencia y sus límites. |
 | 🟢 Validado | Supera los controles; hay evidencia sólida. |
 | ⚪ Descartado | Se revisó y no se sostiene (se deja registrado igual). |
+
+Una p ajustada mayor que 0,05 no basta para marcar «descartado». Hay que distinguir datos inválidos, incompatibilidad con un detector particular y falta de evidencia estadística. El [análisis de controles](../notas/auditoria-de-checks-y-grados-de-evidencia.md) documenta esta distinción. Los ajustes de FDR corresponden a conjuntos de contrastes, no a probabilidades de falsedad de cada quipu.
 
 ## Reglas
 
@@ -52,3 +55,4 @@ H-00X-nombre-corto/
 | [`H-014`](./H-014-arboles-multicolores-l2-y-microestructura/README.md) | Árboles contables multicolores (`Padre L1 = ∑ Hijas L2`, Bonferroni-186), acoplamiento `Color–Cuota` anti-Simpson (`p = 4.4e-4`) y cuartetos `ABAB` (`p = 0.003`) | Nivel 1 / 3 | `QU0333` (`16/70` multi-hija, `Bonf = 0.0093`), `QU0246` y `QU0427` (espejos `1-a-1`, `Bonf = 0.0093`) + `898` grupos mixtos `U1` | 🟢 Validado | David Yrupailla Meza · Ricardo Yrupailla Meza |
 | [`H-015`](./H-015-evidencia-fisica-constructiva-large/README.md) | Evidencia física constructiva en `Large`: pre-corte uniforme (`−4.07 cm`, `150/174` sin `U`; `−3.89 cm`, `154/184` admitiendo `U`, `p = 1.37e-21`), grilla métrica no circular `S` vs `L/E` (`146/153` legado; auditada en `U1`+no-`B`: `93/98` con `U`, `AUC = 0.9118`, `p = 2.26e-22`) y canutos (`QU0368`) | Nivel 1 / 3 | `373` fichas íntegras `U1` (`174`/`184` en longitud, `98`/`93` en grilla `U1`+no-`B`) y `QU0368` (`24 × 4` canutos) | 🟢 Validado | David Yrupailla Meza · Ricardo Yrupailla Meza |
 | [`H-016`](./H-016-auditoria-bootcamp-local-estatal-y-multiplicidad/README.md) | Auditoría integral de `Algoritmo Detalle.md`: referencia (`4 000 / 3 880 / 4 028`), categorías locales y bloque estatal por separado, corrección conjunta **Holm-154** (`21/154` sobreviven a `0.0308`), cruces color dual/región/convergencia y matriz de cobertura | Nivel 1 / 3 | `331` fichas limpias (`149` protocolos multibloque); convergencia `4/5`: `QU0105`, `QU0413`; Top 5 `H-003`: `QU0184`, `QU0552` | 🟢 Validado | Equipo Quipu Brothers |
+| [`H-017`](./H-017-bloques-y-repartos-sencillos/README.md) | Bloques y repartos a escala libre; búsqueda ampliada, QU0168 con señal individual corregida frente a mezcla de valores y QU0120 con motivos localizados; límites al conservar grupos | Nivel 1 / 3 | QU0168, QU0120; QU0184 en sensibilidad20 %, cruces parciales QU0109/QU0552 y grupos QU0493 | 🟡 Candidato de género | Equipo Quipu Brothers |

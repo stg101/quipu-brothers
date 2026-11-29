@@ -1,0 +1,46 @@
+{
+  "status": "Exploratorio: pregunta sobre bloques internos contiguos, fijada antes de la primera corrida de28. No equivale a validación histórica o fuera de muestra.",
+  "seed": 2026112928,
+  "B": 4999,
+  "cohort": "331 fichas conservadoras del módulo21, U conservado y NULL distinto de0; repetir en149 protocolos multibloque. No exigir que la pieza completa tenga todos sus valores.",
+  "boundaries": "Límites entre grupos registrados de ID positivo. Cada grupo utilizado debe tener todos sus valores intactos disponibles. Un grupo inválido o incompleto corta el tramo; nunca se unen los lados de un hueco.",
+  "blocks": "Explorar todo inicio, frontera intermedia y final de cada tramo completo. Dos bloques adyacentes sin solapamiento, >=1 grupo y >=4 cuerdas por bloque. No seleccionar subconjuntos arbitrarios.",
+  "minimum_sum_each_block": [
+    500,
+    1000,
+    2000
+  ],
+  "tolerances_relative_symmetric": [
+    0,
+    0.05,
+    0.1
+  ],
+  "families": {
+    "bloques_internos": "Mínimo de2|A-B|/(A+B) sobre todos los tramos/cortes admisibles.",
+    "bloques_antes_pareja_final": "Los bloques terminan justo antes de las dos últimas cuerdas L1 registradas, ambas conocidas y>=10. Puntúa máximo(error A/B, error C/D). Se permite recortar el grupo terminal únicamente en el límite físico fijado por esas dos cuerdas, sin inventar otro grupo.",
+    "arquitectura_3_3_1_1": "Misma adyacencia terminal, puntúa máximo(error A/B, error C/D, error A/(3*media(C,D)), error B/(3*media(C,D))). Referencia ideal1500/1500/500/500 a escala libre; la variante literal1500/1380/500/500 cabe en tolerancia10%, sin imputar120."
+  },
+  "terminal_scope": "Últimas dos cuerdas en orden de registro; no escoger la mejor pareja interior ni cambiar al otro extremo después de observar resultados. No implica orientación histórica probada.",
+  "nulls": {
+    "valores_cuerdas": "Barajar todos los valores disponibles dentro de cada ficha, manteniendo exactamente los huecos y estados de integridad.",
+    "grupos_compatibles": "Transportar vectores de grupos completos solo entre posiciones con el mismo número de cuerdas y máscara de disponibilidad. Conserva la elegibilidad estructural."
+  },
+  "eligibility": "N por familia depende solo de grupos, máscaras y número de cuerdas; para familias terminales exige que las dos últimas posiciones estén disponibles. No excluir después de ver que las cantidades no llegan al mínimo o no forman pareja. Contar cada ficha una vez.",
+  "inference": "Repetir toda la selección de inicio, corte y final en cada réplica. Conteos agregados, p=(1+#nulos>=observado)/(B+1), Holm conjunto sobre108 contrastes (3 familias*3 mínimos*3 tolerancias*2 cohortes*2 nulos). Añadir Holm132 con los24 de26/27 si están disponibles. Ajustes no cubren todas las exploraciones históricas del proyecto.",
+  "report": "Cobertura e invariantes por nulo; ejemplos son descripciones, sin significación individual declarada. Detalle de tramos e inventarios solo en /tmp; publicación limitada a agregados y síntesis de casos.",
+  "limits": [
+    "Bloques iguales no identifican estatal/local",
+    "Sumas pueden incluir resúmenes o inventarios, no censos",
+    "No se fuerza ningún total a4000 ni se redondean partes",
+    "Coincidencia terminal puede reflejar otras prácticas contables",
+    "Grupos completos con límites registrados son un alcance particular: no agota cortes dentro de grupos",
+    "Comparación agregada no valida ninguna pieza individual",
+    "Una regularidad puede no ser exclusiva de Huánuco"
+  ],
+  "secondary_amendment_after_primary": {
+    "reason": "Separar coexistencia en una misma pieza de adyacencia a la pareja final; extensión exploratoria posterior a inspeccionar el primario108, antes de inspeccionar controles de esta nueva familia.",
+    "family": "bloques_mas_pareja_final_separada",
+    "definition": "Dos bloques internos antes de la pareja final, sin compartir cuerdas con ella. No exige que los bloques terminen pegados a la pareja; los datos intermedios no se suman ni completan. Puntúa máximo(error entre bloques,error de pareja).",
+    "inference": "Añade36 contrastes: informar Holm144 de todo el módulo y conservar Holm108 de las tres familias primarias. Añadir Holm168 con26/27 si están disponibles. No sustituye los ceros de las familias de adyacencia o arquitectura."
+  }
+}

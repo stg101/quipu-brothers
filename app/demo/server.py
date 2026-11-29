@@ -16,14 +16,63 @@ WEB = Path(__file__).resolve().parent
 DATA = ROOT / 'recursos/oficiales/data'
 RANGES = [(7, 10), (11, 12), (13, 13), (14, 17), (18, 18), (19, 21)]
 FINDINGS = ROOT / 'recursos/equipo/hallazgos'
+NOTES = ROOT / 'recursos/equipo/notas'
+STORY_DOCUMENTS = {
+    'SIMILARES': 'clusters-y-similares-ejecutados.md',
+    'REPARTOS': 'catalogo-de-compatibilidad-con-el-modelo.md',
+    'PARCIALES': 'perfiles-parciales-y-datos-danados.md',
+    'COBERTURA': 'cobertura-integral-del-modelo.md',
+    'SEPARADORES': 'separadores-y-pareja-final.md',
+    'METODOLOGIA': 'metodologia-de-trabajo.md',
+}
+PROJECT_DOCUMENTS = {'BASES': ROOT / 'BASES.md', 'README': ROOT / 'README.md',
+                     'GUIA': ROOT / 'AGENTS.md', 'REGISTRO': FINDINGS / 'README.md',
+                     'PLANTILLA': FINDINGS / 'PLANTILLA.md'}
 
 
 def finding_path(identifier):
+    if identifier in PROJECT_DOCUMENTS:
+        return PROJECT_DOCUMENTS[identifier]
+    if identifier in STORY_DOCUMENTS:
+        return NOTES / STORY_DOCUMENTS[identifier]
     if identifier == 'BOOTCAMP':
         return ROOT / 'recursos/oficiales/Algoritmo.Bootcamp/Algoritmo Detalle.md'
-    if not re.fullmatch(r'H-0(?:0[1-9]|1[0-6])', identifier):
+    if not re.fullmatch(r'H-0(?:0[1-9]|1[0-7])', identifier):
         raise FileNotFoundError('Hallazgo no disponible')
     return next(FINDINGS.glob(f'{identifier}-*/README.md'))
+
+
+@lru_cache(maxsize=1)
+def similarity_story():
+    """Solo tablas derivadas públicas; no accede a inventarios ni JSON privados."""
+    def rows(folder, name):
+        with (NOTES / 'datos' / folder / name).open(encoding='utf-8', newline='') as f:
+            return list(csv.DictReader(f))
+    folder = 'clusters-y-similares'
+    execution = json.loads((NOTES / 'datos' / folder / '36_ejecucion.json').read_text(encoding='utf-8'))
+    return dict(
+        execution=execution,
+        atlas=json.loads((NOTES / 'datos' / folder / '38_atlas.json').read_text(encoding='utf-8')),
+        distributions=rows(folder, '36_distribuciones.csv'),
+        grid=rows(folder, '36_grid.csv'),
+        robustness=rows(folder, '36_sensibilidad.csv'),
+        coverage=rows('vectores-parciales', '35_cobertura.csv'),
+        repartition_tests=rows('busqueda-ampliada', '32_contrastes.csv'),
+        repartition_profiles=rows('busqueda-ampliada', '32_perfiles.csv'),
+        simulation=rows('busqueda-ampliada', '33_simulacion.csv'),
+        categories=rows(folder, '37_resumen.csv'),
+        examples=[r for r in rows(folder, '37_ejemplos.csv') if int(r['rank']) <= 3],
+        profiles=rows(folder, '36_perfiles.csv'),
+        members=[{k: r[k] for k in ('q', 'view', 'cluster')} for r in rows(folder, '36_miembros.csv')
+                 if r['view'] != 'estructura'],
+        neighbors=[r for r in rows(folder, '36_vecinos.csv') if int(r['rank']) <= 5],
+        blocks=[r for r in rows('busqueda-ampliada', '33_catalogo.csv')
+                if r['q'] in ('QU0120', 'QU0168') and r['family'] == 'reparto'],
+        sensitivity=[r for r in rows('busqueda-ampliada', '33_sensibilidad_testigos.csv')
+                     if r['q'] == 'QU0184' and r['family'] == 'reparto' and float(r['balance_tolerance']) == .2],
+        separators=[r for r in rows('busqueda-ampliada', '34_separadores_y_cierre.csv')
+                    if r['q'] in ('QU0120', 'QU0168') and r['family'] == 'reparto' and r['origin'] == 'catalogo10'],
+    )
 
 
 @lru_cache(maxsize=1)
@@ -45,6 +94,8 @@ def journey():
         physics=rows('H-015', 'evidencia_constructiva_revalidada.csv'),
         bootcamp=bootcamp,
         physics_audit=rows('H-015', 'sensibilidad_fisica_alcance_y_u.csv'),
+        color_checks=[r for r in rows('H-016', 'resumen_cruce_color_region_convergencia.csv')
+                      if r['seccion'] == '1_color_dual'],
     )
 
 
@@ -151,9 +202,11 @@ class Handler(BaseHTTPRequestHandler):
             except (OSError, sqlite3.Error, ValueError, IndexError, StopIteration):
                 self.respond(503, b'{"error":"Ejemplos no disponibles"}', 'application/json')
             return
-        if path == '/api/journey' or path.startswith('/api/findings/'):
+        if path in ('/api/journey', '/api/similarity-story') or path.startswith('/api/findings/'):
             try:
-                if path == '/api/journey':
+                if path == '/api/similarity-story':
+                    result = similarity_story()
+                elif path == '/api/journey':
                     result = journey()
                 else:
                     identifier = path.removeprefix('/api/findings/')

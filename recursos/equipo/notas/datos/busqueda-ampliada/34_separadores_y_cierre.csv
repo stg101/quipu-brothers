@@ -1,0 +1,14 @@
+q,record,family,origin,first,cut,last,coverage,gap_AB_cm,gap_before_final_pair_cm,other_gaps_known,other_gaps_expected,other_gaps_median_cm,cut_to_median_ratio,tail_to_cut_ratio,hierarchy,final_pair_known,final_pair_error,final_pair_similar10,blocks_end_at_final_pair,final_pair_disjoint,spatial_and_final_pair,numeric_match,combined
+QU0109,1,reparto,catalogo10,10,19,27,0.444444444444,0.5,,4,4,0.5,1.0,,NE,True,0.018867924528301886,SI,NO,True,NO,NO,NO
+QU0109,1,reparto_con_motivo_localizado,catalogo10,7,19,30,0.166666666667,0.5,,6,6,0.5,1.0,,NE,True,0.018867924528301886,SI,NO,True,NO,NO,NO
+QU0120,1,reparto,catalogo10,223,238,253,0.933333333333,1.0,,7,7,1.0,1.0,,NE,False,,NE,NO,True,NO,SI,NO
+QU0120,1,reparto_con_motivo_localizado,catalogo10,223,238,253,0.933333333333,1.0,,7,7,1.0,1.0,,NE,False,,NE,NO,True,NO,SI,NO
+QU0150,1,reparto,catalogo10,8,22,35,0.214285714286,3.5,,2,2,4.75,0.7368421052631579,,NE,True,0.0,SI,NO,False,NO,NO,NO
+QU0150,1,reparto_con_motivo_localizado,catalogo10,8,22,35,0.214285714286,3.5,,2,2,4.75,0.7368421052631579,,NE,True,0.0,SI,NO,False,NO,NO,NO
+QU0168,1,reparto,catalogo10,1,5,8,1.0,0.5,0.5,1,1,0.5,1.0,1.0,NO,True,0.8888888888888888,NO,NO,True,NO,SI,NO
+QU0184,1,reparto,catalogo10,5,9,13,0.25,1.5,,1,1,0.5,3.0,,NE,True,0.46153846153846156,NO,NO,True,NO,NO,NO
+QU0184,1,reparto_con_motivo_localizado,catalogo10,5,9,13,0.25,1.5,,1,1,0.5,3.0,,NE,True,0.46153846153846156,NO,NO,True,NO,NO,NO
+QU0552,1,reparto,catalogo10,1,5,12,0.0,1.0999999999999996,,2,2,0.44999999999999973,2.444444444444445,,NE,False,,NE,NO,True,NO,NO,NO
+QU0552,1,reparto_con_motivo_localizado,catalogo10,1,5,12,0.0,1.0999999999999996,,2,2,0.44999999999999973,2.444444444444445,,NE,False,,NE,NO,True,NO,NO,NO
+QU0184,1,reparto,sensibilidad20,9,14,20,1.0,1.5,,1,1,2.5,0.6,,NE,True,0.46153846153846156,NO,NO,True,NO,SI,NO
+QU0184,1,reparto_con_motivo_localizado,sensibilidad20,9,14,20,1.0,1.5,,1,1,2.5,0.6,,NE,True,0.46153846153846156,NO,NO,True,NO,SI,NO

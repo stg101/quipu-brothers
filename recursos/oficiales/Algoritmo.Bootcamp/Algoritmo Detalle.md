@@ -204,3 +204,82 @@ La Diapositiva 7 (*"Protocolo del Quipu de Huánuco (1549) / Algoritmo construct
 * **Quipus de Planificación vs. Quipus de Ejecución (Asambleas Anuales):**
 * El documento de Huánuco refleja un raro **quipu de planificación** estatal (cuotas ideales, redondas y teóricas).
 * Por el contrario, el **98% de los quipus arqueológicos** conservados en museos (principalmente de Lima e Ica) son **quipus locales de ejecución o rendimiento**, donde se registraban las tareas realmente cumplidas durante el año para confrontarlas en las asambleas anuales frente al quipu de planificación estatal.
+
+
+En las respuestas anteriores solo había incluido un resumen muy breve de las preguntas del público. Aquí tienes el detalle completo de **cada una de las 6 preguntas** que se hicieron en la sesión final (tanto de audio como del chat), indicando quién preguntó (cuando se menciona), el minuto exacto y la respuesta completa que dio el ponente (Alejo):
+
+---
+
+### Pregunta 1: Sobre el orden de los colores en los gráficos (Blanco vs. Marrón)
+
+* **¿Qué preguntó el participante?** Señaló que en la fotografía de la réplica física del quipu, la secuencia de colores de las 6 categorías locales empezaba con **blanco** y terminaba con **marrón/punteado**, pero en el gráfico esquemático de la derecha el orden estaba invertido (empezaba con marrón y terminaba con blanco). Preguntó si esa inversión tenía algún significado especial.
+* **Respuesta de Alejo:**
+* **No tiene ningún significado distinto.** Lo importante en las sociedades preindustriales (como la andina) es el principio de **simplicidad y economía de recursos**: usar el **número mínimo de colores posibles** (en este caso, 2 colores alternados en dos series de tres: `A-B-A-B-A-B`).
+* Si un quipucamayoc tenía que leer o contrastar su quipu con el de otro administrador, simplemente le aclaraba la equivalencia (*"tu blanco es mi marrón y viceversa"*). Además, si los colores se perdían o deterioraban con el tiempo, el sistema seguía siendo legible gracias al **espaciado físico** entre grupos de cuerdas.
+
+
+
+---
+
+### Pregunta 2: Sobre si los 4,000 eran la Población Económicamente Activa (PEA) exacta
+
+* **¿Qué preguntó el participante?** Consultó si la cifra de **4,000 personas** correspondía exactamente a lo que hoy llamaríamos la *población económicamente activa* de Huánuco.
+* **Respuesta de Alejo:**
+* No era un conteo exacto de personas trabajando, porque la población real cambiaba constantemente por nacimientos y muertes (crecimiento vegetativo).
+* Los incas tenían una obsesión por los censos, pero para administrar el Estado creaban **unidades ideales o rangos fijos de referencia** (en este caso, **4 huarangas = 4,000 unidades domésticas**). Ese número se mantenía fijo como estándar de la provincia sin importar si la población real subía o bajaba ligeramente.
+* Cuando había variaciones demográficas reales (por crecimiento, epidemias o hambrunas), no cambiaban el número base de 4,000, sino que registraban los ajustes mediante **cuerdas añadidas** (como las de color azul y verde en el esquema).
+
+
+
+---
+
+### Pregunta 3: Sobre si las cifras cubrían a toda la población o dejaban gente en casa
+
+* **¿Qué preguntó el participante?** Señaló que las cifras parecían asignar tareas muy específicas (minería, calzado, etc.) y preguntó si realmente abarcaban a toda la población o si había gente que se quedaba en casa sin estar contabilizada, y cómo se ajustaba todo si ocurría una **hambruna o una epidemia**.
+* **Respuesta de Alejo:**
+* El sistema funciona como **"una captura o una foto del momento"**.
+* Siempre existe un **modelo ideal de referencia** (el esquema base de 4,000), pero ante eventos históricos concretos (como una epidemia, una hambruna o una transición de gobierno), el quipu refleja la tensión entre **continuidad y cambio**: la estructura base se conserva, pero se van adaptando o añadiendo cuerdas según el contexto histórico específico.
+
+
+
+---
+
+### Pregunta 4 (Por el chat): Sobre cómo se registraban las variaciones (¿Cuerdas auxiliares u otras formas?)
+
+* **¿Qué preguntó el participante en el chat?** *"¿Las variaciones se agregan como cuerdas auxiliares o qué otras formas existían?"*.
+* **Respuesta de Alejo:**
+* Las variaciones representan adaptaciones a realidades regionales o históricas sobre un patrón común. Por ejemplo, el modelo de Huánuco es el **patrón de la Sierra**, pero en los quipus de la **Costa** no existirían las cuerdas de contribución militar (los 500 de guerra), ya que los incas consideraban que la población costeña no se adaptaba al clima serrano y existía riesgo de rebelión.
+* En cuanto a la forma física de registrar variaciones, pueden hacerse de dos maneras:
+1. Como **cuerdas subsidiarias** (cordeles secundarios atados a una cuerda colgante principal), como en el caso de los salineros (`40`, con variantes estacionales de `60` y `50`).
+2. Como **cuerdas colgantes independientes añadidas** al cordel principal, como los `20` yanaconas extra de Túpac Inca Yupanqui, los `10` yanaconas añadidos tras la muerte de Huayna Cápac (hacia 1523), o los **`68` guardas de las mujeres del Inca** (cuerda azul), que al ser el único número con unidades sueltas representa el residuo censal exacto que sumaba por encima de los 4,000.
+
+
+
+
+
+---
+
+### Pregunta 5 (De Ana Carrasco): Sobre qué pesa más en un quipu arqueológico: ¿el espacio físico o las sumas matemáticas?
+
+* **¿Qué preguntó Ana Carrasco?** *"Usted dijo que entre la parte estatal y la local debería haber un espacio y que las seis categorías pueden ser seis grupos separados. Si en un quipu arqueológico las sumas coinciden, pero no aparece ese espacio, ¿lo descartaría o pesa más que coincidan las sumas?"*.
+* **Respuesta de Alejo:**
+* El **espaciado** es el criterio más fundamental y económico en la lógica andina (antes incluso que gastar recursos en teñir hilos de distintos colores).
+* Sin embargo, cuando un quipu combina niveles complejos (estatal + local), poner espacios iguales entre todo generaría confusión. Por ello, existe una **jerarquía de espaciados**:
+* El **espacio más grande** separa la selección previa de **1,000** (los 500 de guerra + 500 de agricultura local) del resto del quipu (los 3,000 restantes).
+* Un **espacio intermedio** separa el bloque **Estatal (1,500)** del bloque **Local (1,500)**.
+* Dentro de las 6 categorías locales, para no saturar de espacios, se recurre a la alternancia de **2 colores** (blanco y marrón) o a sub-agrupaciones menores.
+
+
+* *Nota sobre el orden (repregunta de Ana Carrasco a los):* Ana también preguntó si las **6 categorías locales** podían cambiar de orden de un quipu a otro. Alejo respondió rotundamente que **no**: la secuencia (**1. Extractores → 2. Tejedores → 3. Pastores → 4. Productores de alimentos → 5. Cazadores → 6. Artesanos**) era el estándar mental y administrativo más estricto del Imperio Inca, conocido por cualquier habitante y quipucamayoc.
+
+
+
+---
+
+### Pregunta 6 (Sobre el Nivel 2 de la Hackatón): ¿Deben coincidir las mismas cifras de Huánuco o basta con proporciones?
+
+* **¿Qué preguntó el participante?** *"Para el Nivel 2, un quipu del mismo género debe tener las mismas cifras de Huánuco (800, 700, 500...) o basta con la misma estructura (una parte estatal y una local con categorías que suman), y si es de otra provincia con otra población, ¿contaría con cifras proporcionales?"*.
+* **Respuesta de Alejo:**
+* **No deben esperar encontrar un quipu arqueológico con los mismos números exactos de Huánuco (4,000, 800, 700, 500)**, porque el de Huánuco es el caso ideal perfecto de **planificación estatal**.
+* En los museos y bases de datos hay poquísimos quipus de planificación estatal. El **98% de los quipus arqueológicos** conservados provienen de la costa (**Lima e Ica**) y corresponden al nivel local o regional.
+* Por lo tanto, en la base de datos hay que buscar **quipus de ejecución o rendimiento** (no de planificación): quipus que mantengan la **estructura y el orden de las 6 categorías locales**, pero con cifras variables que reflejan las tareas realmente cumplidas durante el año, las cuales luego se contrastaban en las asambleas anuales frente a lo programado en el plan estatal.

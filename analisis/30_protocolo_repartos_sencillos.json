@@ -1,0 +1,19 @@
+{
+  "estado": "Refinamiento exploratorio posterior a26-29; buscar propiedades compartidas, no duplicados del ejemplo",
+  "semilla": 2026112930,
+  "B": 4999,
+  "referencias_pasos": [1000, 500],
+  "rejillas_denominadores": [100, 200, 400],
+  "interpretacion_rejillas": "Porcentajes múltiplos exactos de1%,0.5%,0.25%, sin catálogo de tasas particulares. Son variantes anidadas, no evidencias independientes.",
+  "referencia": "D=paso*floor(T/paso+0.5),D>=1000,|T-D|/D<=5%; las partes originales nunca se redondean",
+  "familia_grupos": "Cualquier grupo registrado válido y completo,>=4 cantidades positivas,>=3 cantidades positivas distintas;>=60% de las positivas sobre la rejilla. Una vez por pieza.",
+  "familia_bloques": "Seleccionar primero el par de bloques adyacentes con menor error simétrico, cada uno>=1000 y>=4 cuerdas, entre fronteras de grupos completos. No atravesar ausencias. Empate determinista por orden de búsqueda del28. >=4 cantidades positivas por lado,>=3 cantidades positivas distintas en la unión,>=60% de positivas en rejilla EN CADA LADO. No elegir otro par para mejorar porcentajes.",
+  "definitions": {"local_5":"Primera corrida: error<=5%,D calculado deA+B. Se conserva sin cambios.","contextual_10":"Revisión tras comprobar el propio modelo: error<=10% (1500/1380 difieren8.33%). Si todas lasL1 son conocidas,D se calcula de su cuenta completa; de lo contrario,deA+B. La política depende de la máscara fija, no del mejor ajuste. Reconoce cierre u otras cantidades fuera de los bloques sin tratarlas como población."},
+  "enmienda": "La primera corrida local_5 ya se había inspeccionado cuando se añadió contextual_10. Se conserva la tabla de24 contrastes anterior y se ajustan ambas juntas. Es una revisión exploratoria, no una preregistración ni confirmación independiente.",
+  "controles": "Valores conocidos mezclados dentro de cada pieza con máscara fija; grupos completos transportados entre posiciones compatibles con mismo tamaño y máscara. Repetir selección del mejor par y referencia en cada réplica. Preservar identidades y datos faltantes.",
+  "multiplicidad": "Por definición:2 familias*2 referencias*3 rejillas*2 nulos=24 contrastes,Holm24. Conservar las24 anteriores local_5 y ajustar las48 juntas. Con las144 del28 y24 del26/27,Holm216. Los contrastes de grupos duplicados entre definiciones se conservan de forma conservadora. No selección de cohorte adicional ni p individuales.",
+  "calibracion": "Prueba sintética del modelo23 y caso con tasas diferentes; no exige replicar sus porcentajes. Registrar invariancia y candidatos descriptivos aunque no exista exceso estadístico.",
+  "inspeccion_fisica": "Posterior y descriptiva, sin modificar selección ni p: hueco real START_POSITION-END_POSITION en el corte, comparado con los límites entre grupos dentro de ambos bloques. NE si faltan límites; SI solo si es máximo único con tolerancia numérica1e-8. La geometría local puede estar disponible aunque el resto de la pieza sea incompleto.",
+  "limites": "Selecciona el par más equilibrado, no todos los pares que podrían tener buenos porcentajes. Una coincidencia aritmética no prueba población, estatal/local ni uso administrativo. No hay clasificador histórico ni modificación delTop5.",
+  "salida": "Solo agregados y perfiles escalares derivados públicos; inventarios y detalles completos quedan en/tmp. Corpus solo lectura."
+}

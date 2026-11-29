@@ -1,0 +1,13 @@
+category,pattern,n_records,evaluable_q,scored_configuration_q,exact,within10,within20,outside_primary_within20
+extractores,extractores_2_1_repetido,576,242,242,0,1,9,1
+extractores,extractores_relacion_repetida,576,242,128,3,38,55,7
+tejedores,tejedores_10_1,576,395,395,11,80,119,31
+tejedores,tejedores_dominante_subordinado,576,395,311,311,311,311,105
+productores,productores_1_1_1_1_5,576,242,242,1,7,26,3
+productores,productores_tres_iguales_uno_mayor,576,242,214,19,38,59,9
+artesanos,artesanos_tres_iguales,576,313,313,41,77,116,27
+estatal,estatal_tres_pares,576,198,170,1,6,19,2
+estatal,estatal_tres_pares_ordenados,576,198,130,0,2,10,2
+cierre,pareja_extremo,576,205,205,24,51,68,25
+pastores_proxy,hija_sobre_padre_1_6,576,285,285,27,86,119,30
+cazadores,singleton_sin_firma,576,0,0,0,0,0,0

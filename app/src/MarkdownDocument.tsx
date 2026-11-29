@@ -8,8 +8,12 @@ export function documentLink(href: string, path: string) {
   const url = new URL(href, repository + path);
   const filename = decodeURIComponent(url.pathname);
   const local = url.origin === 'https://github.com' && filename.startsWith('/stg101/quipu-brothers/blob/master/');
-  const finding = local ? filename.match(/\/(H-0(?:0[1-9]|1[0-6]))-[^/]+\/README\.md$/)?.[1] : undefined;
-  const source = finding || (local && filename.endsWith('/Algoritmo.Bootcamp/Algoritmo Detalle.md') ? 'BOOTCAMP' : undefined);
+  const finding = local ? filename.match(/\/(H-0(?:0[1-9]|1[0-7]))-[^/]+\/README\.md$/)?.[1] : undefined;
+  const noteNames: Record<string, string> = { 'clusters-y-similares-ejecutados.md':'SIMILARES', 'catalogo-de-compatibilidad-con-el-modelo.md':'REPARTOS', 'perfiles-parciales-y-datos-danados.md':'PARCIALES', 'cobertura-integral-del-modelo.md':'COBERTURA', 'separadores-y-pareja-final.md':'SEPARADORES', 'metodologia-de-trabajo.md':'METODOLOGIA' };
+  const note = local && filename.includes('/recursos/equipo/notas/') ? noteNames[filename.split('/').pop() || ''] : undefined;
+  const relative = local ? filename.slice('/stg101/quipu-brothers/blob/master/'.length) : '';
+  const project = ({ 'BASES.md':'BASES', 'README.md':'README', 'AGENTS.md':'GUIA', 'recursos/equipo/hallazgos/README.md':'REGISTRO', 'recursos/equipo/hallazgos/PLANTILLA.md':'PLANTILLA' } as Record<string,string>)[relative];
+  const source = finding || note || project || (local && filename.endsWith('/Algoritmo.Bootcamp/Algoritmo Detalle.md') ? 'BOOTCAMP' : undefined);
   return { href: url.href, source };
 }
 

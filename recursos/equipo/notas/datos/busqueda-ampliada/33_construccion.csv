@@ -1,0 +1,23 @@
+q,record,family,side,n_cords,known_color,n_colors,dominant_color,dominant_color_count,known_RV,unknown_RV,known_SZ,unknown_SZ,R,V,S,Z
+QU0109,1,reparto,A,9,9,3,W,6,0,9,9,0,0,0,9,0
+QU0109,1,reparto,B,9,9,2,W,6,0,9,9,0,0,0,9,0
+QU0109,1,reparto_con_motivo_localizado,A,12,12,3,W,8,0,12,12,0,0,0,12,0
+QU0109,1,reparto_con_motivo_localizado,B,12,12,2,W,8,0,12,12,0,0,0,12,0
+QU0120,1,reparto,A,15,15,4,DB -CB,5,0,15,15,0,0,0,15,0
+QU0120,1,reparto,B,16,16,3,YG,8,0,16,16,0,0,0,16,0
+QU0120,1,reparto_con_motivo_localizado,A,15,15,4,DB -CB,5,0,15,15,0,0,0,15,0
+QU0120,1,reparto_con_motivo_localizado,B,16,16,3,YG,8,0,16,16,0,0,0,16,0
+QU0150,1,reparto,A,14,14,6,LB,4,0,14,14,0,0,0,14,0
+QU0150,1,reparto,B,14,13,6,LB,4,0,14,14,0,0,0,14,0
+QU0150,1,reparto_con_motivo_localizado,A,14,14,6,LB,4,0,14,14,0,0,0,14,0
+QU0150,1,reparto_con_motivo_localizado,B,14,13,6,LB,4,0,14,14,0,0,0,14,0
+QU0168,1,reparto,A,4,4,3,B,2,0,4,0,4,0,0,0,0
+QU0168,1,reparto,B,4,4,3,B,2,0,4,0,4,0,0,0,0
+QU0184,1,reparto,A,4,4,1,W,4,0,4,0,4,0,0,0,0
+QU0184,1,reparto,B,5,5,1,W,5,0,5,0,5,0,0,0,0
+QU0184,1,reparto_con_motivo_localizado,A,4,4,1,W,4,0,4,0,4,0,0,0,0
+QU0184,1,reparto_con_motivo_localizado,B,5,5,1,W,5,0,5,0,5,0,0,0,0
+QU0552,1,reparto,A,4,4,4,W,1,4,0,4,0,3,1,4,0
+QU0552,1,reparto,B,8,8,7,MB,2,8,0,8,0,0,8,8,0
+QU0552,1,reparto_con_motivo_localizado,A,4,4,4,W,1,4,0,4,0,3,1,4,0
+QU0552,1,reparto_con_motivo_localizado,B,8,8,7,MB,2,8,0,8,0,0,8,8,0

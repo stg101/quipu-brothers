@@ -1,0 +1,39 @@
+{
+  "status": "Exploratorio: hipótesis de una nueva consulta, fijada antes de esta corrida; sin validación externa",
+  "seed": 2026112926,
+  "B": 4999,
+  "cohort": "Misma cohorte conservadora del módulo21 (U conservado); solo L1 enteramente observadas y utilizables para totales y mitades",
+  "totals": "Sumas de L1, no censos ni presupuestos validados; pueden sumar resumen y detalle. Sin subsidiarias. Grupos completos válidos con >=2 cuerdas se cuentan aparte. Frecuencias descriptivas sin p-valores.",
+  "target_totals_descriptive": [
+    1000,
+    2000,
+    3000,
+    4000,
+    5000,
+    10000
+  ],
+  "target_totals_scope": "Múltiplos aritméticos para explorar la consulta; no catálogo de unidades históricas establecido por frecuencias",
+  "balance": "Todas las fronteras entre grupos contiguos, >=2 grupos y >=4 cuerdas a cada lado, ambas sumas >=100. No permite subconjuntos arbitrarios, reordenar para conseguir igualdad ni saltar NULL.",
+  "tolerances_symmetric": [
+    0,
+    0.05,
+    0.1
+  ],
+  "nulls": [
+    "Barajar grupos completos solo entre posiciones con el mismo número de cuerdas: conserva elegibilidad estructural",
+    "Barajar valores L1 entre posiciones, manteniendo los grupos"
+  ],
+  "cohorts_for_inference": [
+    "todas_completas",
+    "protocolos_completos"
+  ],
+  "inference": "Repetir toda la selección del mejor corte en cada réplica. Contar fichas que cumplen cada tolerancia. Holm conjunto sobre los12 contrastes; corrige esta consulta, no todo el historial de exploración. No declara significación individual. La cohorte se fija por estructura y total>=200 (invariantes de los nulos), sin excluir por fallo de una suma lateral>=100 observada.",
+  "external_budget": "En referencia Huánuco, auditar equivalencia algebraica: porcentaje entero de4000 equivale a múltiplo de40; paso de0,25% equivale a múltiplo de10. No se interpreta esa equivalencia como evidencia independiente.",
+  "limitations": [
+    "Dos sumas semejantes no identifican estatal/local",
+    "Suma registrada no equivale a población de referencia",
+    "Cohorte de valores completos puede sesgarse hacia piezas pequeñas o simples",
+    "Un nulo intra-ficha conserva el total y no puede probar si ese total es históricamente preferido",
+    "Las pruebas previas de geometría independiente del módulo21 se conservan como contraste separado"
+  ]
+}

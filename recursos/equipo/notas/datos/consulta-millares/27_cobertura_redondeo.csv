@@ -1,0 +1,13 @@
+scope,tolerance,grid_percent,n_units,eligible_units,eligible_quipus,hit_units,hit_quipus,units_without_between_quipu_exchange
+L1_completas,0.02,1.0,27,3,3,0,0,17
+L1_completas,0.02,0.25,27,3,3,0,0,17
+L1_completas,0.05,1.0,27,6,6,0,0,17
+L1_completas,0.05,0.25,27,6,6,0,0,17
+L1_completas,0.1,1.0,27,8,8,0,0,17
+L1_completas,0.1,0.25,27,8,8,1,1,17
+grupos_completos,0.02,1.0,811,46,24,2,2,28
+grupos_completos,0.02,0.25,811,46,24,2,2,28
+grupos_completos,0.05,1.0,811,81,39,4,3,28
+grupos_completos,0.05,0.25,811,81,39,4,3,28
+grupos_completos,0.1,1.0,811,124,46,6,5,28
+grupos_completos,0.1,0.25,811,124,46,6,5,28

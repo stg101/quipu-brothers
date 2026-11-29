@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| **Estado** | 🟡 Candidato / 🔵 En validación / 🟢 Validado / ⚪ Descartado |
+| **Estado** | 🟡 Candidato / 🔵 En validación / 🟢 Validado / 🟠 No concluyente / ⚪ Descartado |
 | **Pregunta guía** | Nivel 1 / 2 / 3 |
 | **Autor(es)** | Nombre |
 | **Fecha** | AAAA-MM-DD |
@@ -34,6 +34,8 @@ SELECT quipu_id, total_value FROM cords WHERE ...;
 ## Controles e incertidumbre (¿no es azar?)
 
 Qué se hizo para descartar que el patrón aparezca por casualidad (líneas base aleatorias, conteos esperados, cuántos quipus lo cumplirían por azar, etc.). Clave para la pregunta guía 3.
+
+Publicar magnitudes continuas, cobertura, nulo y familia de pruebas. Una p ajustada alta no es probabilidad de falsedad ni basta para descartar el patrón. Si la evidencia es insuficiente, explicar qué queda no concluyente; si se descarta, identificar el error o incompatibilidad concreta. Las tasas de simulación deben distinguirse del rendimiento real en el corpus.
 
 ## Siguientes pasos / notas
 
