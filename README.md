@@ -26,17 +26,21 @@ Sus afirmaciones orientan las hipótesis; no sustituyen su comprobación arqueol
 ```
 .
 ├── analisis/                       # Scripts Python reproducibles (01–25, solo lectura sobre el corpus)
-├── app/                            # App Node/TS, migraciones Kysely y loader de BD
-├── infra/                          # Terraform (Postgres privado en GCP) y túnel IAP
+├── app/                            # Demo React y API Python local (sin Postgres ni Terraform)
 ├── recursos/
 │   ├── oficiales/                  # Referencias oficiales (data/ ignorado por git)
 │   └── equipo/                     # Notas, borradores y hallazgos (H-001–H-016)
 ├── BASES.md                        # Bases y reglas oficiales de la hackatón (referencia)
 ├── LICENSE                         # Licencia MIT
+├── netlify.toml                    # Configuración de Netlify: publica app/
 └── README.md                       # Este archivo
 ```
 
 ## Reproducción
+
+La demo local se ejecuta con `cd app && npm ci && npm run dev`; ver [`app/README.md`](./app/README.md). La infraestructura Terraform/Postgres anterior fue retirada y no es necesaria para esta demo.
+
+Se conserva `netlify.toml` del remoto, que publica `app/` sin build. Esa configuración histórica **no ejecuta la demo React con su API Python**: el despliegue requiere una configuración específica y respetar las restricciones del corpus. La demo documentada aquí se sirve localmente.
 
 ### Requisitos
 
@@ -114,6 +118,7 @@ De acuerdo con la sección 9 de las bases, se declara **qué herramientas de IA 
 
 | Herramienta de IA | Parte / componente | Qué hizo |
 | --- | --- | --- |
+| Codex (OpenAI) | Integración de cambios remotos y demo (`README.md`, `app/README.md`, `app/package.json`) | Resolución de conflictos entre la eliminación remota de Terraform/Postgres y la demo nueva, conservando ambos historiales; retiro de comandos y dependencias de la base de datos eliminada y aclaración del alcance de la configuración histórica de Netlify. |
 | Codex (OpenAI) | Gráficos estadísticos didácticos de la demo (`app/src/StatisticalCharts.tsx`, `app/demo/build_chart_summary.py`, API y `H-016/datos/intervalos_controles_154.csv`) | Visualización de variación de controles mediante intervalos centrales de conteos, comparación de las cuatro tolerancias con selección sincronizada y agrupación de los 21 contrastes positivos en cuatro familias; extracción reproducible de solo intervalos agregados de las corridas20/21 homogéneas, cotejo con Holm-154 publicado, pruebas de integridad y etiquetas accesibles. No recalcula inferencias ni simula distribuciones para el dibujo. |
 | Codex (OpenAI; subagente de revisión estadística) | Reorientación de la demo/presentación al modelo Bootcamp (`app/src/BootcampChapters.tsx`, `journey.ts`, API y documentación), actualización física y corrección de convergencia (`analisis/25_*`, `H-016`) | Construcción y revisión didáctica del orden explicativo modelo → integridad → relaciones locales/estatales → alcance; explicación autocontenida para el jurado, ejemplos con cantidades reales, etiquetas, factores y sumas antes de presentar proporciones; vista breve de cuatro capítulos y recorrido completo, controles por tolerancia/cohorte/nulo con lectura de los 154 contrastes públicos, fuente principal accesible, distinción entre positivos/negativos/no contrastables, corrección de cifras físicas y del descarte H6 antiguo; Holm conjunto de las 12 pruebas de convergencia preservando Holm por bloque y límites por solapamiento; validación de compilación, API, renderizado y pruebas. |
 | Antigravity / Gemini (Google; subagentes coordinados) | Cierre de auditoría Bootcamp: sensibilidad física `H-015` (`analisis/23_*`), multiplicidad conjunta Holm-154 (`analisis/24_*`, refinamiento `B=4999` en `21_*`), cruces color/región/convergencia (`analisis/25_*`) e integración documental (`H-010`, `H-015`, `H-016`, índices) | Auditoría en solo lectura de `H-015` (reproducción `34/34` del legado, cuantificación con/sin `U` y corrección de alcance de `strict_tiers` en `U1`+no-`B`), cálculo de Holm conjunto sobre `154` contrastes (`20+21`) con refinamiento Monte Carlo homogéneo `B=4999`, pruebas nulas de complementariedad dual cromática (`:`/`-`), contraste Sierra vs. Costa estratificado por tamaño y convergencia de 5 motivos + Top 5, tests unitarios (`test_23`, `test_24`, `test_25`) y redacción/actualización de `H-010`, `H-015`, `H-016`, `README.md` y `analisis/README.md`. |
@@ -124,7 +129,11 @@ De acuerdo con la sección 9 de las bases, se declara **qué herramientas de IA 
 | Claude Code (Anthropic) | Documentación | Extracción y formateo de las bases a `BASES.md`, redacción del README y de los READMEs de recursos. |
 | Claude Code (Anthropic) | Recursos / corpus | Catálogo del corpus Open Quipu y script de descarga (`recursos/oficiales/descargar-corpus.sh`). |
 | Claude Code (Anthropic) | Gestión de tareas | Creación de las tareas iniciales en Linear. |
-| Claude Code (Anthropic) | Infraestructura y base de datos (`app/`, `infra/`) | Scaffold de Terraform (Postgres privado en GCP), migraciones Kysely del esquema del corpus y loader Python (`db/load.py`). |
+| Claude Code (Anthropic) | Infraestructura y base de datos (`app/`, `infra/`; retiradas) | Scaffold de Terraform (Postgres privado en GCP), migraciones Kysely del esquema del corpus y loader Python (`db/load.py`), posteriormente eliminados al descartar estos componentes. |
+| Codex (OpenAI) | Retiro de infraestructura y aplicación | Eliminación de `infra/` y del contenido de `app/`, y actualización de la documentación por decisión del equipo. |
+| Codex (OpenAI) | Configuración de Netlify | Creación de `netlify.toml` para publicar `app/` sin build y documentación de los requisitos del despliegue. |
+| Codex (OpenAI) | Resolución de conflictos del README | Integración de las actualizaciones de investigación del remoto conservando `infra/` eliminada, `app/` vacía y la configuración de Netlify; ajuste de referencias a la demo retirada. |
+| Antigravity (Google / Gemini) | Análisis de patrones y hallazgos (`recursos/equipo/hallazgos/H-001` a `H-005`) | Experimentos exploratorios sobre el corpus Medium/Large, pruebas nulas por permutación/binomial y redacción de fichas de hallazgos. |
 | Antigravity / Gemini (Google) | Transcripción de la presentación (`recursos/oficiales/presentacion.md`) | Extracción de audio con `ffmpeg` y transcripción íntegra a Markdown del video de inauguración y presentación del modelo (`presentacion.mp4`). |
 | Antigravity / Gemini (Google) | Orquestación de investigación, taxonomía y auditoría forense (`analisis/03_taxonomia_y_auditoria_large.py`, `H-002`, `H-003`) | Coordinación del loop de Rondas 1–4 sobre Medium + Large, diseño de la taxonomía estructural de 587 fichas, auditoría forense de `QU0552` (`S→Z` y rotura a 8 cm) y descarte de artefactos de rotura/codificación en `large/quipus.sqlite`; redacción de fichas `H-001`–`H-005` y empaquetado reproducible en `analisis/`. |
 | Codex (OpenAI) | Controles nulos y pruebas anti-artefacto (`analisis/01_controles_nulos_h6.py`, `H-001`) | Barrido de patrones cromáticos `A-B-A-B-A-B`, pruebas permutacionales (1 999 permutaciones) para 1A/1B/1C, test de especificidad de las 360 permutaciones de `H6`, nulo estricto de grupos intactos, contraste del número 6 y cruce con cuotas. |

@@ -8,30 +8,21 @@
     "build": "tsc -p tsconfig.web.json && vite build",
     "preview": "node scripts/dev.mjs --preview",
     "test:demo": "python3 -m unittest discover -s demo -p 'test_*.py'",
-    "charts:summary": "python3 demo/build_chart_summary.py",
-    "migrate": "tsx db/migrate.ts up",
-    "migrate:down": "tsx db/migrate.ts down",
-    "migrate:status": "tsx db/migrate.ts status",
-    "codegen": "kysely-codegen --out-file db/types.ts"
+    "charts:summary": "python3 demo/build_chart_summary.py"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.0",
     "@fontsource/ibm-plex-mono": "^5.3.0",
-    "kysely": "^0.27.4",
     "lucide-react": "^1.83.0",
     "motion": "^14.14.0",
-    "pg": "^8.13.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@types/node": "^22.9.0",
-    "@types/pg": "^8.11.10",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
-    "dotenv": "^16.4.5",
-    "kysely-codegen": "^0.17.0",
     "tsx": "^4.19.2",
     "typescript": "^5.6.3",
     "vite": "^8.4.0"
