@@ -40,20 +40,17 @@ export function Cords({ values, factor, labels, details }: { values: number[]; f
 }
 
 function ModelClues() {
-  const [part,setPart] = useState(0), [scale,setScale] = useState(0);
+  const [part,setPart] = useState(0);
   const parts = [
     { label:'Parejas estatales', values:[400,400,150,150,200,200], factor:50, labels:stateServiceLabels, text:'Tres parejas iguales, cada una con una magnitud distinta. La pista es cómo se relacionan las cantidades, no que todos los quipus tengan 400 o 150.' },
     { label:'Relaciones locales', values:[40,40,40,60], factor:20, labels:['Maíz','Ají','Sal','Coca'], text:'En los productores del modelo, tres servicios tienen la misma cantidad y otro una mayor. Probamos tanto la razón exacta 1 : 1 : 1 : 1,5 como la propiedad más general de «tres iguales y uno mayor».' },
     { label:'Pareja de cierre', values:[500,500], factor:500, labels:['Servicio militar','Sustento local'], text:'Al final, 500 y 500 forman otra pareja. Buscamos extremos con cantidades semejantes, sin exigir 500 ni atribuirles automáticamente esas funciones.' },
   ];
-  const p = parts[part], multiplier = [1,.5,2][scale];
+  const p = parts[part];
   return <div className="exhibit q1-model">
     <Choices items={parts.map(p=>p.label)} value={part} onChange={setPart} label="Elegir una pista de Huánuco"/>
     <p aria-live="polite">{p.text}</p>
-    <Cords values={p.values.map(v=>v*multiplier)} factor={p.factor*multiplier} labels={p.labels} details={part===0 ? stateServiceDetails : undefined}/>
-    <div className="q1-scale"><span>¿Y si otra población usaba otra escala?</span><Choices items={['Modelo','Ejemplo: mitad','Ejemplo: doble']} value={scale} onChange={setScale} label="Cambiar la escala de la ilustración"/></div>
-    <p className="q1-equation">{p.values.map(v=>n(v*multiplier)).join(' + ')} = <strong>{n(p.values.reduce((a,b)=>a+b,0)*multiplier)}</strong></p>
-    {scale > 0 && <p className="caption">Ejemplo inventado al cambiar la escala. El modelo documentado se ve en «Modelo»; este control no ejecuta un análisis.</p>}
+    <Cords values={p.values} factor={p.factor} labels={p.labels} details={part===0 ? stateServiceDetails : undefined}/>
   </div>;
 }
 

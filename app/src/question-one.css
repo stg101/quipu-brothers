@@ -16,8 +16,6 @@
 .q1-cord-value { font: 22px 'DM Sans Variable', sans-serif; font-weight: 550; fill: var(--ink); }
 .q1-cord-factor { font: 14px 'IBM Plex Mono', monospace; fill: var(--muted); }
 .q1-cords figcaption { color: var(--muted); font-size: 12px; line-height: 1.7; margin-top: 22px; }
-.q1-scale { border-top: 1px solid var(--line); padding-top: 16px; display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; font-size: 14px; }
-.q1-scale .choices button { font-size: 12px; padding: 8px 10px; }
 .q1-equation { font-size: 17px; color: var(--muted); margin-top: 18px; }
 .q1-equation strong { color: var(--ink); font-weight: 550; }
 .q1-pivot { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; color: var(--muted); padding: 0 4px; }
