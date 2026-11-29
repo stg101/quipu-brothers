@@ -46,7 +46,7 @@ El punto de entrada es `Algoritmo Detalle.md`, referencia principal del equipo. 
 | Ampliar la búsqueda | H-006–H-009 | Deducciones, contabilidad, gramática posicional de color y plantillas. |
 | Volver a contrastar | H-010–H-011 | Pares y bordes, descarte antiguo del orden explícitamente corregido, control por tipo de nudo. |
 | Conectar los registros | H-012 | Redes y pares entre colecciones, distinguiendo redescubrimientos de resultados nuevos. |
-| Revalidar lo encontrado | H-013–H-016 | Top Cords, árboles y física corregida: 154/184 en longitud, 93/98 en altura; U sin acabado se conserva. Cierre con cinco hallazgos principales y sus evidencias concretas. |
+| Lo que pudimos comprobar | H-012, H-014, H-016; H-013/H-015 como ampliación | Historia visual en tres escalas: una cuerda resume hijas, relaciones entre quipus y cuatro formas del modelo frente al corpus. Cierre breve con alcance y límites. |
 
 Los controles de «Contrastar las relaciones» leen `H-016/datos/resumen_multiplicidad_154.csv`, sin calcular p en el navegador ni elegir solo tolerancias positivas. Incluyen las condiciones que no pasan (por ejemplo, pareja extrema al 5 % en todas las fichas: Holm-154=0,127). La composición y el orden intragrupo son preguntas diferentes; un nulo que conserva la propiedad puede ser invariante. El error de tolerancia tampoco es idéntico en los módulos20 y21. Esquemas normalizados están rotulados como ilustraciones; no representan mediciones ni nuevos ejemplos arqueológicos.
 
@@ -58,9 +58,11 @@ La demo se entiende sin abrir el repositorio. Los archivos y códigos de anális
 
 Los términos técnicos se explican cuando son necesarios; fórmulas y detalles de corrección quedan en desplegables. Los resultados negativos y las correcciones conservan la misma visibilidad narrativa que los positivos.
 
-### Conclusiones explícitas
+### Un cierre que muestra la evidencia
 
-Ambos recorridos terminan con un balance autocontenido. La vista breve añade «Conclusiones sobre el modelo»: cuatro relaciones con conteos observados, esperados y condiciones; el orden local corregido; negativos y límites; y el papel exploratorio de las cinco piezas priorizadas. El recorrido completo amplía ese mismo cierre con cuentas verificables (QU0333 y el redescubrimiento de QU0131), conexiones entre piezas (Puruchuco e Incahuasi) y sensibilidad física. Se distingue redescubrimiento de un resultado nuevo, conteo descriptivo de inferencia y regularidad numérica de identificación histórica. No hay nuevos análisis ni cambios de resultados en este resumen.
+El capítulo final se rediseñó como una historia en tres escalas, sustituyendo el perfil abstracto de «posiciones» y el resumen extenso añadido después. Primero muestra una cuenta real de QU0333: valor de la cuerda padre, hijas y suma, con tres ejemplos seleccionables. Después compara QU0502 con QU0487/QU0499 en Incahuasi; una cuadrícula distingue igualdades exactas, aproximaciones y casos sin coincidencia. Por último contrasta cuatro formas del modelo con conteos originales y controles del corpus. La conclusión breve separa operación comprobable, compatibilidad con el modelo y significado histórico abierto.
+
+La vista breve conserva ese mismo cierre compacto. Las cifras de método, la evidencia física y la diferencia entre seis cuerdas de un grupo y seis categorías históricas quedan como ampliaciones desplegables o fuentes, sin abrir la historia ni duplicar los capítulos previos. No se modifican análisis ni resultados.
 
 ### Gráficos para explicar la comparación
 

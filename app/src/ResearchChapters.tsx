@@ -3,7 +3,7 @@ import { ArrowDown, ChevronRight, GitBranch, Plus } from 'lucide-react';
 import { fmt } from './components';
 import { Bars, Choices, Stat, StorySection, Takeaway, Unavailable } from './Story';
 import type { JourneyData } from './journey';
-import Conclusions from './Conclusions';
+import FinalEvidenceChapter from './FinalEvidenceChapter';
 
 export default function ResearchChapters({ chapter, data, error }: { chapter: string; data: JourneyData | null; error: string }) {
   switch (chapter) {
@@ -13,7 +13,7 @@ export default function ResearchChapters({ chapter, data, error }: { chapter: st
     case 'corpus': return <Corpus/>;
     case 'contrastes': return <Contrasts/>;
     case 'redes': return <Networks/>;
-    case 'revalidacion': return <Revalidation data={data} error={error}/>;
+    case 'revalidacion': return <FinalEvidenceChapter data={data} error={error}/>;
     default: return null;
   }
 }
@@ -185,31 +185,6 @@ function Networks(){
     </StorySection>
     <StorySection chapter="redes" index={2} title="Las 42 plantillas no hacían todas lo mismo." question="Volvimos a los perfiles repetidos de la ronda 5 y distinguimos su operación, en vez de tratarlos como una sola familia." source={['H-009','H-012']}>
       <div className="exhibit"><Choices items={templates.map(t=>t[0])} value={template} onChange={setTemplate} label="Anatomía de las plantillas"/><div className="result-panel"><Stat value={`${templates[template][1]} / 42`} label={templates[template][0]}/><p aria-live="polite">{templates[template][2]}</p></div><p className="caption">Las cinco categorías reúnen 5 + 1 + 5 + 5 + 26 = 42 fichas. Describen la operación observada, sin traducir su contenido histórico.</p></div>
-    </StorySection>
-  </>;
-}
-
-function Revalidation({ data, error }: { data: JourneyData | null; error: string }){
-  const [profile,setProfile]=useState(0);
-  const [tree,setTree]=useState(0);
-  const [reveal,setReveal]=useState(false);
-  const [physics,setPhysics]=useState(0);
-  const trees=[{parent:8,children:[2,1,1,4],cord:71},{parent:11,children:[1,1,1,2,2,4],cord:74},{parent:54,children:[3,10,1,10,30],cord:152}];
-  const branch=trees[tree];
-  const physical=[{value:'154 / 184',label:'quipus con cuerdas anudadas más cortas que las intactas sin nudos',effect:'−3,89 cm de diferencia media · incluye cuerdas sin acabado',text:'Es compatible con cuerdas preparadas a una longitud de base y acortadas por el anudado. La medición no demuestra por sí sola una secuencia histórica única de fabricación.'},{value:'93 / 98',label:'quipus con nudos simples de decenas más cerca del cordón que los nudos de unidades',effect:'93 de 98 registros conservan la diferencia de altura',text:'La primera cuenta daba 146 de 153, pero incluía cuerdas rotas y registros que no cumplían el filtro anunciado. Al corregirlo, 93 de 98 conservan la diferencia. Comparamos tipos físicos de nudo: usar una altura para asignar un valor y luego presentar esa misma altura como prueba del valor habría sido circular.'},{value:'24 × 4',label:'canutos por cuatro cuerdas en QU0368, Valle de Pisco',effect:'96 cuerdas envueltas',text:'Es el único quipu curado mapeado en ese inventario de canutos. Es un caso descriptivo documentado, no una frecuencia general del corpus.'}];
-  return <>
-    <StorySection chapter="revalidacion" index={0} title="Encontramos seis posiciones, pero no eran las seis de Huánuco." question="La frecuencia bruta de «seis» no había sido especial. Otra pregunta fue si grupos completos de seis cuerdas compartían una distribución posicional y un modo de totalizar." source={['H-001','H-013']}>
-      <div className="exhibit"><Choices items={['Distribución de Huánuco','Perfil del conjunto M = 6','Cuerdas de resumen adyacentes']} value={profile} onChange={setProfile} label="Revalidación de seis posiciones"/>{profile===2?<><Bars unit="Cuerdas de resumen que igualan exactamente al grupo vecino" rows={[{label:'Observadas',value:46,accent:true},{label:'Esperadas al permutar',value:3.3}]} max={50}/><p>Son 46 de 127 cuerdas superiores adyacentes evaluadas en 23 fichas limpias. De las 46 sumas exactas, 32 corresponden a grupos de seis cuerdas.</p></>:<Bars unit="Distribución porcentual por posición · valores redondeados" max={50} rows={(profile?[6.1,19.4,10.5,45.7,8.9,9.5]:[26.1,31.9,17.4,13,2.9,8.7]).map((value,i)=>({label:`Posición ${i+1}`,value,accent:profile?i===3:i===1}))}/>}<p className="caption">El perfil M = 6 se estudió en 20 fichas con al menos tres grupos completos de seis. La semejanza entre posiciones sobrevivió al control de un solo quipu por museo (13 museos). No es el mismo universo ni la misma prueba de H-001.</p></div>
-      <Takeaway title="Una revisión cambió cómo enlazábamos las cuerdas.">Las cuerdas superiores de resumen estaban registradas en su propio grupo, junto al grupo que sumaban. Exigir vecindad física corrigió el emparejamiento inicial. Huánuco no registra esas cuerdas superiores.</Takeaway>
-    </StorySection>
-    <StorySection chapter="revalidacion" index={1} title="Una cuerda podía desglosarse en hijas de otros colores." question="Ampliamos la búsqueda de sumas padre–hijas y corregimos el hecho de haber examinado 186 fichas elegibles." source={['H-008','H-014']}>
-      <div className="exhibit"><h3>QU0333 · Nazca</h3><Choices items={trees.map(t=>`Cuerda ${t.cord}`)} value={tree} onChange={n=>{setTree(n);setReveal(false);}} label="Ejemplos publicados del árbol contable"/><div className="sum-tree"><div className="parent-value"><span>Cuerda padre</span><strong>{branch.parent}</strong></div><ArrowDown size={26}/>{reveal?<><div className="child-values">{branch.children.map((v,i)=><span key={i}>{v}</span>)}</div><p className="sum-result">{branch.children.join(' + ')} = <strong>{branch.parent}</strong></p></>:<button className="primary" onClick={()=>setReveal(true)}><Plus size={18}/>Ver sus cuerdas hijas</button>}</div><p>En QU0333, 16 de 70 padres con varias hijas suman exactamente su desglose. Es el único árbol de varias hijas que supera la corrección de esta prueba.</p><p className="caption">QU0246 y QU0427 se sostienen principalmente como relaciones espejo de una hija, no como árboles equivalentes. El desglose tampoco se generaliza de forma recursiva al siguiente nivel.</p></div>
-    </StorySection>
-    <StorySection chapter="revalidacion" index={2} title="La materia ofrecía una comprobación independiente." question="La auditoría precisó el alcance de la grilla y comparó políticas de terminación. U significa sin acabado, no roto ni desconocido: se conserva en la sensibilidad mostrada." source={['H-015','H-016']}>
-      <div className="exhibit"><Choices items={['Longitud de cuerdas','Altura y tipo de nudo','Canutos de Pisco']} value={physics} onChange={setPhysics} label="Evidencia física revisada"/><div className="result-panel"><Stat value={physical[physics].value} label={physical[physics].label} note={physical[physics].effect}/><p aria-live="polite">{physical[physics].text}</p></div></div>
-    </StorySection>
-    <StorySection chapter="revalidacion" index={3} title="Estos son los hallazgos más importantes del recorrido." question="El balance final tiene resultados concretos: relaciones compatibles con Huánuco, operaciones comprobables, conexiones entre piezas y mediciones físicas que conservan su señal. Sus alcances son distintos y los dejamos explícitos." source={['H-008','H-010','H-012','H-014','H-015','H-016']}>
-      <Conclusions data={data} error={error} extended/>
     </StorySection>
   </>;
 }
