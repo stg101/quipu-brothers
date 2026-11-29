@@ -4,6 +4,7 @@ import { fmt } from './components';
 import { Bars, Choices, StorySection, Takeaway, Unavailable } from './Story';
 import Conclusions from './Conclusions';
 import type { JourneyData } from './journey';
+import { NetworkInspection } from './EvidenceExplorations';
 
 const treeExamples = [
   { cord: 71, total: 8, children: [2,1,1,4] },
@@ -25,6 +26,7 @@ function CountTiles({ total, exact, approximate = 0, unit }: { total: number; ex
 
 export default function FinalEvidenceChapter({ data, error }: { data: JourneyData | null; error: string }) {
   const [tree, setTree] = useState(0);
+  const [child, setChild] = useState<number | null>(null);
   const [network, setNetwork] = useState(0);
   const [model, setModel] = useState(0);
   const branch = treeExamples[tree];
@@ -38,13 +40,14 @@ export default function FinalEvidenceChapter({ data, error }: { data: JourneyDat
     <StorySection chapter="revalidacion" index={0} title="Una cuerda podía reunir la cuenta de sus hijas." question="En QU0333, de Nazca, algunas cuerdas tienen otras atadas a ellas. ¿El número de la cuerda principal es la suma de ese detalle?" source={['H-014']}>
       <div className="closing-case">
         <div className="closing-case-label"><strong>QU0333 · Nazca</strong><span>Una cuenta que podemos comprobar</span></div>
-        <Choices items={treeExamples.map(t => `Cuerda ${t.cord} · valor ${t.total}`)} value={tree} onChange={setTree} label="Elegir una cuenta documentada"/>
+        <Choices items={treeExamples.map(t => `Cuerda ${t.cord} · valor ${t.total}`)} value={tree} onChange={value => {setTree(value);setChild(null);}} label="Elegir una cuenta documentada"/>
         <div className="closing-account" aria-live="polite">
           <div className="closing-parent"><span>Cuerda principal #{branch.cord}</span><strong>{branch.total}</strong><span>El valor que registra</span></div>
           <div className="closing-connector"><ArrowDown size={24}/><span>De ella cuelgan {branch.children.length} cuerdas hijas</span></div>
-          <div className="closing-children">{branch.children.map((value,i) => <div key={i}><strong>{value}</strong><span>Hija {i+1}</span></div>)}</div>
-          <p className="closing-equation">{branch.children.join(' + ')} = <strong>{childSum}</strong><span>La suma coincide con la cuerda principal.</span></p>
+          <div className="closing-children">{branch.children.map((value,i) => <button key={i} aria-pressed={child === i} onClick={() => setChild(i)} aria-label={`Inspeccionar hija ${i+1}: valor ${value}`}><strong>{value}</strong><span>Hija {i+1}</span></button>)}</div>
+          <p className="closing-equation">{branch.children.map((value,i) => <span className={`equation-term ${child === i ? 'inspected' : ''}`} key={i}>{i > 0 ? ' + ' : ''}{value}</span>)} = <strong>{childSum}</strong><span>La suma coincide con la cuerda principal.</span></p>
         </div>
+        <p className="child-inspection" aria-live="polite">{child === null ? 'Toca una cuerda hija para localizar su aporte en la suma.' : `Hija ${child+1}: aporta ${branch.children[child]} de las ${childSum} unidades del detalle. «Hija» indica que está atada a la cuerda principal.`}</p>
         <p className="closing-evidence-line"><strong>16 de 70</strong> cuerdas con varias hijas cumplen esta igualdad exacta.</p>
         <details className="method-note"><summary>Cómo comprobamos que merecía atención</summary>
           <CountTiles total={70} exact={16} unit="cuerdas padre evaluadas"/>
@@ -67,6 +70,7 @@ export default function FinalEvidenceChapter({ data, error }: { data: JourneyDat
         <div className="closing-tile-key"><span><i className="exact"/>{target.exact} exactas</span><span><i className="approximate"/>{target.approximate} aproximadas</span><span><i/>{33 - target.exact - target.approximate} sin coincidencia</span></div>
         <p className="caption">Un cuadrado por suma evaluada, agrupados por resultado. Las flechas indican la comparación de cuentas, no el traslado histórico de objetos.</p>
         <details className="method-note"><summary>¿Cómo comprobamos que la conexión era especial?</summary><p>El detector se contrastó con 4 250 pares y tríos de control, incluidos conjuntos comparables por tamaño. Recuperó la red conocida de Puruchuco y señaló esta segunda cadena de Incahuasi. Las aproximaciones siguen la tolerancia declarada en el método; no se confunden con igualdades exactas.</p></details>
+        <NetworkInspection target={target.q}/>
       </div>
       <Takeaway title="Hallazgo: relaciones de detalle y resumen entre piezas.">Algunas cuentas se relacionan más de lo esperado en los controles. Eso orienta la inspección de un archivo, sin traducir todavía su contenido.</Takeaway>
     </StorySection>

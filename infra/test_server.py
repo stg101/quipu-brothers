@@ -109,7 +109,7 @@ class PrivateHTTPTest(unittest.TestCase):
 
     def test_anonymous_page_assets_and_api_are_protected(self):
         with patch.object(server.demo, 'research') as research:
-            for path in ('/', '/assets/app.js', '/api/research', '/api/journey', '/api/findings/BOOTCAMP'):
+            for path in ('/', '/assets/app.js', '/api/research', '/api/journey', '/api/network-examples', '/api/findings/BOOTCAMP'):
                 status, body, headers = self.request(path)
                 self.assertEqual(status, 401, path)
                 self.assertNotIn(b'DEMO PRIVADA', body)

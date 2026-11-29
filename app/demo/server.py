@@ -112,9 +112,45 @@ def research():
                 count=len(matches))
 
 
+@lru_cache(maxsize=1)
+def network_examples():
+    """Cuatro ejemplos completos de H-012, cotejados con score_m2_pair del módulo17.
+
+    Solo lee el corpus local; no exporta cuerdas al código ni repite la inferencia.
+    """
+    with sqlite3.connect((DATA / 'medium/quipus.sqlite').as_uri() + '?mode=ro', uri=True) as connection:
+        connection.execute('PRAGMA query_only=ON')
+        connection.row_factory = sqlite3.Row
+        rows = connection.execute('''SELECT quipu_id, recorded_order, total_value, okr_group_id
+            FROM cord WHERE quipu_id IN ('QU0502', 'QU0487', 'QU0499')
+            AND record_index=1 AND okr_level=1 AND recorded_order>0
+            ORDER BY quipu_id, recorded_order, cord_id''').fetchall()
+    source = [r for r in rows if r['quipu_id'] == 'QU0502']
+    groups = [list(g) for _, g in itertools.groupby(source, lambda r: r['okr_group_id'])]
+    examples = []
+    for target, cords in [('QU0487', (28,45)), ('QU0499', (7,21))]:
+        for group, cord in zip((6,9), cords):
+            values = [r['total_value'] for r in groups[group-1]]
+            value = next(r['total_value'] for r in rows if r['quipu_id'] == target and r['recorded_order'] == cord)
+            if not values or any(v is None for v in values) or value is None:
+                raise ValueError('El ejemplo requiere valores completos')
+            total = sum(values)
+            if abs(total-value) > max(2, math.ceil(.005*total)):
+                raise ValueError('La conexión no satisface el criterio publicado')
+            examples.append(dict(target=target, group=group, cord=cord, values=values, total=total, value=value))
+    return examples
+
+
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = urlsplit(self.path).path
+        if path == '/api/network-examples':
+            try:
+                body = json.dumps(network_examples(), ensure_ascii=False).encode()
+                self.respond(200, body, 'application/json; charset=utf-8')
+            except (OSError, sqlite3.Error, ValueError, IndexError, StopIteration):
+                self.respond(503, b'{"error":"Ejemplos no disponibles"}', 'application/json')
+            return
         if path == '/api/journey' or path.startswith('/api/findings/'):
             try:
                 if path == '/api/journey':

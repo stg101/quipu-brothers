@@ -56,7 +56,20 @@ Los controles de «Contrastar las relaciones» leen `H-016/datos/resumen_multipl
 
 La demo se entiende sin abrir el repositorio. Los archivos y códigos de análisis quedan como respaldo en las fuentes. El hilo visible es: un ejemplo concreto despierta una pregunta; mostramos qué relación sugiere, cómo la pusimos a prueba y qué permite concluir. Las cantidades del modelo aparecen con etiquetas, su suma y el factor que explica las proporciones. Los cambios de escala parten de esas cantidades, y los ejemplos modificados se rotulan como ilustrativos.
 
+Al inicio, un ejemplo de 40/40/40/60 frente a 40/60/40/40 explica qué cambia al reordenar las mismas cantidades; es ilustrativo y no representa una corrida estadística. La revisión de integridad distingue mediante un esquema seleccionable una cuerda intacta sin nudos, una rota y un valor no registrado, sin reconstruir objetos ni convertir ausencias en cero. Estas mejoras sustituyen explicaciones generales dentro de los pasos existentes.
+
 Los términos técnicos se explican cuando son necesarios; fórmulas y detalles de corrección quedan en desplegables. Los resultados negativos y las correcciones conservan la misma visibilidad narrativa que los positivos.
+
+### Exploraciones complementarias
+
+Las explicaciones existentes se conservan. Los desplegables añaden comparaciones concretas sin crear capítulos adicionales:
+
+- Modelo, paso2: parejas de Huánuco junto a cinco parejas documentadas de QU0184, y un esquema que distingue mezclar dentro de grupos de mezclar entre grupos. Las cantidades del segundo esquema son ilustrativas y sus datos ausentes permanecen en su sitio.
+- Patrones, paso2: pareja ilustrativa100/108 para explicar la diferencia relativa simétrica. Su tolerancia se sincroniza con el gráfico del corpus; el ejemplo no se usa como evidencia arqueológica.
+- Candidatos, paso2, y Alcance, paso2: presencias agregadas entre18 configuraciones por pieza. Las marcas están agrupadas por resultado, sin atribuirlas a configuraciones individuales.
+- Capítulo final, paso1: seleccionar una hija resalta su aporte dentro de la suma. Paso2: desplegable con una igualdad y una aproximación para cada destino de Incahuasi.
+
+`/api/network-examples` devuelve exclusivamente cuatro conexiones seleccionadas: grupos6 y9 de QU0502 frente a cuerdas28/45 de QU0487 y7/21 de QU0499. Se cotejaron con el recorrido de `score_m2_pair` del módulo17, reproduciendo los conteos18/33 y15/33 y sus puntuaciones. La API lee las nueve cantidades de cada grupo directamente de Medium en modo de solo lectura y valida completitud y tolerancia. No exporta archivos ni agrega esas cuerdas a los assets compilados. El servidor privado aplica a esta ruta la misma sesión obligatoria que al resto de `/api/*`. Los resultados científicos y el texto de conclusiones no cambian. La idea de juego queda fuera de esta implementación.
 
 ### Un cierre que muestra la evidencia
 

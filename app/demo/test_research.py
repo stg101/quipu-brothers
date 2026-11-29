@@ -1,6 +1,6 @@
 """Contrasta la demo con la evidencia publicada, sin exportar el corpus."""
 import unittest
-from server import DATA, cosine, make_group, research, journey, finding_path
+from server import DATA, cosine, make_group, research, journey, finding_path, network_examples
 
 
 class ResearchTest(unittest.TestCase):
@@ -62,6 +62,19 @@ class ResearchTest(unittest.TestCase):
     def test_comparison_is_invariant_to_scale(self):
         self.assertAlmostEqual(cosine([1, 2, 3], [10, 20, 30]), 1)
         self.assertLess(cosine([3, 2, 1], [1, 2, 3]), .95)
+
+    @unittest.skipUnless((DATA / 'medium/quipus.sqlite').exists(), 'Requiere corpus oficial local')
+    def test_network_examples_reproduce_selected_h012_connections(self):
+        examples = network_examples()
+        self.assertEqual(len(examples), 4)
+        for target in ('QU0487', 'QU0499'):
+            exact, approximate = [r for r in examples if r['target'] == target]
+            self.assertEqual((exact['group'], exact['total'], exact['value']), (6,2089,2089))
+            self.assertEqual((approximate['group'], approximate['total'], approximate['value']), (9,3243,3249))
+        for row in examples:
+            self.assertEqual(len(row['values']), 9)
+            self.assertNotIn(None, row['values'])
+            self.assertEqual(sum(row['values']), row['total'])
 
     @unittest.skipUnless((DATA / 'medium/quipus.sqlite').exists() and
                          (DATA / 'modelo-huanuco/cords.csv').exists(), 'Requiere corpus oficial local')

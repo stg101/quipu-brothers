@@ -4,6 +4,7 @@ import { fmt } from './components';
 import { Bars, Choices, Stat, StorySection, Takeaway, Unavailable } from './Story';
 import type { JourneyData } from './journey';
 import FinalEvidenceChapter from './FinalEvidenceChapter';
+import { CandidateStability } from './EvidenceExplorations';
 
 export default function ResearchChapters({ chapter, data, error }: { chapter: string; data: JourneyData | null; error: string }) {
   switch (chapter) {
@@ -50,9 +51,27 @@ function Audit({ data, error }: { data: JourneyData | null; error: string }) {
     <StorySection chapter="auditoria" index={3} title="¿Con qué registros podíamos seguir la búsqueda?" question="Las piezas dañadas y los valores ausentes podían confundir la comparación. Necesitábamos fijar qué registros conservábamos y, dentro de ellos, cuáles tenían información suficiente para cada pregunta." source={['H-016']}>
       <div className="result-panel"><Stat value="331" label="registros conservados para contrastar las relaciones del modelo"/><Stat value="149" label="de esos registros tienen varios bloques de cuerdas"/></div>
       <p className="body-copy">Conservamos registros con al menos 12 cuerdas principales y suficiente información para revisar su estado. Excluimos las nueve alertas y los casos con demasiadas terminaciones rotas o sin información. Lo que no conocemos queda como un dato ausente. También aclaramos una confusión: «sin acabado» no significa «roto», y esas cuerdas se conservan en la comparación.</p>
+      <CordCondition/>
       <Takeaway title="Cada pregunta necesita sus propios datos.">Para buscar tres cantidades iguales necesitamos tres cuerdas seguidas legibles: 296 registros permiten hacerlo. Para estudiar los extremos quedan 235. La diferencia no es un resultado del patrón: es la información que necesitamos antes de poder buscarlo.</Takeaway>
     </StorySection>
   </>;
+}
+function CordCondition() {
+  const [condition, setCondition] = useState(0);
+  const cases = [
+    { name: 'Intacta sin nudos', title: 'La cuerda está; no tiene nudos.', text: 'Registramos esa característica. En las pruebas aritméticas no la convertimos automáticamente en una cantidad de cero.' },
+    { name: 'Rota', title: 'Parte de la cuerda se perdió.', text: 'Pudieron perderse nudos y cambiar la cantidad que podemos leer. Revisamos el daño antes de interpretar sus números.' },
+    { name: 'Valor no registrado', title: 'La cantidad no está disponible.', text: 'Eso por sí solo no dice si la cuerda estaba rota o sin nudos. Dejamos el valor ausente, sin inventar un cero.' },
+  ];
+  const current = cases[condition];
+  return <div className="exhibit condition-exhibit"><Choices items={cases.map(c => c.name)} value={condition} onChange={setCondition} label="Distinguir estado físico y valor disponible"/>
+    <div className="cord-condition" aria-live="polite"><svg viewBox="0 0 112 150" role="img" aria-label={`Esquema ilustrativo: ${current.name.toLowerCase()}`}>
+      <path d="M12 15H100" stroke="var(--ink)" strokeWidth="3" fill="none"/>
+      <path d={condition === 1 ? 'M56 15V77l-6 6 10 4-8 6 7 4' : 'M56 15V132'} stroke={condition === 1 ? 'var(--accent)' : '#8c795d'} strokeWidth="4" fill="none" strokeLinecap="round" strokeDasharray={condition === 2 ? '4 7' : undefined}/>
+      {condition === 2 && <><circle cx="56" cy="77" r="18" fill="#fffefa"/><text x="56" y="84" textAnchor="middle" fill="var(--ink)" fontSize="24">?</text></>}
+    </svg><div><h3>{current.title}</h3><p>{current.text}</p></div></div>
+    <p className="caption">Esquemas explicativos, no reconstrucciones de cuerdas arqueológicas. Estado físico y cantidad registrada son datos distintos.</p>
+  </div>;
 }
 function SpacingCheck() {
   const [mode,setMode]=useState(0);
@@ -77,6 +96,7 @@ function Candidates({ data, error }: { data: JourneyData | null; error: string }
     </StorySection>
     <StorySection chapter="candidatos" index={1} title="¿Qué pasaba al quitar una señal?" question="Probamos si la selección dependía de una decisión particular. La dirección de los nudos fue especialmente importante." source={['H-003']}>
       {row ? <div className="exhibit sensitivity-experiment"><label className="switch-control"><input type="checkbox" checked={direction} onChange={e=>setDirection(e.target.checked)}/><span>Incluir la dirección de los nudos en la prueba</span></label><div className="result-panel"><Stat value={`#${direction ? row.rank_con_SZ : row.rank_sin_SZ}`} label={`puesto del detector para ${row.quipu_id}`} note="Este puesto de una configuración concreta no es el orden editorial de los cinco candidatos."/><div className="sensitivity-result" aria-live="polite"><h3>{row.quipu_id==='QU0552' ? direction ? 'La convergencia supera el control de esta prueba.' : 'Sin esa señal, la evidencia deja de ser concluyente.' : 'La sensibilidad también forma parte del resultado.'}</h3><p>{row.quipu_id==='QU0552' ? 'QU0552 pasa del puesto 1 al 2 al quitar la dirección de los nudos. Además, su prueba ajustada deja de superar el umbral de 0,05. Que siga arriba en el ranking no basta para conservar la misma afirmación estadística.' : candidateNotes[row.quipu_id].limit}</p><details><summary>Ver la cifra de la prueba</summary><p>Valor ajustado para esta configuración: {direction ? row.FWER_U2 : row.FWER_sin_SZ}. Evidencia condicional al protocolo explorado, sin prueba semántica ni validación independiente.</p></details></div></div></div> : <Unavailable error={error}/>}
+      <CandidateStability rows={candidates} selected={index} onSelect={setIndex}/>
       <Takeaway title="Un ranking no es una certeza." kind="limit">Conservamos las dos lecturas: qué pieza se prioriza y cuánto depende esa prioridad de los datos disponibles. «No registrado» tampoco significa «físicamente ausente».</Takeaway>
     </StorySection>
     <StorySection chapter="candidatos" index={2} title="El objeto aportaba pistas que la suma no mostraba." question="Fuimos a la dirección de los nudos, a la forma de anclar las cuerdas y a sus alturas. No todos esos rasgos dividían las piezas de la misma manera." source={['H-003','H-004']}>

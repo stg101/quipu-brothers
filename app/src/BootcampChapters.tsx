@@ -3,6 +3,7 @@ import { Bars, Choices, Sources, Stat, StorySection, Takeaway, Unavailable } fro
 import type { JourneyData } from './journey';
 import { ControlRange, RelatedTests, ToleranceChart } from './StatisticalCharts';
 import Conclusions from './Conclusions';
+import { CandidateStability, ModelComparison, PairTolerance, ShuffleIllustration } from './EvidenceExplorations';
 
 type Row = Record<string, string>;
 const local = [
@@ -75,6 +76,13 @@ function Model() {
         <Motif values={local[category].values} labels={local[category].labels} factor={local[category].factor} scale={[1,.5,2][scale]} showTotal/>
         <p className="caption">Prueba otra escala: cambian las cantidades, pero se conserva su relación. Es una ilustración de lo que buscamos; este botón no vuelve a ejecutar las pruebas del corpus.</p>
       </div>
+      <div className="order-comparison" role="group" aria-label="Ejemplo ilustrativo: mismas cantidades, distinto orden">
+        <div><span className="status-label">EJEMPLO: LOS PRODUCTORES DEL MODELO</span><div className="order-values"><strong>40</strong><strong>40</strong><strong>40</strong><span>60</span></div><p>Tres cantidades iguales seguidas de una mayor.</p></div>
+        <div><span className="status-label">LAS MISMAS CANTIDADES REORDENADAS</span><div className="order-values"><span>40</span><span>60</span><span>40</span><span>40</span></div><p>El total sigue siendo 180, pero el trío ya no está junto.</p></div>
+      </div>
+      <p className="caption">Ilustración del control, no un resultado del corpus. Una sola mezcla no demuestra nada: repetimos la búsqueda en miles de mezclas y comparamos cuántos registros conservan la relación.</p>
+      <ModelComparison/>
+      <ShuffleIllustration/>
       <div className="evidence-table-wrap"><table className="evidence-table"><caption>Tres preguntas para seguir la pista</caption><thead><tr><th>Dimensión</th><th>Qué nos preguntamos</th><th>Cómo evitamos engañarnos</th></tr></thead><tbody>
         <tr><td>Números y grupos</td><td>¿Se repiten estas relaciones en cuerdas vecinas?</td><td>Mezclamos las mismas cantidades y dejamos los huecos de información en su sitio.</td></tr>
         <tr><td>Orden</td><td>¿Importa dónde aparece cada cantidad?</td><td>Cambiamos el orden dentro de cada grupo, conservando sus cantidades.</td></tr>
@@ -145,6 +153,7 @@ function Patterns({ data, error }: { data: JourneyData | null; error: string }) 
         {data ? <Result row={stateRow}/> : <Unavailable error={error}/>}
         <p className="caption">Aquí mezclamos las cantidades conocidas de cada registro y volvemos a buscar las parejas. El porcentaje de parecido se calcula de otra manera que en los tríos locales; los detalles explican la diferencia.</p>
         <details className="method-note"><summary>Cómo medimos la diferencia entre parejas</summary><p>Usamos el error relativo simétrico 2|a−b|/(|a|+|b|). No equivale a la dispersión de razones de las pruebas locales. Las tres medias de pareja deben diferir entre sí al menos un 10 %. Los controles que mezclan solo dentro de cada grupo no superan la corrección de Holm; responden a la pregunta de orden interior, distinta de la concentración de parejas mostrada aquí.</p></details>
+        <PairTolerance selected={stateTolerance} onSelect={setStateTolerance}/>
       </div>
       <Takeaway title="Las parejas daban una señal, con condiciones.">La señal de tres parejas se sostiene al admitir diferencias de hasta el 20 % según la regla de esta prueba. La pareja de un extremo depende de cuánto parecido aceptamos y qué registros incluimos: al 5 %, en el conjunto completo, no supera la corrección. Encontrar la forma todavía no identifica su función.</Takeaway>
     </StorySection>
@@ -180,7 +189,7 @@ function Scope({ data, error }: { data: JourneyData | null; error: string }) {
       <Takeaway title="Podíamos mostrar algo más que un parecido.">Las relaciones tienen controles que otros pueden repetir y condiciones que se pueden discutir. Para relacionarlas con una misma función administrativa, aún necesitamos comprobarlas con evidencia independiente y contexto histórico.</Takeaway>
     </StorySection>
     <StorySection chapter="alcance" index={1} title="¿Qué piezas merecían una mirada más cercana?" question="Ya habíamos seleccionado cinco candidatos combinando cantidades, separaciones y construcción. Volvimos a ellos con estas nuevas relaciones: ¿reunían también las pistas del modelo?" source={['H-003','H-016']}>
-      <div className="exhibit"><Choices items={profiles.map(p => p[0])} value={candidate} onChange={setCandidate} label="Comparar las cinco piezas con las relaciones del modelo"/><div className="result-panel" aria-live="polite"><Stat value={profiles[candidate][1]} label={`de las cinco formas buscadas aparecen en ${profiles[candidate][0]}`} note="Orden local, trío igual, trío con una cantidad mayor, tres parejas y pareja en un extremo"/><p>{profiles[candidate][2]}</p></div><p className="caption">Este recuento sirve para inspeccionar las piezas; no es una puntuación de certeza ni una nueva clasificación. Cuando faltan datos para una relación, eso tampoco demuestra que estuviera físicamente ausente.</p></div>
+      <div className="exhibit"><Choices items={profiles.map(p => p[0])} value={candidate} onChange={setCandidate} label="Comparar las cinco piezas con las relaciones del modelo"/><div className="result-panel" aria-live="polite"><Stat value={profiles[candidate][1]} label={`de las cinco formas buscadas aparecen en ${profiles[candidate][0]}`} note="Orden local, trío igual, trío con una cantidad mayor, tres parejas y pareja en un extremo"/><p>{profiles[candidate][2]}</p></div><p className="caption">Este recuento sirve para inspeccionar las piezas; no es una puntuación de certeza ni una nueva clasificación. Cuando faltan datos para una relación, eso tampoco demuestra que estuviera físicamente ausente.</p>{data && <CandidateStability rows={profiles.map(p => data.candidates.find(r => r.quipu_id === p[0])).filter((r): r is Row => !!r)} selected={candidate} onSelect={setCandidate}/>}</div>
     </StorySection>
     <StorySection chapter="alcance" index={2} title="Faltaba una pregunta: ¿las pistas aparecían juntas?" question="Encontrar cada forma en un conjunto distinto sería diferente de reconocerlas juntas en una misma pieza. Buscamos esa coincidencia y revisamos si algunas pistas estaban contando casi lo mismo." source={['H-016']}>
       <div className="two-findings"><div><span className="status-label">LO OBSERVADO</span><h3>Algunas pistas se reúnen</h3><p>Hay registros que reúnen varias formas. Pero tres cantidades iguales pueden ser también las tres primeras de un trío seguido de una mayor. Parte de la coincidencia nace de ese solapamiento.</p></div><div><span className="status-label">LO QUE FALTA</span><h3>La organización completa sigue abierta</h3><p>El orden de las seis categorías locales no aparece junto con las otras cuatro formas más de lo esperado. Además, reunir cuatro pistas deja de ser un resultado significativo al considerar las doce comparaciones realizadas.</p></div></div>
