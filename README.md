@@ -20,18 +20,23 @@ El objetivo del evento es lograr un avance verificable en el desciframiento del 
 ```
 .
 ├── analisis/                       # Scripts Python reproducibles (01–18, solo lectura sobre el corpus)
-├── app/                            # App Node/TS, migraciones Kysely y loader de BD
+├── app/                            # Carpeta de publicación de Netlify (actualmente vacía)
 ├── demo/                           # Demo web interactiva autocontenida (datos derivados, 0 backend)
-├── infra/                          # Terraform (Postgres privado en GCP) y túnel IAP
 ├── recursos/
 │   ├── oficiales/                  # Referencias oficiales (data/ ignorado por git)
 │   └── equipo/                     # Notas, borradores y hallazgos (H-001–H-012)
 ├── BASES.md                        # Bases y reglas oficiales de la hackatón (referencia)
 ├── LICENSE                         # Licencia MIT
+├── netlify.toml                    # Configuración de Netlify: publica app/
 └── README.md                       # Este archivo
 ```
 
 ## Reproducción
+
+La configuración `netlify.toml` publica únicamente `app/`, sin comando de build.
+Esta carpeta está vacía por ahora: antes de desplegar, debe contener un `index.html`
+y sus recursos. Git no conserva carpetas vacías. La demo existente sigue en `demo/`.
+La conexión del repositorio y la rama de producción se configuran en Netlify.
 
 ### Requisitos
 
@@ -109,7 +114,9 @@ De acuerdo con la sección 9 de las bases, se declara **qué herramientas de IA 
 | Claude Code (Anthropic) | Documentación | Extracción y formateo de las bases a `BASES.md`, redacción del README y de los READMEs de recursos. |
 | Claude Code (Anthropic) | Recursos / corpus | Catálogo del corpus Open Quipu y script de descarga (`recursos/oficiales/descargar-corpus.sh`). |
 | Claude Code (Anthropic) | Gestión de tareas | Creación de las tareas iniciales en Linear. |
-| Claude Code (Anthropic) | Infraestructura y base de datos (`app/`, `infra/`) | Scaffold de Terraform (Postgres privado en GCP), migraciones Kysely del esquema del corpus y loader Python (`db/load.py`). |
+| Claude Code (Anthropic) | Infraestructura y base de datos (`app/`, `infra/`; retiradas) | Scaffold de Terraform (Postgres privado en GCP), migraciones Kysely del esquema del corpus y loader Python (`db/load.py`), posteriormente eliminados al descartar estos componentes. |
+| Codex (OpenAI) | Retiro de infraestructura y aplicación | Eliminación de `infra/` y del contenido de `app/`, y actualización de la documentación por decisión del equipo. |
+| Codex (OpenAI) | Configuración de Netlify | Creación de `netlify.toml` para publicar `app/` sin build y documentación de los requisitos del despliegue. |
 | Antigravity (Google / Gemini) | Análisis de patrones y hallazgos (`recursos/equipo/hallazgos/H-001` a `H-005`) | Experimentos exploratorios sobre el corpus Medium/Large, pruebas nulas por permutación/binomial y redacción de fichas de hallazgos. |
 | Antigravity / Gemini (Google) | Transcripción de la presentación (`recursos/oficiales/presentacion.md`) | Extracción de audio con `ffmpeg` y transcripción íntegra a Markdown del video de inauguración y presentación del modelo (`presentacion.mp4`). |
 | Antigravity / Gemini (Google) | Orquestación de investigación, taxonomía y auditoría forense (`analisis/03_taxonomia_y_auditoria_large.py`, `H-002`, `H-003`) | Coordinación del loop de Rondas 1–4 sobre Medium + Large, diseño de la taxonomía estructural de 587 fichas, auditoría forense de `QU0552` (`S→Z` y rotura a 8 cm) y descarte de artefactos de rotura/codificación en `large/quipus.sqlite`; redacción de fichas `H-001`–`H-005` y empaquetado reproducible en `analisis/`. |
