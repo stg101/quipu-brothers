@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Los camayos son muertos</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Cine: paisaje (lienzo) + personajes (SVG) + cuerdas (lienzo) + voz (texto). Una sola hoguera ilumina todo. */
+:root{--noche:#10172c;--algodon:#efe8d8;--ceniza:#a9b3cd;--cochinilla:#f0546f;--azar:#8fb0e2;--qolle:#e7b04a;--lana:#b08a62;
+  --display:"Bricolage Grotesque","Trebuchet MS",sans-serif;--dato:"IBM Plex Mono",Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--noche);color:var(--algodon);font-family:var(--display);overflow:hidden;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#paisaje{z-index:0}#elenco{position:fixed;inset:0;z-index:1;overflow:hidden;pointer-events:none}#lienzo{z-index:2;pointer-events:none}
+.actor{position:absolute;bottom:60px;height:88vh;aspect-ratio:7/9;transform:translate(-50%,8%);opacity:0;filter:brightness(.2);transition:opacity .35s ease,transform .5s cubic-bezier(.16,.8,.2,1),filter .4s ease}
+.actor svg{width:100%;height:100%;display:block;overflow:visible;animation:respira 5.2s ease-in-out infinite;transform-origin:50% 100%}
+.actor.on{opacity:1;transform:translate(-50%,0);filter:brightness(1)}
+.actor.lejos{filter:brightness(.42) saturate(.8)}
+.actor.espejo svg{scale:-1 1}
+.actor.polvo{opacity:0;filter:brightness(2.2) blur(16px);transform:translate(-50%,-4%) scale(1.05);transition-duration:3.4s}
+@keyframes respira{50%{transform:scale(1.006,1.011)}}
+.hebra{animation:mece 3.6s ease-in-out infinite}@keyframes mece{0%,100%{rotate:-1.3deg}50%{rotate:1.5deg}}
+.pupila{animation:parpado 5.4s infinite}@keyframes parpado{0%,58%,100%{translate:0 0}62%,78%{translate:-3px 0}82%,92%{translate:3px 0}}
+#luz{position:fixed;inset:0;z-index:3;pointer-events:none;background:radial-gradient(60vw 70vh at 8% 104%,#ff9a3c33,transparent 70%),radial-gradient(120vw 90vh at 50% 40%,transparent 55%,#060a16cc 100%);animation:llama 2.7s infinite alternate ease-in-out}
+@keyframes llama{0%{opacity:.82}40%{opacity:1}70%{opacity:.88}100%{opacity:.97}}
+.banda{position:fixed;left:0;right:0;height:5.2vh;background:#05080f;z-index:6}.banda.s{top:0}.banda.i{bottom:0;height:calc(76px + env(safe-area-inset-bottom,0px))}
+.voz{position:fixed;z-index:5;pointer-events:none;transition:opacity .18s ease,transform .25s cubic-bezier(.2,.8,.2,1)}
+.voz.sale{opacity:0;transform:translateY(-12px)}.voz.entra{opacity:0;transform:translateY(16px)}
+.voz.izq{left:max(5vw,16px);width:min(47vw,900px);top:12vh}.voz.der{right:max(5vw,16px);width:min(43vw,820px);top:12vh}
+.voz.arriba{left:max(5vw,16px);right:max(5vw,16px);top:9.5vh}.voz.centro{left:8vw;right:8vw;top:13vh;text-align:center}.voz.centro h1,.voz.centro .sub{margin-inline:auto}
+.voz.final{left:max(5vw,16px);width:min(56vw,1060px);top:24vh}
+.lugar{font-family:var(--dato);font-size:clamp(12px,1.3vw,22px);color:var(--qolle);margin:0 0 .7em}
+h1{font-weight:700;font-size:clamp(25px,3.9vw,74px);line-height:1.03;letter-spacing:-.025em;margin:0;max-width:20ch;text-wrap:balance;text-shadow:0 2px 26px #060a16}
+.voz.izq .sub{font-size:clamp(18px,2.2vw,40px);line-height:1.5}.voz.arriba h1{max-width:48ch}.voz.arriba .sub{max-width:80ch}
+h1 b,.sub b{color:var(--cochinilla);font-weight:700}h1 i{color:var(--azar);font-style:normal}
+.sub{font-size:clamp(15px,1.6vw,29px);line-height:1.36;margin:.7em 0 0;max-width:44ch;text-shadow:0 1px 14px #060a16;color:#dfe0e6}
+.dicho{position:fixed;z-index:5;pointer-events:none;max-width:min(38ch,40vw);font-size:clamp(17px,2.2vw,40px);line-height:1.16;font-weight:400;text-shadow:0 2px 20px #060a16;opacity:0;transform:translateY(10px);transition:opacity .25s,transform .3s}
+.dicho.on{opacity:1;transform:none}.dicho small{display:block;font:400 clamp(14px,1.3vw,23px)/1.5 var(--dato);color:var(--ceniza);letter-spacing:.01em}.dicho.fuerte{font-weight:700;color:var(--cochinilla)}
+.dicho span{opacity:0;transition:opacity .25s}.dicho span.v{opacity:1}
+.fuente{position:fixed;z-index:7;left:max(5vw,16px);right:max(5vw,16px);bottom:calc(env(safe-area-inset-bottom,0px) + 44px);height:32px;display:flex;align-items:center;margin:0;font-family:var(--dato);font-size:clamp(11px,1.02vw,17px);line-height:1.15;color:var(--ceniza);pointer-events:none}
+button,.boton{font:inherit;color:inherit;background:none;border:0;cursor:pointer}button:focus-visible,.boton:focus-visible{outline:2px solid var(--qolle);outline-offset:3px}
+.acciones{display:flex;flex-wrap:wrap;gap:14px;margin-top:1.3em;pointer-events:auto}
+.boton{background:var(--cochinilla);color:#22060d;font-weight:700;font-size:clamp(15px,1.35vw,23px);padding:.65em 1.2em;border-radius:3px;text-decoration:none;display:inline-block}
+.boton.dos{background:#efe8d81f;color:var(--algodon)}
+.barra{position:fixed;z-index:7;left:0;right:0;bottom:0;height:calc(44px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:12px;padding-bottom:env(safe-area-inset-bottom,0px);padding-left:max(5vw,16px);padding-right:max(5vw,16px);font-family:var(--dato);font-size:13px;color:var(--ceniza)}
+.hilo{flex:1;display:flex;min-width:0}.hilo button{flex:1;height:24px;padding:0;position:relative;min-width:0}
+.hilo button::before{content:"";position:absolute;left:0;right:0;top:11px;height:2px;background:#2d3858}.hilo button::after{content:"";position:absolute;left:50%;top:7.5px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#2d3858}
+.hilo .hecho::before,.hilo .hecho::after{background:var(--lana)}.hilo .hoy::after{background:var(--cochinilla);transform:scale(1.4)}
+.barra>button{padding:4px 5px;white-space:nowrap}.barra>button:hover{color:var(--algodon)}
+.notas{position:fixed;z-index:7;left:0;right:0;bottom:76px;background:#070c18f2;padding-block:12px;padding-left:max(5vw,16px);padding-right:max(5vw,16px);font-size:clamp(16px,1.5vw,25px);line-height:1.4}
+[hidden]{display:none!important}
+@media (max-width:700px){.barra .op{display:none}.actor{height:50vh}.voz.izq,.voz.der,.voz.final{left:16px;right:16px;width:auto;top:8.5vh}.dicho{max-width:78vw;left:16px!important;right:16px!important}.actor.tenue{opacity:.14!important}.hilo button::after{width:6px;height:6px;margin-left:-3px;top:9px}.fuente{font-size:10.5px}}
+@media (prefers-reduced-motion:reduce){.actor,.voz,.dicho{transition:none}.actor svg,.hebra,.pupila,#luz{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="paisaje" aria-hidden="true"></canvas>
+<div id="elenco"></div>
+<canvas id="lienzo" role="img" aria-label="Animación de un quipu"></canvas>
+<div id="luz"></div><div class="banda s"></div><div class="banda i"></div>
+<main class="voz final" id="voz" aria-live="polite"><p class="lugar" id="lugar"></p><h1 id="titulo">Los camayos son muertos</h1><p class="sub" id="sub"></p>
+  <div class="acciones" id="acc0"><button class="boton" id="empezar">Entrar en la historia</button><a class="boton dos" href="evidencia.html">Ir a la evidencia</a></div>
+  <div class="acciones" id="accF" hidden><a class="boton" href="evidencia.html">Ver toda la evidencia</a><button class="boton dos" id="otra">Desde el inicio</button></div></main>
+<div id="dichos"></div><p class="fuente" id="fuente"></p><div class="notas" id="notas" hidden></div>
+<nav class="barra" aria-label="Controles"><button id="atras" aria-label="Anterior">←</button><div class="hilo" id="hilo"></div><button id="sigue" aria-label="Siguiente">→</button><button id="auto">Reproducir</button><button id="son">Sonido</button><button id="verNotas" class="op">Guion</button><button id="pantalla" class="op">Pantalla completa</button></nav>
+<script src="personajes.js"></script><script src="evidencia-datos.js"></script>
+<script>
+"use strict";
+/* Version 2. Cifras de los patrones 1-3: evidencia-datos.js. Mapa y perfiles: analisis/36 y 38_atlas.json (vista con_construccion). QU0168: H-017. */
+const MAPA=[[0.112,-0.038,1],[0.075,-0.037,1],[0.022,-0.013,1],[0.03,-0.088,1],[0.141,0.033,1],[-0.105,-0.041,1],[-0.111,-0.011,1],[-0.057,-0.01,1],[0.021,-0.03,1],[0.077,0.079,1],[-0.08,0.061,1],[-0.049,0.094,1],[0.088,-0.186,1],[-0.018,0.016,1],[-0.187,-0.113,1],[-0.124,-0.028,1],[0.092,-0.133,1],[0.111,-0.036,1],[-0.178,0.057,2],[0.047,0.038,1],[-0.069,-0.039,1],[-0.001,0.012,1],[0.053,-0.107,1],[0.132,-0.111,1],[0.029,0.078,1],[0.119,0.05,1],[-0.079,-0.023,1],[0.052,0.01,1],[0.001,-0.28,1],[0.065,0.14,1],[0.052,0.076,1],[-0.045,-0.034,2],[-0.003,-0.022,1],[0.1,0.077,1],[-0.011,0.067,1],[-0.035,-0.083,1],[-0.037,-0.019,1],[-0.09,-0.006,1],[-0.127,0.134,1],[-0.008,0.011,1],[-0.052,-0.012,1],[0.022,-0.079,1],[0.01,-0.037,1],[-0.04,0.029,1],[-0.117,-0.085,1],[0.019,0.054,1],[0.101,0.057,1],[-0.117,-0.033,2],[0.053,0.0,1],[0.032,-0.069,1],[0.183,-0.025,1],[-0.054,-0.016,1],[-0.102,0.07,1],[-0.142,0.093,1],[-0.129,-0.05,2],[0.047,0.092,1],[-0.016,0.019,1],[-0.009,-0.041,1],[0.008,-0.072,1],[0.009,0.091,1],[-0.009,-0.005,1],[0.076,0.09,1],[-0.017,0.096,1],[-0.059,-0.008,1],[0.094,0.042,1],[-0.125,0.083,1],[0.085,-0.005,1],[-0.149,0.072,1],[0.046,0.005,1],[0.062,0.163,1],[0.172,-0.034,1],[0.014,0.102,1],[0.026,0.085,1],[-0.048,0.044,1],[0.071,0.01,1],[-0.053,0.061,1],[0.029,0.068,1],[-0.256,0.077,2],[0.05,-0.018,1],[0.083,-0.065,1],[0.026,0.042,1],[-0.214,0.056,2],[0.09,0.056,1],[-0.276,-0.066,2],[0.068,0.034,1],[0.061,-0.174,1],[0.016,-0.118,1],[0.091,-0.09,1],[-0.287,-0.172,1],[-0.067,0.023,1],[-0.071,0.063,1],[-0.114,0.126,2],[0.063,-0.022,1],[0.091,-0.076,1],[-0.017,0.061,1],[0.08,-0.002,1],[-0.006,0.01,1],[-0.09,0.081,1],[0.047,-0.001,1],[0.084,0.022,1],[-0.104,-0.031,1],[-0.073,0.084,1],[0.034,0.067,1],[-0.146,0.037,2],[-0.123,0.047,2],[-0.07,-0.048,1],[-0.004,-0.086,1],[0.14,0.056,1],[-0.049,-0.156,1],[0.046,0.039,1],[0.039,-0.055,1],[-0.305,-0.086,2],[0.083,-0.04,1],[0.043,0.043,1],[0.047,-0.014,1],[0.04,-0.063,1],[-0.041,0.122,1],[0.012,0.028,1],[0.034,0.04,1],[0.068,-0.017,1],[0.052,0.006,1],[0.207,0.116,1],[-0.018,0.06,1],[0.137,0.095,1],[-0.01,0.002,1],[0.014,0.054,1],[-0.077,-0.041,1],[0.026,0.049,1],[-0.058,0.067,1],[0.081,-0.002,1],[-0.054,-0.162,1],[0.133,0.138,1],[-0.085,0.069,1],[-0.024,0.049,1],[0.033,0.053,1],[0.065,0.13,1],[-0.05,-0.055,1],[-0.213,0.289,2],[-0.057,0.023,1],[0.01,0.051,1],[0.052,0.016,1],[0.109,0.022,1],[0.041,-0.031,1],[0.249,0.184,1],[-0.073,0.06,1],[0.052,-0.058,1],[-0.005,0.061,1],[0.044,0.078,1],[-0.003,-0.171,1],[0.013,-0.174,1],[0.005,0.056,1],[-0.143,-0.12,1],[-0.069,0.014,1],[-0.06,0.123,1],[0.077,-0.06,1],[-0.078,0.033,1],[0.082,0.108,1],[0.083,-0.088,1],[0.072,0.042,1],[0.023,0.025,1],[-0.078,0.176,1],[0.032,-0.063,1],[-0.036,-0.039,1],[0.173,0.08,1],[0.012,0.135,1],[-0.154,0.015,1],[0.168,-0.149,1],[0.128,-0.048,1],[0.14,-0.06,1],[-0.031,-0.006,1],[0.043,-0.008,1],[0.146,-0.158,1],[-0.015,0.138,1],[0.061,-0.162,1],[-0.026,0.016,1],[0.153,0.039,1],[0.009,-0.037,1],[0.085,-0.16,1],[0.115,-0.074,1],[-0.018,-0.008,1],[0.014,-0.126,1],[0.113,-0.072,1],[0.118,0.019,1],[0.072,0.006,1],[-0.021,0.07,1],[0.074,0.015,1],[0.096,-0.022,1],[-0.146,-0.064,2],[0.13,0.079,1],[-0.015,0.003,1],[-0.082,-0.069,1],[-0.129,-0.01,1],[0.073,-0.116,1],[0.019,-0.18,1],[0.2,-0.016,1],[-0.046,0.051,1],[0.03,0.024,1],[0.101,-0.036,1],[0.029,-0.001,1],[0.105,-0.115,1],[-0.089,0.011,1],[0.006,0.062,1],[0.086,0.1,1],[0.085,-0.038,1],[-0.187,0.059,2],[0.082,0.085,1],[0.08,0.026,1],[0.013,0.044,1],[0.056,0.071,1],[0.078,0.04,1],[-0.16,0.002,1],[0.038,0.002,1],[-0.113,-0.026,1],[-0.052,-0.044,1],[0.065,-0.095,1],[-0.022,-0.093,1],[-0.123,0.028,1],[-0.12,-0.055,1],[0.029,-0.157,1],[-0.002,-0.033,1],[0.062,0.047,1],[-0.01,-0.014,1],[-0.032,0.069,1],[-0.247,0.155,2],[0.021,-0.049,1],[0.008,-0.114,1],[-0.002,-0.06,1],[-0.313,0.045,2],[-0.285,0.124,2],[0.039,-0.062,1],[0.101,0.022,1],[0.019,-0.072,1],[-0.119,-0.104,1],[-0.062,-0.098,1],[0.013,-0.052,1],[-0.005,-0.136,1],[-0.116,0.087,1],[0.003,0.03,1],[0.031,0.039,1],[0.05,0.044,1],[0.019,-0.154,1],[0.068,-0.004,1],[-0.042,0.037,1],[-0.119,0.071,1],[0.061,-0.071,1],[0.024,-0.04,1],[-0.051,-0.001,1],[0.064,-0.018,1],[0.017,0.017,1],[0.023,-0.078,1],[0.08,0.021,1],[0.126,-0.065,1],[-0.067,0.053,1],[0.021,-0.049,1],[0.018,-0.015,1],[-0.007,0.048,1],[0.019,0.022,1],[0.015,0.019,1],[0.049,-0.041,1],[-0.113,0.013,2],[0.049,-0.007,1],[-0.057,0.006,1],[0.033,0.093,1],[0.018,-0.075,1],[0.055,0.011,1],[0.053,0.05,1],[0.153,0.004,1],[0.195,0.012,1],[-0.407,-0.15,2],[-0.181,0.105,2],[-0.361,-0.175,2],[-0.157,-0.214,2],[0.047,0.036,1],[-0.012,0.042,1],[0.039,-0.076,1],[-0.076,0.039,1],[-0.099,-0.043,1],[0.04,0.159,1],[0.013,-0.047,1],[0.114,0.101,1],[-0.037,-0.026,1],[0.046,0.023,1],[-0.015,-0.009,1],[0.034,0.102,1],[-0.055,0.003,1],[0.035,0.069,1],[0.066,-0.14,1],[-0.01,-0.159,1],[-0.045,0.022,1],[0.035,0.068,1],[0.064,0.086,1],[0.038,0.044,1]],HUA=[-.241,.034];
+const PERFIL=[["Números que terminan en 0",100,92,18],["Cuerdas vecinas parecidas",47,40,13]];
+const V=window.EVIDENCIA,HI=V.histogramas,DIC=["Sustentado","No concluyente","No sustentado"],cuantos=d=>V.filas.filter(f=>f.dictamen===d).length;
+const CONT=DIC.map(cuantos),TEST=V.filas.filter(f=>f.dictamen===DIC[0]&&(f.respaldo==="Directo"||f.respaldo==="Análogo")).length;
+const LISTA=[120,60,400,400,150,150,10,200,200,20,120,60,400,40,240,40,40,60,60,40,40,40,40,68,80,40,500,500];
+const C={algodon:"#efe8d8",lana:"#b08a62",gris:"#5d688f",roja:"#f0546f",oro:"#e7b04a",azul:"#8fb0e2"};
+const quieto=matchMedia("(prefers-reduced-motion:reduce)").matches,$=i=>document.getElementById(i);
+const cv=$("lienzo"),g=cv.getContext("2d"),cp=$("paisaje"),b=cp.getContext("2d");
+let paso=.016,W=0,H=0,t=0,ultimo=0,enPaso=0,chico=false,ahora=0,listo=false,corre=false,venc=0;
+const suave=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},ds=t0=>t-enPaso-(t0||0);
+const num=n=>n>=1000?String(n).replace(/(\d)(\d{3})$/,"$1\u202f$2"):String(n);
+/* ---------- elenco ---------- */
+const actores={};
+for(const k of["camayo","huaura","paucar","interprete","visitador","xulca","xagua","kollana"]){const d=document.createElement("div");d.className="actor";d.innerHTML=PERSONAJES[k]();$("elenco").append(d);actores[k]=d}
+{const d=document.createElement("div");d.className="actor";d.innerHTML=PERSONAJES.kollana().replace(/id="qf"/g,'id="rf"').replace(/#qf/g,"#rf").replace(/qc"/g,'rc"').replace(/#qc/g,"#rc").replace(/#7c1d33/g,"#2f4f3f").replace(/#4c1024/g,"#1d352c");$("elenco").append(d);actores.kollana2=d}
+function escena(l){for(const k in actores){const a=actores[k],o=l[k];if(!o){a.className=a.className.includes("polvo")?"actor polvo":"actor";continue}
+  a.style.left=(chico?(o.xc??50):o.x)+"%";a.style.height=(chico?(o.hc||50):(o.h||88))+"vh";a.style.zIndex=o.z||1;a.style.transitionDelay=(o.d||0)+"s";a.className="actor on"+(o.lejos?" lejos":"")+(o.espejo?" espejo":"")+(o.tenue?" tenue":"")}}
+/* ---------- paisajes ---------- */
+let pais="noche",paisA={},estrellas=[],chispas=[];
+const rs=s=>()=>{s=(s*16807)%2147483647;return(s-1)/2147483646};
+function cumbres(sem,base,alto,n){const r=rs(sem),p=[];for(let i=0;i<=n;i++)p.push([i/n,base-alto*(i%2?.55+r()*.45:r()*.4)]);return p}
+const MON=[cumbres(11,.72,.4,9),cumbres(29,.82,.34,12),cumbres(53,.94,.3,10)];
+function dibujaPaisaje(){
+  const cielo={noche:["#0b1124","#17203f"],costa:["#0d1630","#2b3158"],valle:["#0e1530","#3a2c4e"],lago:["#0a1734","#1e4668"],vacio:["#0d1428","#131c36"]}[pais];
+  const q=b.createLinearGradient(0,0,0,H);q.addColorStop(0,cielo[0]);q.addColorStop(1,cielo[1]);b.globalAlpha=1;b.fillStyle=q;b.fillRect(0,0,W,H);
+  for(const e of estrellas){b.globalAlpha=(.25+.5*Math.abs(Math.sin(t*e.v+e.f)))*(pais==="vacio"?.35:1);b.fillStyle="#dfe6ff";b.fillRect(e.x*W,e.y*H,e.r,e.r)}b.globalAlpha=1;
+  const A=k=>paisA[k]||0,px=quieto?0:Math.sin(t*.05)*14;
+  for(const k of["costa","valle","lago"])paisA[k]=A(k)+((pais===k?1:0)-A(k))*(quieto?1:1-Math.exp(-paso*2.2));
+  if(A("valle")>.01){b.globalAlpha=A("valle");MON.forEach((m,i)=>{const cs=[["#3d3a6e","#2a2a55"],["#2f2a56","#1f1e42"],["#1c1a3a","#12122a"]][i],o=px*(i+1)*.7;for(let j=0;j<m.length-1;j++){const[x1,y1]=m[j],[x2,y2]=m[j+1],X=x=>(x*1.1-.05)*W+o;b.fillStyle=j%2?cs[1]:cs[0];b.beginPath();b.moveTo(X(x1)-1,H*y1);b.lineTo(X(x2)+1,H*y2);b.lineTo(X(x2)+1,H);b.lineTo(X(x1)-1,H);b.fill();
+    }if(i<2)for(let j=1;j<m.length-1;j+=2){const[x1,y1]=m[j],[xa,ya]=m[j-1],[xb,yb]=m[j+1],X=x=>(x*1.1-.05)*W+o,k=.2,nx=(a,c)=>a+(c-a)*k;b.fillStyle="#cfd6f077";b.beginPath();b.moveTo(X(x1),H*y1);b.lineTo(X(nx(x1,xa)),H*nx(y1,ya));b.lineTo(X(x1)-W*.004,H*(y1+(ya-y1)*k*.7));b.fill();b.fillStyle="#8f9ac255";b.beginPath();b.moveTo(X(x1),H*y1);b.lineTo(X(nx(x1,xb)),H*nx(y1,yb));b.lineTo(X(x1)+W*.004,H*(y1+(yb-y1)*k*.7));b.fill()}})}
+  if(A("costa")>.01||A("lago")>.01){const k=A("costa")>A("lago")?"costa":"lago",a=A(k);b.globalAlpha=a;const hz=H*.63;b.fillStyle=k==="costa"?"#d9d3c4":"#e9c57a";b.beginPath();b.arc(W*(k==="costa"?.93:.27)+px,H*(k==="costa"?.33:chico?.62:.34),Math.min(W,H)*.06,0,7);b.fill();
+    if(k==="lago"){b.fillStyle="#17305066";b.beginPath();b.moveTo(0,hz);for(let i=0;i<=8;i++)b.lineTo(W*i/8,hz-H*(.03+.05*((i*5)%3)));b.lineTo(W,hz);b.fill()}
+    b.fillStyle=k==="costa"?"#141b38":"#0f2c48";b.fillRect(0,hz,W,H-hz);for(let i=0;i<26;i++){const y=hz+Math.pow(i/26,1.6)*(H-hz),an=W*(.05+.25*(i/26)),cx=W*(k==="costa"?.5:.27)+Math.sin(t*.6+i*1.7)*18;b.globalAlpha=a*.28*(1-i/26);b.fillStyle=k==="costa"?"#d9d3c4":"#e9c57a";b.fillRect(cx-an/2,y,an,1.6+i*.12)}}
+  b.globalAlpha=1;
+  if(!quieto)for(const c of chispas){c.y-=c.v;c.x+=Math.sin(t*2+c.f)*.4;if(c.y<H*.25||Math.random()<.002){c.x=Math.random()*W*.3-W*.03;c.y=H*(1+Math.random()*.1)}b.globalAlpha=Math.max(0,(c.y/H-.25))*.9;b.fillStyle=c.r>1.6?"#ffb15c":"#ff7a3c";b.fillRect(c.x,c.y,c.r,c.r)}b.globalAlpha=1;
+}
+/* ---------- cuerdas ---------- */
+const cuerdas=new Map(),madres=new Map();let mapaT=0,mapaA=0,pistas=null,duelo=null,hilos=null,marcas=[],puntos=[],puntosA=0,puntosT=0,vuelo=null;
+function medir(){const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;chico=W<700;for(const[c,x]of[[cv,g],[cp,b]]){c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0)}
+  const f=rs(7);estrellas=Array.from({length:150},()=>({x:f(),y:f()*.62,r:f()*1.6+.5,v:.3+f(),f:f()*6}));chispas=Array.from({length:chico?16:42},()=>({x:Math.random()*W*.3,y:H*(.4+Math.random()*.7),v:.35+Math.random()*1.1,r:1+Math.random()*1.8,f:Math.random()*6}));
+  siembra();if(listo)arma(true)}
+const pos=(i,n,x0,x1)=>n<2?(x0+x1)/2:x0+(x1-x0)*(i+.5)/n;
+function pon(id,o){let c=cuerdas.get(id);if(!c){c={x:o.x,y:o.y,l:0,a:0,vx:0,vy:0,f:Math.random()*6.3};cuerdas.set(id,c)}Object.assign(c,{tx:o.x,ty:o.y,tl:o.l,ta:o.a??1,val:o.val,col:o.col||C.algodon,arriba:!!o.arriba,num:o.num!==false,w:o.w||4,esp:(o.esp||0)+enPaso,cae:false,g:o.g||1})}
+function quipu(pre,vals,o){const n=vals.length;let m=madres.get(pre);if(!m){m={x0:o.x0,x1:o.x0,y:o.y,a:0};madres.set(pre,m)}Object.assign(m,{t0:o.x0,t1:o.x1,ty:o.y,ta:1,rot:o.rot||"",esp:enPaso+(o.desde||0)});
+  vals.forEach((v,i)=>pon(pre+i,{x:pos(i,n,o.x0,o.x1),y:o.y,l:o.alto,val:v,col:o.col?o.col(v,i):C.algodon,esp:(o.desde||0)+(o.esp??.05)*i,arriba:o.arriba,num:o.num,w:o.w||(n>20?(chico?1.6:2.8):4.4),g:o.g||(n>20?(chico?.6:.85):1.2)}))}
+function limpia(){for(const c of cuerdas.values()){c.ta=0;c.esp=0}for(const m of madres.values())m.ta=0;duelo=hilos=vuelo=pistas=null;mapaT=0;marcas=[];puntosT=0}
+const F=(p,k,d)=>`${p} ${k}px ${d?'"Bricolage Grotesque","Trebuchet MS",sans-serif':'"IBM Plex Mono",Consolas,monospace'}`;
+const tx=k=>chico?Math.max(11,k*.62):Math.max(13,k*W/1500);
+function nudos(c,xa,ya,L,s){if(!c.val||c.l<30)return;const d=[Math.floor(c.val/1000),Math.floor(c.val/100)%10,Math.floor(c.val/10)%10,c.val%10],r=Math.min(Math.max(1.5,c.w*.95)*Math.min(1.25,c.g+.15),Math.max(1.5,c.l*.02)),band=c.val>=1000?[.1,.33,.56,.8]:[0,.2,.46,.74];g.fillStyle=c.col;g.strokeStyle=c.col;
+  for(let k=0;k<4;k++){const n=d[k];if(!n)continue;const p=L*band[k],en=q=>{const u=q/L;return[xa+c.curva*u*u,ya+s*q]};
+    if(k<3)for(let j=0;j<n;j++){const[x,y]=en(p+j*Math.min(r*2.15,L*.021));g.beginPath();g.ellipse(x,y,r*1.55,r*.95,.25,0,7);g.fill()}
+    else if(n===1){const[x,y]=en(p);g.lineWidth=1.3;g.beginPath();g.arc(x,y-r*1.1,r*1.2,0,7);g.arc(x,y+r*1.1,r*1.2,0,7);g.stroke()}
+    else{const[x,y]=en(p),h=n*r*1.35;g.beginPath();g.ellipse(x,y+s*h/2,r*1.7,h/2+r*.6,0,0,7);g.fill()}}}
+function dibujaCuerda(c){if(c.a<.01||c.l<1)return;const s=c.arriba?-1:1;c.curva=(quieto?0:Math.sin(t*1.05+c.f+c.x*.004)*c.l*.014)-c.vx*.05;const xe=c.x+c.curva,ye=c.y+s*c.l;g.globalAlpha=c.a;g.lineCap="round";
+  g.strokeStyle=c.col;g.lineWidth=c.w;g.beginPath();g.moveTo(c.x,c.y);g.quadraticCurveTo(c.x,c.y+s*c.l*.5,xe,ye);g.stroke();
+  if(c.w>2.2){g.strokeStyle="#10172c66";g.lineWidth=c.w*.8;g.setLineDash([1.2,3.4]);g.stroke();g.setLineDash([])}nudos(c,c.x,c.y,c.l,s);
+  if(c.num&&c.val!=null){g.fillStyle=c.col;g.font=F(500,tx(20)*c.g);g.textAlign="center";g.textBaseline=c.arriba?"bottom":"top";g.fillText(num(c.val),xe,ye+s*8)}g.globalAlpha=1}
+function dibujaMadre(m){if(m.a<.01)return;g.globalAlpha=m.a;g.lineCap="round";g.strokeStyle="#8a6644";g.lineWidth=chico?5:9;g.beginPath();g.moveTo(m.x0,m.y);g.lineTo(m.x1,m.y);g.stroke();g.strokeStyle="#cfa576";g.lineWidth=chico?2:3.5;g.setLineDash([4,7]);g.stroke();g.setLineDash([]);
+  if(m.rot){g.fillStyle=C.oro;g.font=F(500,tx(19));g.textAlign="left";g.textBaseline="bottom";g.fillText(m.rot,m.t0,m.y-9)}g.globalAlpha=1}
+const Z=()=>chico?{x0:W*.07,x1:W*.93,y:H*.36}:{x0:W*.38,x1:W*.95,y:H*.4};
+/* dos barras: lo real contra lo que da la suerte */
+function dibujaDuelo(){const s=ds(duelo.t0);if(s<0)return;const z=Z(),y0=H*.65,al=H*(chico?.04:.058),x0=z.x0+(chico?0:W*.02),an=z.x1-x0-tx(95),f=tx(26);
+  [[duelo.q,duelo.r,C.roja,0],["Los mismos quipus, con sus números mezclados",duelo.a,C.azul,.3]].forEach(([n,v,c,d],i)=>{const q=quieto?1:suave((s-d)/.7),y=y0+i*al*2.35;g.globalAlpha=Math.min(1,s*4);g.fillStyle=c;g.fillRect(x0,y,Math.max(3,an*v/duelo.r*q),al);g.font=F(500,f);g.textAlign="left";g.textBaseline="bottom";g.fillText(n,x0,y-5);
+    g.font=F(700,tx(70),1);g.textBaseline="middle";g.fillText(Math.round(v*q),x0+an*v/duelo.r*q+16,y+al/2+2)});g.globalAlpha=1}
+function siembra(){const n=600,cols=chico?20:40,fil=n/cols,x0=chico?W*.06:W*.38,x1=W*.95,y0=H*.36,y1=H*(chico?.82:.84);puntos=[];for(let i=0;i<n;i++)puntos.push({x:x0+(x1-x0)*((i%cols)+.5)/cols,y:y0+(y1-y0)*(Math.floor(i/cols)+.5)/fil,f:(i*7919%600)/600,c:(i%cols)/cols})}
+function dibujaPuntos(){if(puntosA<.01)return;const s=ds(),haz=(s-.3)/3;puntos.forEach((p,i)=>{const cerca=Math.abs(p.c-haz)<.05,ya=p.c<haz;g.globalAlpha=puntosA*suave(s*4-i/600);g.strokeStyle=cerca?C.oro:ya?"#3f4a70":C.gris;g.lineWidth=cerca?3.4:2;g.lineCap="round";const h=chico?9:13;g.beginPath();g.moveTo(p.x-h*.45,p.y-h/2);g.lineTo(p.x+h*.45,p.y-h/2);for(const k of[-.35,0,.35]){g.moveTo(p.x+h*k,p.y-h/2);g.lineTo(p.x+h*k,p.y+h/2)}g.stroke()});g.globalAlpha=1}
+function dibujaHilos(){const s=ds();hilos.forEach((_,i)=>{const a=cuerdas.get("L"+i),q0=cuerdas.get("S"+i);if(!a||!q0)return;const q=quieto?1:suave((s-.6-i*.08)/.25);if(q<=0)return;g.globalAlpha=q;g.strokeStyle=C.roja;g.lineWidth=2.6;const o=tx(44),y0=a.y+a.l+o,y1=q0.y-q0.l-o;g.beginPath();g.moveTo(a.x,y0);g.lineTo(a.x+(q0.x-a.x)*q,y0+(y1-y0)*q);g.stroke();if(q>.5)a.col=q0.col=C.roja});g.globalAlpha=1}
+function dibujaVuelo(){const s=ds();vuelo.n.forEach((v,i)=>{const u=(s-vuelo.t0-i*.3)/1.8;if(u<0||u>1)return;const a=vuelo.pts,k=u*(a.length-1),j=Math.min(a.length-2,Math.floor(k)),q=suave(k-j),x=W*(a[j][0]+(a[j+1][0]-a[j][0])*q),y=H*(a[j][1]+(a[j+1][1]-a[j][1])*q)-Math.sin(q*Math.PI)*H*.07;g.globalAlpha=Math.min(1,u*8,(1-u)*8);g.font=F(700,tx(46)*(1-.25*u),1);g.textAlign="center";g.textBaseline="middle";g.shadowColor="#060a16";g.shadowBlur=18;g.fillStyle=u<.45?C.oro:C.algodon;g.fillText(v,x,y);g.shadowBlur=0});g.globalAlpha=1}
+function dibujaMarcas(){for(const m of marcas){const q=quieto?1:suave((ds()-m.t)/.5);if(q<=0)continue;g.globalAlpha=q;if(m.ids){const a=cuerdas.get(m.ids[0]),e=cuerdas.get(m.ids[1]);if(!a||!e)continue;const y=a.y-13,h=8;g.strokeStyle=m.col;g.lineWidth=3.2;g.beginPath();g.moveTo(a.x,y+h);g.lineTo(a.x,y);g.lineTo(a.x+(e.x-a.x)*q,y);if(q>.95)g.lineTo(e.x,y+h);g.stroke()}
+  if(m.txt){g.fillStyle=m.col;g.font=F(m.peso||500,tx(m.tam),m.peso===700);g.textAlign=m.al||"center";g.textBaseline="middle";g.fillText(m.txt,m.x,m.y)}}g.globalAlpha=1}
+/* mapa de parecidos: cada punto es un quipu real */
+function dibujaMapa(){if(mapaA<.01)return;const s=quieto?9:ds(),x0=chico?W*.08:W*.4,x1=W*.95,y0=H*(chico?.3:.3),y1=H*(chico?.56:.84),X=v=>x0+(x1-x0)*(v+.42)/.68,Y=v=>y1-(y1-y0)*(v+.29)/.59,q=suave((s-1)/1.2);
+  MAPA.forEach(([x,y,c],i)=>{const en=suave(s*3-i/292);g.globalAlpha=mapaA*en*(c===2?1:.75-.3*q);g.fillStyle=c===2&&q>.1?C.roja:C.gris;g.beginPath();g.arc(X(x),Y(y),(chico?2.5:5)*(c===2?1+.7*q:1),0,7);g.fill()});
+  if(q>.1){g.globalAlpha=mapaA*q;g.fillStyle=C.roja;g.font=F(700,tx(30),1);g.textAlign="center";g.fillText("22 quipus",X(-.33),Y(.16))}
+  const h=quieto?1:suave((s-2.6)/.6);if(h>0){const x=X(HUA[0]),y=Y(HUA[1]),r=(chico?8:14)*(1+.8*(1-h));g.globalAlpha=mapaA*h;g.fillStyle=C.oro;g.strokeStyle="#10172c";g.lineWidth=3;g.beginPath();for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,R=k%2?r*.45:r*1.25;g.lineTo(x+R*Math.cos(a),y+R*Math.sin(a))}g.closePath();g.stroke();g.fill();g.strokeStyle=C.oro;g.lineWidth=2;g.beginPath();g.moveTo(x-r,y+r*.8);g.lineTo(X(chico?-.335:-.3),Y(chico?-.075:-.018));g.stroke();g.font=F(700,tx(30),1);g.textAlign="center";g.textBaseline="top";g.fillText("Lista de Huánuco",X(chico?-.31:-.405),Y(chico?-.08:0))}
+  PERFIL.forEach(([n,...v],k)=>{const bx=chico?W*.07:W*.05,by=H*(chico?.63+k*.12:.35+k*.25),al=H*(chico?.024:.04),an=W*(chico?.5:.17),f=tx(21);g.globalAlpha=mapaA*suave((s-3.2-k*.4)/.4);g.textAlign="left";g.textBaseline="bottom";g.fillStyle=C.algodon;g.font=F(700,tx(25),1);g.fillText(n,bx,by-6);
+    v.forEach((p,i)=>{const y=by+i*al*1.2;g.fillStyle=[C.oro,C.roja,C.gris][i];g.fillRect(bx,y,an*p/100*suave((s-3.3-k*.4)/.8),al);g.font=F(500,f);g.textBaseline="middle";g.fillStyle=i===2?"#a9b3cd":g.fillStyle;g.fillText(p+" % "+["Huánuco","los 22","los otros 270"][i],bx+an*p/100+8,y+al/2)})});g.globalAlpha=1}
+/* dos quipus frente a frente y el porcentaje que comparten */
+function dibujaPistas(){const z=Z(),x0=z.x0+(chico?0:W*.02),an=(z.x1-x0)/3;pistas.forEach(([a,n],i)=>{const q=quieto?1:suave((ds()-1.2-i*.45)/.4);g.globalAlpha=q;g.textAlign="left";g.textBaseline="alphabetic";g.fillStyle=C.roja;g.font=F(700,tx(52),1);g.fillText(a,x0+an*i,H*.795);g.fillStyle=C.algodon;g.font=F(400,tx(21),1);n.split("|").forEach((l,k)=>g.fillText(l,x0+an*i,H*.795+tx(30)*(k+1)))});g.globalAlpha=1}
+/* ---------- guion ---------- */
+let eventos=[];const luego=(s,f)=>eventos.push({t:enPaso+(quieto?0:s),f});
+const par={400:C.roja,150:C.oro,200:C.azul,500:C.roja,1000:C.roja,620:C.oro};
+const oficio=(quien,vals,h)=>{escena({[quien]:{x:15,h:56,xc:50,tenue:1}});const z=Z();quipu("q",vals,{x0:z.x0+(chico?0:W*.02),x1:z.x1,y:H*(chico?.36:.35),alto:H*.16,col:x=>par[x],desde:0,esp:.03});vals.forEach((v,i)=>{if(i%2===0)marcas.push({ids:["q"+i,"q"+(i+1)],t:.5+i*.04,col:par[v]})});duelo={...h,t0:1.2}};
+let orden=0;
+const PASOS=[
+{p:"noche",v:"final",h:"¿Casualidad o <b>una forma de contar</b>?",s:"Los incas llevaban sus cuentas en quipus: cuerdas con nudos. Hoy nadie sabe leerlos. Buscamos patrones que se repiten.",f:"Quipu Brothers. Las personas son reales; sus rostros, imaginados: no existen retratos",d:0,n:"→ o barra espaciadora para avanzar.",
+ arma(){escena({camayo:{x:76,h:94,xc:62,hc:46}})}},
+{p:"costa",v:"arriba",l:"Perú, 1549",h:"Los encargados de las cuentas <b>habían muerto</b>",f:"Huaura. Pärssinen y Kiviharju, Textos andinos II, doc. 36. La pregunta está parafraseada; la respuesta es cita",d:16,n:"Los incas guardaban sus cuentas en cuerdas con nudos: los quipus. En 1549 un español pregunta qué le daban al Inca, y un jefe responde: no lo sé, porque los camayos son muertos. Camayo quiere decir encargado.",
+ arma(){escena({visitador:{x:18,h:72,xc:22,hc:42},huaura:{x:84,h:70,xc:78,hc:42,espejo:1}})},
+ dichos:[{t:.1,x:34,y:33,xc:6,yc:25,k:"Visitador español",d:"¿Qué le daban al Inca?"},{t:.8,x:34,y:50,xc:6,yc:34,k:"Don Diego, jefe. Responde que no lo sabe",d:"«porque los camayos son muertos»."  ,f:1}]},
+{p:"valle",v:"arriba",l:"Huánuco, 1549",h:"Un jefe dictó su cuenta: <b>es nuestro modelo</b>",s:"El papel se salvó: 400 y 400, 150 y 150… El quipu se perdió.",f:"Visita de 1549, Ortiz de Zúñiga 1967, pp. 305-307. El texto no nombra un quipu: lo infieren Murra y Julien",d:13,n:"Pero en Huánuco un jefe sí pudo responder. Dictó cuánta gente trabajaba para el Inca, y un español lo escribió. El papel se salvó y es nuestro modelo. El quipu se perdió.",
+ arma(){escena({paucar:{x:18,h:60,xc:20,hc:36},interprete:{x:50,h:57,xc:50,hc:34},visitador:{x:82,h:60,xc:80,hc:36,espejo:1}});vuelo={t0:.1,n:["400","400","150","150","200","200","500","500"],pts:chico?[[.24,.6],[.5,.5],[.78,.6],[.82,.78]]:[[.25,.56],[.5,.42],[.73,.56],[.83,.83]]}},
+ dichos:[{t:0,x:9,y:31,xc:6,yc:28,k:"1. El jefe dicta",d:""},{t:0,x:43,y:31,xc:6,yc:31,k:"2. El intérprete traduce",d:""},{t:0,x:74,y:31,xc:6,yc:34,k:"3. El español escribe",d:""}]},
+{p:"vacio",v:"arriba",l:"Hoy quedan 600 quipus",h:"Ningún quipu copia esos números, pero <b>3 patrones se repiten</b>",s:"Como dos facturas: cambian los montos, pero se llenan de la misma manera.",f:"Que no aparezca el mismo quipu era lo esperado: Alejo Rojas, charla «Modelo Huánuco», min. 51 a 53",d:14,n:"Buscamos esos números en los seiscientos quipus que quedan. Ninguno los copia. Pero, como dos facturas, cambian los montos y se llenan igual. Encontramos tres patrones: repartir, sumar y copiar.",
+ arma(){escena({xagua:{x:16,h:58,xc:50,tenue:1}});puntosT=1}},
+{p:"valle",v:"arriba",l:"Patrón 1 de 3",h:"Repartían el trabajo en <b>partes iguales</b>",s:"Dos cuerdas vecinas con el mismo número. En la lista de 1549 también: 400 y 400.",f:"Ejemplo: QU0184, Pachacámac. Se cuentan quipus con pares iguales en dos o más cantidades (H-010)",d:12,n:"Patrón uno: repartían en partes iguales. Mire este quipu: mil y mil, seiscientos veinte y seiscientos veinte. Lo hacen sesenta quipus. Si mezclamos sus números, solo treinta y uno.",
+ arma(){oficio("paucar",[1000,1000,620,620,500,500,200,200],{q:"Quipus que lo hacen",r:HI.repartir.obs,a:HI.repartir.media})}},
+{p:"valle",v:"arriba",l:"Patrón 2 de 3",h:"Una cuerda <b>suma</b> a todas las demás",s:"En 1562, Xulca Cóndor describe jefes de 10, de 100 y de 1 000: unos respondían ante otros.",f:"Ortiz de Zúñiga 1967, p. 35. Que sumaran es interpretación nuestra. Ejemplo: QU0343, Paracas (H-013)",d:16,n:"Patrón dos: sumaban. Había jefes de diez, de cien y de mil, y unos respondían ante otros. En este quipu, la cuerda de arriba suma a las de abajo, exacto. Pasa cuarenta y seis veces. Si mezclamos los números, solo tres.",
+ arma(){escena({xulca:{x:15,h:56,xc:50,tenue:1}});const z=Z(),y=H*(chico?.45:.43),x0=z.x0+(chico?0:W*.02),x1=z.x1;quipu("m",[19,74,44,221,30,28],{y,alto:H*.1,x0,x1,esp:.04,desde:0,g:1});pon("top",{x:(x0+x1)/2,y,l:H*.08,val:416,col:C.roja,arriba:true,esp:.4,w:7,g:1.4});duelo={q:"Cuerdas que suman exacto",r:HI.sumar.obs,a:HI.sumar.media,t0:1.4}}},
+{p:"lago",v:"arriba",l:"Patrón 3 de 3",h:"Guardaban <b>copias</b> para comprobar",s:"Uno está en Lima y otro casi igual en Suecia. En el Titicaca se guardaban quipus duplicados.",f:"Julien 1988, p. 261 y nota 2. QU0048 (Lima) y QU0346 (Gotemburgo). Números iguales en el mismo orden (H-006)",d:12,n:"Patrón tres: guardaban copias para comprobar. Este quipu está en Lima y este, en Suecia. Comparten veintisiete números, en el mismo orden. Si mezclamos los números, solo dos.",
+ arma(){escena({kollana:{x:9,h:46,xc:24,hc:30,tenue:1},kollana2:{x:22,h:46,xc:76,hc:30,tenue:1}});const v=[974,1146,1095,849,790,6485,875],z=Z(),x0=z.x0+(chico?0:W*.02),x1=z.x1;quipu("L",v,{x0,x1,y:H*.335,alto:H*.06,rot:"Lima",esp:.02,desde:0,g:.85});quipu("S",v,{x0,x1,y:H*.59,alto:H*.06,arriba:true,esp:.02,desde:0,g:.85});marcas.push({txt:"Suecia",x:x1,y:H*.59+tx(20),al:"right",col:C.oro,tam:19,t:.2});hilos=v;duelo={q:"Números iguales en el mismo orden",r:HI.copiar.obs,a:HI.copiar.media,t0:1.2}}},
+{p:"vacio",v:"arriba",l:"El mapa de los parecidos",h:"22 quipus se agrupan, y <b>Huánuco cae junto a ellos</b>",f:"Análisis 36: 292 quipus, p corregida = 0,012. Huánuco se ubicó después. El mapa muestra solo parte de los datos (27 %)",d:20,n:"Luego dejamos que la computadora juntara los quipus parecidos, sin mostrarle Huánuco. Se separaron veintidós. Después pusimos la lista de Huánuco en el mapa, y cayó junto a ellos. Comparten dos costumbres: números redondos y cuerdas vecinas parecidas.",
+ arma(){escena({});mapaT=1}},
+{p:"costa",v:"arriba",l:"Uno de los 22: QU0168, Pachacámac",h:"Cuatro cuerdas suman mil, <b>y las cuatro siguientes también</b>",s:"Los números cambian, el total no. En Huánuco, los jefes se ordenaban por diez, cien y mil.",f:"Primeras 8 cuerdas (H-017). Resiste mezclar números (p corregida = 0,007), pero no mover grupos enteros (p = 1)",d:17,n:"Miremos uno de los veintidós. Ciento sesenta, trescientos cincuenta, ciento sesenta, trescientos treinta: mil. Las cuatro siguientes tienen otros números y también suman mil. En Huánuco los jefes se ordenaban por diez, cien y mil. Es nuestro candidato, todavía no una prueba.",
+ arma(){escena({xulca:{x:15,h:56,xc:50,tenue:1}});const z=Z(),x0=z.x0+(chico?0:W*.02),x1=z.x1,y=H*(chico?.5:.55);quipu("k",[160,350,160,330,140,360,140,360],{x0,x1,y,alto:H*.2,esp:.06,desde:0,g:1.1,col:(v,i)=>i<4?C.roja:C.azul});[[0,C.roja,1],[4,C.azul,1.7]].forEach(([i,col,d])=>{marcas.push({ids:["k"+i,"k"+(i+3)],t:d,col},{txt:"= 1 000",x:x0+(x1-x0)*(i+2)/8,y:y-tx(50),col,tam:44,peso:700,t:d})});marcas.push({txt:"160 + 350 + 160 + 330",x:x0+(x1-x0)*.25,y:H*.83,col:C.roja,tam:23,t:1},{txt:"140 + 360 + 140 + 360",x:x0+(x1-x0)*.75,y:H*.83,col:C.azul,tam:23,t:1.7})}},
+{p:"valle",v:"arriba",l:"Otro de los 22: QU0184, Pachacámac",h:"Este quipu <b>se parece a la lista</b> de Huánuco",f:"Parecido descriptivo con 9 rasgos (análisis 36). Comparten datos: no son pruebas independientes. Se muestran parejas escogidas de cada uno",d:18,n:"Y este es otro de los veintidós. En la lista de Huánuco, cuarenta y siete por ciento de las vecinas forman pareja. En este quipu, también cuarenta y siete. Casi todos sus números terminan en cero. Entre quinientos setenta y un quipus, es el tercero más parecido.",
+ arma(){escena({paucar:{x:15,h:56,xc:50,tenue:1}});const z=Z(),x0=z.x0+(chico?0:W*.02),x1=z.x1;[["h","Lista de Huánuco, 1549",[400,400,150,150,200,200,500,500],.31,C.oro],["r","QU0184",[1000,1000,620,620,500,500,200,200],.53,C.roja]].forEach(([id,rot,v,y,col],j)=>{quipu(id,v,{x0,x1,y:H*y,alto:H*.1,esp:.03,desde:j*.4,g:.85,col:()=>col});marcas.push({txt:rot,x:x0,y:H*y-tx(34),al:"left",col,tam:22,t:.2});for(let i=0;i<8;i+=2)marcas.push({ids:[id+i,id+(i+1)],t:.6+j*.4+i*.04,col})});pistas=[["47 %","de vecinas en pareja|en los dos"],["96 %","de números redondos|(la lista: 100 %)"],["3.º de 571","más parecido|a la lista"]]}},
+{p:"noche",v:"izq",mezcla:1,h:"Los tres patrones <b>no son casualidad</b>",s:"<b>1.</b> Hay un testimonio de la época que lo acompaña.<br><b>2.</b> El patrón se repite en los quipus.<br><b>3.</b> Si mezclamos los números, el patrón aparece mucho menos.",f:`Probamos ${CONT[0]+CONT[1]+CONT[2]} patrones: ${CONT[0]} son confiables y ${TEST} de ellos tienen un testimonio relacionado. No es un desciframiento`,d:16,n:`¿Cómo sabemos que los tres patrones no son casualidad? Uno: los acompaña un testimonio de la época. Dos: se repiten. Y tres: si cambiamos los números de lugar, aparecen mucho menos. Si fuera casualidad, el lugar daría igual.`,
+ arma(){escena({});const x0=chico?W*.1:W*.56,x1=chico?W*.9:W*.95;quipu("b",[40,40,60,60,120,120],{x0,x1,y:H*(chico?.6:.36),alto:H*(chico?.2:.36),col:x=>({40:C.oro,60:C.azul,120:C.roja})[x],esp:.02});[0,2,4].forEach((i,k)=>marcas.push({ids:["b"+i,"b"+(i+1)],t:.5+k*.1,col:[C.oro,C.azul,C.roja][k]}));marcas.push({txt:"Así está el quipu: 3 pares",x:(x0+x1)/2,y:H*(chico?.5:.27),col:C.algodon,tam:28,t:.2});orden=t+5}},
+{p:"noche",v:"final",h:"No hallamos el quipu de Huánuco. Hallamos <b>su forma de contar</b>.",s:"Tres patrones, 22 quipus parecidos y dos candidatos para estudiar. Los camayos murieron; su forma de contar, no.",f:"No afirmamos que esos quipus sean de Huánuco ni qué contaban. Quipu Brothers, Hackatón Global del Quipu 2026",d:12,n:"No hallamos el quipu de Huánuco. Hallamos su forma de contar: tres patrones, veintidós quipus parecidos y dos candidatos para estudiar. Los camayos murieron; su forma de contar, no.",
+ arma(){escena({camayo:{x:77,h:94,xc:60,hc:44}})}}
+];
+/* ---------- dirección ---------- */
+let cambio=0;
+function pinta(p){$("voz").className="voz "+p.v;$("lugar").textContent=p.l||"";$("lugar").hidden=!p.l;$("titulo").innerHTML=p.h||"";$("titulo").hidden=!p.h;$("sub").innerHTML=p.s||"";$("sub").hidden=!p.s;$("fuente").textContent=p.f||"";$("acc0").hidden=ahora!==0;$("accF").hidden=ahora!==PASOS.length-1;$("notas").textContent=p.n;cv.setAttribute("aria-label",$("titulo").textContent||p.l||"Historia");
+  [...$("hilo").children].forEach((e,i)=>e.className=i<ahora?"hecho":i===ahora?"hoy":"")}
+function habla(p){$("dichos").innerHTML="";(p.dichos||[]).forEach(q=>{const e=document.createElement("div");e.className="dicho"+(q.f?" fuerte":"");e.style.left=(chico?q.xc:q.x)+"vw";e.style.top=(chico?q.yc:q.y)+"vh";e.innerHTML=(q.k?`<small>${q.k}</small>`:"")+q.d.split(" ").map(w=>`<span>${w} </span>`).join("");$("dichos").append(e);luego(q.t,()=>e.classList.add("on"));[...e.querySelectorAll("span")].forEach((s,i)=>luego(q.t+i*.05,()=>s.classList.add("v")))})}
+function arma(directo){const p=PASOS[ahora];pais=p.p;limpia();for(const k in actores)actores[k].classList.remove("polvo");p.arma();if(directo)pinta(p)}
+function ir(i,directo){i=Math.max(0,Math.min(PASOS.length-1,i));if(i===ahora&&!directo)return;ahora=i;enPaso=t;eventos=[];const p=PASOS[i];venc=t+p.d;arma();clearTimeout(cambio);golpe();
+  if(directo||quieto){pinta(p);habla(p)}else{$("dichos").innerHTML="";$("voz").classList.add("sale");cambio=setTimeout(()=>{pinta(p);habla(p);$("voz").classList.add("entra");void $("voz").offsetWidth;$("voz").classList.remove("entra")},110)}}
+function reproducir(on){corre=on;$("auto").textContent=on?"Pausar":"Reproducir";if(on){if(ahora===0||ahora===PASOS.length-1)ir(1);venc=t+PASOS[ahora].d}}
+function cuadro(ms){const real=ultimo?Math.max(0,Math.min(1.5,(ms-ultimo)/1000)):0,dt=Math.min(.033,real);ultimo=ms;t+=real;paso=real;
+  eventos=eventos.filter(e=>{if(t<e.t)return true;e.f();return false});
+  if(corre&&t>=venc){if(ahora<PASOS.length-1)ir(ahora+1);else reproducir(false)}
+  if(PASOS[ahora].mezcla&&t>orden&&!quieto){marcas=[{txt:"Números mezclados: los pares se pierden",x:W*(chico?.5:.755),y:H*(chico?.5:.27),col:C.azul,tam:28,t:0}];orden=t+2.6;const ids=[0,1,2,3,4,5].map(i=>cuerdas.get("b"+i));if(ids.every(Boolean)){const xs=ids.map(c=>c.tx);xs.sort((a,b)=>a-b);const m=ids[0].tx===xs[0]?[1,3,0,4,2,5]:[0,3,1,4,2,5];ids.forEach((c,i)=>c.tx=xs[m[i]])}}
+  const k=quieto?1:1-Math.exp(-dt*12);
+  for(const[id,c]of cuerdas){if(t<(c.esp||0)&&!quieto)continue;if(quieto){c.x=c.tx;c.vx=0}else{c.vx+=((c.tx-c.x)*46-c.vx*9.5)*dt;c.x+=c.vx*dt}c.y+=(c.ty-c.y)*k;c.l+=(c.tl-c.l)*(quieto?1:1-Math.exp(-dt*11));c.a+=(c.ta-c.a)*(c.ta?k:Math.min(1,k*2.2));if(c.ta===0&&c.a<.01)cuerdas.delete(id)}
+  for(const[id,m]of madres){if(t<(m.esp||0)&&m.ta&&!quieto)continue;m.x0+=(m.t0-m.x0)*k;m.x1+=(m.t1-m.x1)*k;m.y+=(m.ty-m.y)*k;m.a+=(m.ta-m.a)*(m.ta?k:Math.min(1,k*2.2));if(!m.ta&&m.a<.01)madres.delete(id)}
+  puntosA+=(puntosT-puntosA)*k;dibujaPaisaje();g.clearRect(0,0,W,H);
+  if(duelo||puntosT||cuerdas.size>4){const x=g.createLinearGradient(W*.25,0,W*.5,0);x.addColorStop(0,"#10172c00");x.addColorStop(1,"#10172c88");g.fillStyle=x;if(!chico)g.fillRect(0,0,W,H)}
+  mapaA+=(mapaT-mapaA)*k;dibujaMapa();dibujaPuntos();if(duelo)dibujaDuelo();if(pistas)dibujaPistas();for(const c of cuerdas.values())dibujaCuerda(c);for(const m of madres.values())dibujaMadre(m);if(hilos)dibujaHilos();dibujaMarcas();if(vuelo)dibujaVuelo();requestAnimationFrame(cuadro)}
+/* ---------- sonido sintetizado: viento, fuego y un golpe de tambor por escena ---------- */
+let ac=null,gan=null;
+function sonar(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();gan=ac.createGain();gan.gain.value=0;gan.connect(ac.destination);const n=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),d=n.getChannelData(0);let v=0;for(let i=0;i<d.length;i++){v+=(Math.random()*2-1-v)*.02;d[i]=v*3.2+(Math.random()<.00035?(Math.random()*2-1)*.7:0)}const s=ac.createBufferSource();s.buffer=n;s.loop=true;const f=ac.createBiquadFilter();f.type="lowpass";f.frequency.value=900;s.connect(f).connect(gan);s.start();const o=ac.createOscillator(),og=ac.createGain();o.frequency.value=73.4;og.gain.value=.05;o.connect(og).connect(gan);o.start()}
+  const on=gan.gain.value<.05;gan.gain.setTargetAtTime(on?.32:0,ac.currentTime,.5);$("son").textContent=on?"Silencio":"Sonido"}
+function golpe(){if(!ac||gan.gain.value<.05)return;const o=ac.createOscillator(),e=ac.createGain(),n=ac.currentTime;o.frequency.setValueAtTime(120,n);o.frequency.exponentialRampToValueAtTime(44,n+.22);e.gain.setValueAtTime(.8,n);e.gain.exponentialRampToValueAtTime(.001,n+.6);o.connect(e).connect(gan);o.start();o.stop(n+.65)}
+PASOS.forEach((p,i)=>{const e=document.createElement("button");e.setAttribute("aria-label",`Escena ${i+1}`);e.onclick=()=>ir(i);$("hilo").append(e)});
+const avanza=()=>ir(ahora+1),vuelve=()=>ir(ahora-1),notas=()=>{$("notas").hidden=!$("notas").hidden},llena=()=>{const r=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();r?.catch?.(()=>{})};
+$("empezar").onclick=avanza;$("otra").onclick=()=>ir(0);$("sigue").onclick=avanza;$("atras").onclick=vuelve;$("auto").onclick=()=>reproducir(!corre);$("son").onclick=sonar;$("verNotas").onclick=notas;$("pantalla").onclick=llena;
+addEventListener("keydown",e=>{if(/BUTTON|A/.test(e.target.tagName)&&(e.key===" "||e.key==="Enter"))return;const k=e.key.toLowerCase();if(["arrowright","pagedown"," ","enter"].includes(k)){e.preventDefault();avanza()}else if(["arrowleft","pageup"].includes(k)){e.preventDefault();vuelve()}else if(k==="home")ir(0);else if(k==="end")ir(PASOS.length-1);else if(k==="p")reproducir(!corre);else if(k==="n")notas();else if(k==="f")llena();else if(k==="s")sonar()});
+let toque=null;addEventListener("touchstart",e=>toque=e.touches[0].clientX,{passive:true});addEventListener("touchend",e=>{if(toque==null)return;const d=e.changedTouches[0].clientX-toque;if(Math.abs(d)>45)d<0?avanza():vuelve();toque=null},{passive:true});
+addEventListener("resize",()=>{if(listo)medir()});
+medir();listo=true;ir(0,true);requestAnimationFrame(cuadro);
+</script>
+</body>
+</html>
